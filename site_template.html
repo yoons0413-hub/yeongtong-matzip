@@ -270,7 +270,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   $("h-cnt").textContent=(META.count!=null?META.count:DATA.length).toLocaleString();
   var nRev=DATA.filter(function(r){return r.rv;}).length;$("h-rev").textContent=nRev.toLocaleString();
   $("h-upd").textContent="목록 "+(META.generated||"-")+" · 후기 수집 "+(META.reviews_updated||META.generated||"-")+
-    (META.collected_n!=null?" · 진행 "+Math.round(META.collected_n*100/Math.max(1,DATA.length))+"%":"");
+    (META.collected_n!=null?" · 진행 "+META.collected_n.toLocaleString()+"/"+DATA.length.toLocaleString()+"곳 ("+(META.collected_n*100/Math.max(1,DATA.length)).toFixed(1)+"%)":"");
 
 
   /* 업종 드롭다운: 대분류(개수순) + 자주 찾는 묶음 */

@@ -57,6 +57,7 @@ for r in R:
 
 meta = dict(d.get("meta", {}))
 meta["count"] = len(slim)
+meta["collected_n"] = sum(1 for r in R if r.get("collected"))      # 진행률: 빌드 때마다 데이터에서 직접 계산
 meta["with_reviews"] = sum(1 for r in slim if r.get("rv"))
 meta["with_facts"] = sum(1 for r in slim if r.get("f"))
 site = {"meta": meta, "restaurants": slim, "terms": to_js()}
