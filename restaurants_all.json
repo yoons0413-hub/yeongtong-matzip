@@ -43,7 +43,8 @@
      "excerpt": "남경정통중화요리 35,000원, 순이네전집 30,000원,",
      "lv": "strong",
      "why": [
-      "지도카드 상호 일치"
+      "지도카드 상호 일치",
+      "여러 식당 글(조건 추출 제외)"
      ],
      "body": true
     },
@@ -72,7 +73,7 @@
      "body": true
     }
    ],
-   "corkage_free": true,
+   "corkage_free": false,
    "corkage_fee": null,
    "parking": true,
    "parking_note": "주차 가능",
@@ -87,18 +88,6 @@
    ],
    "verified": true,
    "facts": {
-    "corkage": {
-     "v": "free",
-     "fee": null,
-     "q": "가져와 콜키지 프리로 마셨구요 (단골찬스 작동).",
-     "src": "https://blog.naver.com/28ssan/224257773789",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/28ssan/224257773789"
-     ]
-    },
     "parking": {
      "v": true,
      "note": "주차 가능",
@@ -125,15 +114,10 @@
     }
    },
    "menu": [
-    "남경정통중화요리",
-    "순이네전집",
-    "마리회수산",
-    "영통찌개지존",
     "옛날짜장면"
    ],
    "corkage_no": false,
    "ev": {
-    "corkage": "가져와 콜키지 프리로 마셨구요 (단골찬스 작동).",
     "parking": "상가건물 주차장 이용 가능",
     "room": "별도로 룸도 마련되어 있습니다."
    },
