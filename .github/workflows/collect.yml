@@ -9,6 +9,7 @@ on:
       limit:  { description: "처리할 식당 수", default: "300" }
       query:  { description: "업종/검색어로 대상 제한 (예: 초밥, 비우면 전체)", default: "" }
       radius: { description: "반경 km", default: "10" }
+      ids:    { description: "특정 카카오 ID만 재수집(쉼표 구분, 비우면 무시)", default: "" }
 permissions:
   contents: write
 concurrency:
@@ -35,12 +36,12 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
           python enrich_v5.py --limit "${{ inputs.limit || '300' }}" --query "${{ inputs.query }}" \
-            --radius "${{ inputs.radius || '10' }}" --workers 2 --max-naver 20000 --budget-min 75
+            --radius "${{ inputs.radius || '10' }}" --id "${{ inputs.ids }}" --workers 2 --max-naver 20000 --budget-min 75
       - name: 변경사항 커밋
         run: |
           git config user.name  "collector-bot"
           git config user.email "collector-bot@users.noreply.github.com"
-          git add restaurants_all.json collect_state.json
+          git add restaurants_all.json collect_state.json collect_log.json
           git diff --cached --quiet && echo "변경 없음" && exit 0
           git commit -m "data: 후기 수집 $(date +%F)"
           git push

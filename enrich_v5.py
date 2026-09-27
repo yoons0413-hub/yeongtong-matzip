@@ -68,7 +68,7 @@ ap.add_argument("--data", default="restaurants_all.json")
 ap.add_argument("--limit", type=int, default=150, help="이번 실행에서 처리할 식당 수")
 ap.add_argument("--radius", type=float, default=10.0, help="km 이내만")
 ap.add_argument("--query", default="", help="업종/상호 키워드(동의어 확장) 로 대상 제한. 예: 초밥")
-ap.add_argument("--id", default="", help="특정 카카오 ID 한 곳만(디버그)")
+ap.add_argument("--id", default="", help="특정 카카오 ID(쉼표로 여러 개) — 수집 기간과 무관하게 강제 재수집")
 ap.add_argument("--fetch-per", type=int, default=5, help="식당당 원문을 읽을 최대 글 수")
 ap.add_argument("--keep", type=int, default=6, help="식당당 저장할 최대 후기 수")
 ap.add_argument("--workers", type=int, default=2)
@@ -85,6 +85,7 @@ if STATE.get("date") != TODAY:
     STATE.update({"date": TODAY, "naver": 0, "gemini": 0})
 LOCK = threading.Lock()
 T0 = time.time()
+RUNLOG = []
 STAT = {"naver": 0, "fetch_ok": 0, "fetch_fail": 0, "kept": 0, "reject": 0, "gemini": 0, "gem_rejected_quote": 0}
 
 
@@ -274,6 +275,7 @@ def process(r, name_index, debug=False):
     q1 = r["name"] if (area and area in r["name"]) else f"{r['name']} {area}".strip()
     items = naver_blog(q1, 30)
     cands = []
+    log = {"id": r["id"], "name": r["name"], "q": [q1], "search": [], "body": []}
 
     def judge(items):
         for it in items:
@@ -281,6 +283,7 @@ def process(r, name_index, debug=False):
                 continue
             others = count_other_names(norm(it["title"] + it["excerpt"]), name_index, sig["full"])
             lv, why = match_text(sig, it["title"], it["excerpt"], others)
+            log["search"].append([lv, it["title"][:60], why[:3], others])
             if debug:
                 print(f"   [{lv or '-':6s}] {it['title'][:50]}  {why}")
             if lv:
@@ -290,6 +293,7 @@ def process(r, name_index, debug=False):
     if sum(1 for c in cands if c["lv"] in ("strong", "name")) < 2 and not over_budget():
         road = re.search(r"([가-힣]+)(?:로|길)", r.get("addr") or "")
         q2 = f"\"{core}\" {road.group(1) if road else area} 맛집"
+        log["q"].append(q2)
         judge(naver_blog(q2, 30))
 
     rank = {"strong": 0, "name": 1, "weak": 2}
@@ -307,6 +311,7 @@ def process(r, name_index, debug=False):
                 blv, bwhy = None, bwhy + [f"본문에 다른 식당 {others}곳(나열형)"]
             # 본문 판정이 더 신뢰할 만하므로 우선. 단, 본문 판정이 None 이면 버림
             lv, why, used_body = blv, bwhy, True
+        log["body"].append([lv, c["title"][:60], why[:4], bool(text), len(text or "")])
         if lv not in ("strong", "name"):
             STAT["reject"] += 1
             if debug:
@@ -336,6 +341,7 @@ def process(r, name_index, debug=False):
             print(f"   ✓ 채택[{lv}] {c['title'][:40]} {why[:3]} body={used_body}")
 
     facts, menu = aggregate(evid)
+    RUNLOG.append(log)
     return kept, facts, menu, pick_summary(core, bodies, sig)
 
 
@@ -362,7 +368,8 @@ def main():
     name_index = set(norm(r["name"]) for r in R if len(norm(r["name"])) >= 4 and not is_generic(split_branch(r["name"])[0]))
 
     if args.id:
-        targets = [r for r in R if r["id"] == args.id]
+        ids = set(x.strip() for x in args.id.split(",") if x.strip())
+        targets = [r for r in R if r["id"] in ids]
     else:
         cutoff = (datetime.date.today() - datetime.timedelta(days=args.refresh_days)).isoformat()
         terms = expand_query(args.query) if args.query else None
@@ -379,9 +386,12 @@ def main():
             json.dump(d, open(args.data, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
             json.dump(STATE, open(STATE_P, "w", encoding="utf-8"), ensure_ascii=False)
             json.dump(BODY_CACHE, open(BODY_CACHE_P, "w", encoding="utf-8"), ensure_ascii=False)
+            # 판정 기록(최근 실행분): 왜 채택/제외됐는지 확인용
+            json.dump({"date": TODAY, "runs": RUNLOG[-400:]}, open(os.path.join(HERE, "collect_log.json"), "w", encoding="utf-8"),
+                      ensure_ascii=False, indent=0)
 
     done = 0
-    debug = bool(args.id)
+    debug = bool(args.id) and len(targets) == 1
 
     def work(r):
         if over_budget():

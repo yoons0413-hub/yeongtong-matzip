@@ -276,9 +276,11 @@ def extract_facts(text):
                 out["room"] = {"v": True, "max": mx, "q": _q(s)}
         for m in re.finditer(r"([가-힣A-Za-z][가-힣A-Za-z\s]{1,14}?)\s*[:：\-]?\s*(\d{1,3},\d{3}|\d{4,6})\s*원", s):
             nm = m.group(1).strip()
-            if len(out["menu"]) < 12 and 2 <= len(nm) <= 14 and not re.search(
-                    r"(콜키지|주차|총|합계|결제|가격|금액|할인|원래|정가|기본|추가|인당|1인|포장|배달|예약금|병당)", nm):
-                if nm not in out["menu"]:
+            nm = re.sub(r"^(?:[가-힣]\s|메뉴\s*|가격\s*)", "", nm).strip()          # '인 세트' 같은 잘린 앞머리 제거
+            if len(out["menu"]) < 12 and 2 <= len(nm) <= 12 and nm.count(" ") <= 1 and not re.search(
+                    r"(콜키지|주차|총|합계|결제|가격|금액|할인|원래|정가|기본|추가|인당|1인|포장|배달|예약금|병당|리뷰|영수증|통해|이벤트|쿠폰|정도|대략|저희|우리)", nm) \
+                    and not re.search(r"(하나|두개|세개|해서|해요|어요|아요|는데|지만|으로|에서|이랑|하고|까지|부터|[을를은는이가도와과로])$", nm):
+                if nm not in out["menu"] and nm not in ("세트", "메뉴", "음식", "식사", "요리", "가격", "금액", "점심", "저녁", "런치", "디너"):
                     out["menu"].append(nm)
     return out
 
