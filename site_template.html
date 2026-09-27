@@ -43,7 +43,9 @@ a{color:inherit}
 #f-q::placeholder{color:var(--muted)}
 #q-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;width:32px;height:32px;border-radius:8px;cursor:pointer;color:var(--muted);display:none}
 #q-clear.on{display:block}
-#q-hint{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.5;min-height:18px}
+#q-hint{margin-top:8px;font-size:12px;color:var(--muted);line-height:1.5}
+#q-hint:empty{display:none}
+#sbhead{padding-bottom:12px}
 #q-hint b{color:var(--ink-2);font-weight:600}
 .chiprow{display:flex;gap:6px;overflow-x:auto;padding:2px 20px 10px;scrollbar-width:none}
 .chiprow::-webkit-scrollbar{display:none}
@@ -52,6 +54,11 @@ a{color:inherit}
 .chip.on{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .chip.cond.on{background:var(--brand);border-color:var(--brand);color:#fff}
 .chip input{display:none}
+.selrow{display:flex;gap:8px;padding:0 20px 10px}
+.selrow select{height:40px;border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:0 10px;font-size:13.5px;font-weight:600;cursor:pointer}
+#f-cat{flex:1;min-width:0}
+.chipwrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:6px;padding:0 20px 10px}
+.chipwrap .chip{text-align:center}
 .ctrls{display:flex;gap:10px;align-items:center;padding:0 20px 12px;font-size:12.5px;color:var(--muted)}
 .ctrls .rad{flex:1;display:flex;align-items:center;gap:8px}
 .ctrls input[type=range]{flex:1;accent-color:var(--brand)}
@@ -173,7 +180,9 @@ a.rvi:hover .t{color:var(--brand-ink)}
   .logo{width:28px;height:28px;border-radius:8px}
   .search{margin-top:10px}
   #f-q{height:44px}
-  .chiprow{padding:2px 16px 8px}
+  .selrow,.chipwrap{padding-left:16px;padding-right:16px}
+  .chipwrap{grid-template-columns:repeat(4,1fr)}
+  .chipwrap .chip{padding:7px 4px;font-size:12.5px}
   .ctrls{padding:0 16px 10px}
   #listhead{padding:8px 16px}
   #toggle{display:grid;place-items:center;position:absolute;right:12px;top:10px;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;z-index:2;color:var(--ink-2)}
@@ -202,17 +211,18 @@ a.rvi:hover .t{color:var(--brand-ink)}
       </div>
       <div id="q-hint"></div>
     </div>
-    <div class="chiprow" id="cats" role="group" aria-label="업종"></div>
-    <div class="chiprow" id="conds" role="group" aria-label="조건">
+    <div class="selrow">
+      <select id="f-cat" aria-label="업종"><option value="">전체 업종</option></select>
+      <select id="f-sort" aria-label="정렬"><option value="rel">관련도순</option><option value="dist">가까운순</option><option value="rev">후기 많은순</option><option value="name">이름순</option></select>
+    </div>
+    <div class="chipwrap" id="conds" role="group" aria-label="조건">
       <label class="chip cond"><input type="checkbox" id="f-free">콜키지 무료</label>
       <label class="chip cond"><input type="checkbox" id="f-fee">콜키지 가능</label>
       <label class="chip cond"><input type="checkbox" id="f-park">주차</label>
       <label class="chip cond"><input type="checkbox" id="f-room">룸·단체</label>
-      <label class="chip cond"><input type="checkbox" id="f-rev">후기 확인된 곳</label>
     </div>
     <div class="ctrls">
       <div class="rad"><span>반경</span><input id="f-rad" type="range" min="0.5" max="10" step="0.5" value="10" aria-label="반경"><span id="f-radv">10km</span></div>
-      <select id="f-sort" aria-label="정렬"><option value="rel">관련도순</option><option value="dist">가까운순</option><option value="rev">후기 많은순</option><option value="name">이름순</option></select>
     </div>
     <div id="listhead"><span><b id="r-cnt">0</b>곳</span><span id="r-note"></span></div>
     <div id="list" role="list"></div>
@@ -260,12 +270,17 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   $("h-cnt").textContent=(META.count!=null?META.count:DATA.length).toLocaleString();
   $("h-gen").textContent=META.generated||"-";
 
-  /* 업종 칩 */
-  var CAT_CHIPS=[["","전체"],["한식","한식"],["@고기","고기"],["일식","일식"],["중식","중식"],["양식","양식"],["술집","술집"],["@해물","해산물"],["분식","분식"],["치킨","치킨"],["아시아음식","아시아"],["간식","디저트·빵"],["뷔페","뷔페"]];
-  var catSel="";
-  CAT_CHIPS.forEach(function(c){var b=document.createElement("button");b.className="chip"+(c[0]===""?" on":"");b.textContent=c[1];b.setAttribute("data-cat",c[0]);
-    b.addEventListener("click",function(){catSel=c[0];Array.prototype.forEach.call($("cats").children,function(x){x.classList.toggle("on",x===b);});render(true);});
-    $("cats").appendChild(b);});
+
+  /* 업종 드롭다운: 대분류(개수순) + 자주 찾는 묶음 */
+  var catSel="",SPECIAL=[["@고기","고기·구이"],["@해물","해산물·회·초밥"]];
+  function addOpt(parent,v,label){var o=document.createElement("option");o.value=v;o.textContent=label;parent.appendChild(o);}
+  var gSp=document.createElement("optgroup");gSp.label="자주 찾는 묶음";
+  SPECIAL.forEach(function(s){catSel=s[0];var n=DATA.filter(catOk).length;addOpt(gSp,s[0],s[1]+" ("+n.toLocaleString()+")");});
+  catSel="";
+  var gMj=document.createElement("optgroup");gMj.label="업종";
+  Object.keys(MAJORS).sort(function(a,b){return MAJORS[b]-MAJORS[a];}).forEach(function(k){addOpt(gMj,k,k+" ("+MAJORS[k].toLocaleString()+")");});
+  $("f-cat").appendChild(gSp);$("f-cat").appendChild(gMj);
+  $("f-cat").addEventListener("change",function(){catSel=this.value;render(true);});
   function catOk(r){if(!catSel)return true;
     if(catSel==="@고기")return r._lc.indexOf("육류,고기")>=0||r._lc.indexOf("스테이크")>=0;
     if(catSel==="@해물")return r._lc.indexOf("해물,생선")>=0||r._lc.indexOf("참치회")>=0||r._lc.indexOf("초밥")>=0;
@@ -302,7 +317,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     if(t.raw.length>=2&&r._lr&&r._lr.indexOf(t.raw)>=0)return [30,"후기 제목"];
     return null;}
 
-  function st(){return {q:$("f-q").value.trim(),rad:parseFloat($("f-rad").value)*1000,free:$("f-free").checked,fee:$("f-fee").checked,park:$("f-park").checked,room:$("f-room").checked,rev:$("f-rev").checked,sort:$("f-sort").value};}
+  function st(){return {q:$("f-q").value.trim(),rad:parseFloat($("f-rad").value)*1000,free:$("f-free").checked,fee:$("f-fee").checked,park:$("f-park").checked,room:$("f-room").checked,rev:false,sort:$("f-sort").value};}
   function fv(r,k){return r.f&&r.f[k]?r.f[k]:null;}
   function apply(){
     var s=st(),pq=parseQuery(s.q),out=[];
@@ -359,7 +374,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   function render(reset){
     var out=apply();lastOut=out;cvList=out;shown=0;
     $("r-cnt").textContent=out.length.toLocaleString();
-    var s=st();$("r-note").textContent=(s.rad/1000)+"km 이내"+(catSel?" · "+($("cats").querySelector(".on")||{}).textContent:"");
+    var s=st();$("r-note").textContent=(s.rad/1000)+"km 이내"+(catSel?" · "+$("f-cat").options[$("f-cat").selectedIndex].textContent.replace(/\s*\(.*\)$/,""):"");
     var box=$("list");box.innerHTML="";
     if(!out.length){box.innerHTML='<div class="empty">조건에 맞는 곳이 없어요.<br>검색어를 바꾸거나 조건을 풀어 보세요.</div>';}
     else more();
@@ -532,7 +547,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   $("f-q").addEventListener("input",function(){$("q-clear").classList.toggle("on",!!this.value);clearTimeout(tmr);tmr=setTimeout(function(){if($("f-q").value.trim())$("f-sort").value="rel";render(true);},140);});
   $("q-clear").addEventListener("click",function(){$("f-q").value="";this.classList.remove("on");$("f-q").focus();render(true);});
   $("f-sort").addEventListener("change",function(){render(true);});
-  ["f-free","f-fee","f-park","f-room","f-rev"].forEach(function(id){$(id).addEventListener("change",function(){this.closest(".chip").classList.toggle("on",this.checked);render(true);});});
+  ["f-free","f-fee","f-park","f-room"].forEach(function(id){$(id).addEventListener("change",function(){this.closest(".chip").classList.toggle("on",this.checked);render(true);});});
   $("f-rad").addEventListener("input",function(){$("f-radv").textContent=parseFloat(this.value)+"km";clearTimeout(tmr);tmr=setTimeout(function(){render(true);},80);});
   $("toggle").addEventListener("click",function(){$("sidebar").classList.toggle("min");});
   $("theme").addEventListener("click",function(){var cur=dark()?"dark":"light",next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("theme",next);}catch(e){}drawCanvas();});

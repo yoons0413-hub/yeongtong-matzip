@@ -14,7 +14,8 @@
 | `review_match.py` | 매칭·원문 파싱·근거 추출 규칙 (수집기/정리기 공용) |
 | `search_terms.py` | 검색 동의어·업종 사전 (예: 초밥 → 스시·오마카세·초밥,롤) — 화면 검색도 이 사전을 사용 |
 | `clean_reviews.py` | 기존 데이터의 잘못 붙은 후기 재판정 (API 호출 없음) |
-| `rebuild_final2.py` | 카카오 로컬로 장소 목록 전수 갱신 (기존 후기 보존) |
+| `collect_places.py` | **장소 목록 수집** — 카카오 로컬 적응형 4분할 스윕(45곳 제한 우회, 누락 없음). 기존 후기 보존 |
+| `rebuild_final2.py` | (구버전) 900m 원 스윕 — 밀집 지역에서 식당이 누락되므로 사용 금지 |
 | `netfix.py`, `diag.py`, `check.py`, `proxycheck.py` | 사내망 SSL/프록시 보정·진단 |
 | `legacy/` | 이전 버전 수집기 (참고용, 실행하지 않음) |
 
@@ -42,7 +43,7 @@ python -m http.server 8000          # 브라우저에서 http://localhost:8000
 
 1. 이 폴더를 **공개(Public) 저장소**로 올립니다. (비공개 저장소의 GitHub Pages는 유료 플랜 필요) `keys.env`는 `.gitignore`로 제외됩니다.
 2. 저장소 **Settings → Secrets and variables → Actions → New repository secret**에 등록:
-   `NAVER_HUB_ID`, `NAVER_HUB_SECRET`, `KAKAO_JS_KEY`, (선택) `GEMINI_API_KEY`
+   `NAVER_HUB_ID`, `NAVER_HUB_SECRET`, `KAKAO_JS_KEY`, `KAKAO_REST_KEY`(장소 목록 갱신용), (선택) `GEMINI_API_KEY`
 3. **Settings → Pages → Build and deployment → Source: GitHub Actions** 선택
 4. 카카오 개발자 콘솔 → 내 앱 → 플랫폼 → Web → 사이트 도메인에 `https://<아이디>.github.io` 추가
 5. 이후 main에 push하면 `사이트 배포`가, 매일 새벽 4시 17분에는 `후기 수집` → `사이트 배포`가 자동으로 실행됩니다.

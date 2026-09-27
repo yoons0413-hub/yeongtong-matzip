@@ -1,0 +1,207 @@
+# -*- coding: utf-8 -*-
+"""
+collect_places.py — 카카오 로컬로 반경 내 음식점을 '빠짐없이' 수집 (적응형 4분할 스윕)
+
+왜 새로 만들었나
+  카카오 카테고리 검색은 한 번에 최대 45곳(15개 × 3쪽)까지만 돌려준다.
+  이전 rebuild_final2.py 는 900m 원으로 훑어서, 식당이 밀집한 곳(영통구청·인계동 등)은
+  45곳에서 잘려 나머지가 통째로 빠졌다. (예: 영통구 효원로 '스시선' 누락)
+
+방식
+  1) 반경 원을 감싸는 사각형에서 시작
+  2) 사각형 안 음식점 수(meta.total_count)가 45를 넘으면 4등분해서 다시 조회 (재귀)
+  3) 45 이하가 된 칸에서만 1~3쪽을 받아 모은다 → 누락 없음
+  4) 원 밖 사각형은 건너뛴다
+
+기존 데이터 처리
+  · 같은 카카오 ID 는 후기·근거·메뉴·수집일을 그대로 보존하고, 이름/주소/전화/업종만 최신으로 갱신
+  · 이번 스윕에서 안 나온 기존 식당은 (스윕이 오류 없이 끝났을 때만) 폐업/이전으로 보고 제외
+
+무과금: 카카오 로컬 무료 쿼터 안에서만 동작 (--max-calls 로 상한, 기본 30,000콜).
+사용: python collect_places.py [--radius 10] [--max-calls 30000] [--dry]
+"""
+import os, sys, json, math, time, argparse, datetime
+import urllib.request, urllib.parse, urllib.error
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+os.chdir(HERE)
+try:
+    import netfix
+    _open = netfix.urlopen
+except Exception:
+    def _open(req, timeout=20):
+        return urllib.request.urlopen(req, timeout=timeout)
+
+
+def load_env():
+    env = dict(os.environ)
+    p = os.path.join(HERE, "keys.env")
+    if os.path.exists(p):
+        for line in open(p, encoding="utf-8-sig"):
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                env.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    return env
+
+
+ENV = load_env()
+KEY = ENV.get("KAKAO_REST_KEY", "")
+ap = argparse.ArgumentParser()
+ap.add_argument("--data", default="restaurants_all.json")
+ap.add_argument("--radius", type=float, default=10.0, help="km")
+ap.add_argument("--max-calls", type=int, default=30000)
+ap.add_argument("--code", default="FD6", help="카카오 카테고리 코드 (FD6=음식점, CE7=카페)")
+ap.add_argument("--dry", action="store_true", help="저장하지 않고 개수만 출력")
+args = ap.parse_args()
+
+CLAT, CLNG = 37.2596035813079, 127.04662480454          # 영통구청
+RM = args.radius * 1000
+C = {"calls": 0, "fail": 0, "cells": 0, "split": 0, "dense": 0}
+DENSE_WORDS = ["한식", "중식", "일식", "양식", "분식", "치킨", "피자", "고기", "국밥", "면", "술집", "카페", "베이커리", "패스트푸드", "아시아", "뷔페", "음식점"]
+FOUND = {}
+
+
+def hav(la, lo):
+    p1, p2 = math.radians(CLAT), math.radians(la)
+    dp, dl = p2 - p1, math.radians(lo - CLNG)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 6371000 * 2 * math.asin(math.sqrt(a))
+
+
+def kw_api(params):
+    return api(params, "https://dapi.kakao.com/v2/local/search/keyword.json")
+
+
+def api(params, url="https://dapi.kakao.com/v2/local/search/category.json"):
+    if C["calls"] >= args.max_calls:
+        raise RuntimeError("호출 상한 도달(--max-calls)")
+    qs = urllib.parse.urlencode(params)
+    delay = 1.0
+    for a in range(5):
+        C["calls"] += 1
+        try:
+            req = urllib.request.Request(url + "?" + qs,
+                                         headers={"Authorization": f"KakaoAK {KEY}"})
+            with _open(req, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403):
+                raise RuntimeError(f"카카오 인증/권한 오류 HTTP {e.code} — KAKAO_REST_KEY 확인")
+            if e.code == 429:
+                print(f"   [429] 카카오 속도 제한 → {delay:.0f}초 대기 (과금 아님)")
+        except Exception:
+            pass
+        time.sleep(delay); delay *= 2
+    C["fail"] += 1
+    return None
+
+
+def rect_outside_circle(x1, y1, x2, y2):
+    # 사각형에서 중심에 가장 가까운 점까지 거리 > 반경이면 건너뜀
+    nx, ny = min(max(CLNG, x1), x2), min(max(CLAT, y1), y2)
+    return hav(ny, nx) > RM + 50
+
+
+def sweep(x1, y1, x2, y2, depth=0):
+    if rect_outside_circle(x1, y1, x2, y2):
+        return
+    rect = f"{x1:.6f},{y1:.6f},{x2:.6f},{y2:.6f}"
+    base = {"category_group_code": args.code, "rect": rect, "size": 15}
+    d = api(dict(base, page=1))
+    if d is None:
+        return
+    total = d.get("meta", {}).get("total_count", 0)
+    if total == 0:
+        return
+    # 45곳 초과 → 4분할 (칸 한 변이 약 20m 미만이면 더 못 쪼갬)
+    if total > 45 and (x2 - x1) > 0.0002:
+        C["split"] += 1
+        mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+        for a, b, c, e in ((x1, y1, mx, my), (mx, y1, x2, my), (x1, my, mx, y2), (mx, my, x2, y2)):
+            sweep(a, b, c, e, depth + 1)
+        return
+    C["cells"] += 1
+    if total > 45:
+        # 더 못 쪼개는 칸(대형 건물·푸드코트 등에 수십 곳이 같은 좌표) → 업종 단어별 키워드 검색으로 보충
+        C["dense"] += 1
+        for kw in DENSE_WORDS:
+            for page in (1, 2, 3):
+                dd = kw_api(dict(query=kw, category_group_code=args.code, rect=rect, size=15, page=page))
+                if not dd:
+                    break
+                for doc in dd.get("documents", []):
+                    FOUND[doc["id"]] = doc
+                if dd.get("meta", {}).get("is_end", True):
+                    break
+    docs = list(d.get("documents", []))
+    page = 1
+    while not d.get("meta", {}).get("is_end", True) and page < 3:
+        page += 1
+        d = api(dict(base, page=page))
+        if d is None:
+            break
+        docs += d.get("documents", [])
+    for doc in docs:
+        FOUND[doc["id"]] = doc
+    if C["cells"] % 50 == 0:
+        print(f"   ...칸 {C['cells']} · 분할 {C['split']} · 수집 {len(FOUND):,}곳 · 콜 {C['calls']:,}", flush=True)
+
+
+def main():
+    if not KEY:
+        print("[오류] KAKAO_REST_KEY 가 없습니다 (keys.env 또는 환경변수)"); sys.exit(1)
+    T0 = time.time()
+    dlat = RM / 111320.0
+    dlng = RM / (111320.0 * math.cos(math.radians(CLAT)))
+    print(f"[장소] 영통구청 반경 {args.radius}km · 카테고리 {args.code} · 적응형 4분할 스윕 시작", flush=True)
+    try:
+        sweep(CLNG - dlng, CLAT - dlat, CLNG + dlng, CLAT + dlat)
+    except RuntimeError as e:
+        print("[중단]", e)
+        C["fail"] += 1
+    recs_new = {}
+    for doc in FOUND.values():
+        la, lo = float(doc["y"]), float(doc["x"])
+        dm = hav(la, lo)
+        if dm <= RM:
+            recs_new[doc["id"]] = (doc, la, lo, dm)
+    print(f"[장소] 스윕 완료 {len(recs_new):,}곳 (반경 내) · 콜 {C['calls']:,} · 실패 {C['fail']} · 밀집칸 보충 {C['dense']} · {time.time()-T0:.0f}초", flush=True)
+    if args.dry:
+        return
+
+    d = json.load(open(args.data, encoding="utf-8")) if os.path.exists(args.data) else {"meta": {}, "restaurants": []}
+    old = {r["id"]: r for r in d["restaurants"]}
+    out, added = [], 0
+    for pid, (doc, la, lo, dm) in recs_new.items():
+        r = old.get(pid)
+        if r is None:
+            added += 1
+            r = {"id": pid, "reviews": [], "facts": {}, "menu": [], "summary": None, "sources": [], "verified": False,
+                 "corkage_free": False, "corkage_fee": None, "corkage_no": False, "parking": False, "parking_note": None,
+                 "room": False, "room_max": None, "ev": None}
+        r.update({"name": doc["place_name"], "category": doc.get("category_name", ""), "phone": doc.get("phone", ""),
+                  "addr": doc.get("road_address_name") or doc.get("address_name", ""),
+                  "lat": round(la, 6), "lng": round(lo, 6),
+                  "place_url": doc.get("place_url", ""), "dist_m": round(dm)})
+        out.append(r)
+    gone = [r for pid, r in old.items() if pid not in recs_new]
+    if C["fail"]:
+        # 스윕이 불완전하면 기존 식당을 지우지 않는다 (안전)
+        out += [r for r in gone]
+        print(f"[주의] 조회 실패가 있어 기존 {len(gone):,}곳은 삭제하지 않고 유지")
+        gone_n = 0
+    else:
+        gone_n = len(gone)
+    out.sort(key=lambda r: r["dist_m"])
+    d["restaurants"] = out
+    d["meta"].update({"center": [CLAT, CLNG], "center_name": "영통구청", "radius_m": RM,
+                      "generated": datetime.date.today().isoformat(),
+                      "source": "Kakao Local FD6 (adaptive quadtree sweep) + 네이버 블로그 원문 검증"})
+    json.dump(d, open(args.data, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"[장소] 저장 {len(out):,}곳 · 신규 {added:,} · 제외(폐업/이전 추정) {gone_n:,} · 후기 보존 {sum(1 for r in out if r.get('reviews')):,}곳")
+
+
+if __name__ == "__main__":
+    main()
