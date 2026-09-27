@@ -376,6 +376,36 @@ def apply_record(r, kept, facts, menu, summary):
     apply_flat(r)
 
 
+def write_summary(d, done, targets):
+    """GitHub Actions 실행 화면(Summary)에 보이는 요약표"""
+    p = os.environ.get("GITHUB_STEP_SUMMARY")
+    if not p:
+        return
+    R = d["restaurants"]; m = d["meta"]
+    tids = set(r["id"] for r in targets)
+    got = [r for r in R if r["id"] in tids and r.get("collected") == TODAY]
+    newrev = [r for r in got if r.get("reviews")]
+    lines = [f"## 후기 수집 결과 ({m.get('reviews_updated','')} KST)", "",
+             "| 항목 | 값 |", "|---|---|",
+             f"| 이번에 처리 | {done:,}곳 |",
+             f"| 이번에 후기 확보 | {len(newrev):,}곳 (후기 {sum(len(r['reviews']) for r in newrev):,}건) |",
+             f"| 이번에 조건정보 확보 | {sum(1 for r in got if r.get('facts')):,}곳 |",
+             f"| 네이버 검색 호출 | {STAT['naver']:,}건 (오늘 누적 {STATE['naver']:,}) |",
+             f"| 블로그 원문 열람 | 성공 {STAT['fetch_ok']:,} / 실패 {STAT['fetch_fail']:,} |",
+             f"| **전체 진행률** | **{m.get('collected_n',0):,} / {len(R):,}곳 수집 · 후기 보유 {m.get('with_reviews_n',0):,}곳** |", ""]
+    if newrev:
+        lines += ["### 이번에 후기가 붙은 곳 (최대 20곳)", "", "| 식당 | 업종 | 후기 | 콜키지 | 주차 | 룸 |", "|---|---|---|---|---|---|"]
+        for r in newrev[:20]:
+            f = r.get("facts") or {}
+            cell = lambda k, t: (t(f[k]) if f.get(k) else "-")
+            lines.append(f"| {r['name']} | {(r.get('category') or '').split('>')[-1].strip()} | {len(r['reviews'])} | "
+                         f"{cell('corkage', lambda x: {'free':'무료','paid':x.get('fee') or '가능','no':'불가'}[x['v']])} | "
+                         f"{cell('parking', lambda x: '가능' if x['v'] else '어려움')} | {cell('room', lambda x: '있음' if x['v'] else '없음')} |")
+    if STAT["fetch_ok"] == 0 and STAT["fetch_fail"] > 20:
+        lines += ["", "> ⚠️ 블로그 원문 열람이 모두 실패했습니다. 네이버가 접속을 막았을 수 있습니다(발췌 기준으로만 판정됨)."]
+    open(p, "a", encoding="utf-8").write("\n".join(lines) + "\n")
+
+
 def main():
     if not (NID and NSEC):
         print("[오류] NAVER_HUB_ID / NAVER_HUB_SECRET 이 없습니다 (keys.env 또는 환경변수)"); return
@@ -434,8 +464,14 @@ def main():
             print(f"  ({done}/{len(targets)}) {r['name'][:18]:18s} 후기 {len(kept)}건 {fl}", flush=True)
             if done % 20 == 0:
                 save()
-    save()
+    # 수집 현황을 meta 에 기록 → 사이트 헤더에 표시
     R2 = d["restaurants"]
+    kst = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
+    d["meta"]["reviews_updated"] = kst.strftime("%Y-%m-%d %H:%M")
+    d["meta"]["collected_n"] = sum(1 for r in R2 if r.get("collected"))
+    d["meta"]["with_reviews_n"] = sum(1 for r in R2 if r.get("reviews"))
+    save()
+    write_summary(d, done, targets)
     print(f"\n[v5] 완료 {done}곳 · 네이버 {STAT['naver']}콜 · 원문 성공 {STAT['fetch_ok']}/실패 {STAT['fetch_fail']} · "
           f"채택 후기 {STAT['kept']} · 제외 {STAT['reject']} · Gemini {STAT['gemini']}콜(인용 불일치 거부 {STAT['gem_rejected_quote']})")
     print(f"[v5] 전체 후기보유 {sum(1 for r in R2 if r.get('reviews'))}곳 · 콜키지무료 {sum(1 for r in R2 if r.get('corkage_free'))} · "
