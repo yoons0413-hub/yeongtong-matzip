@@ -1,0 +1,25 @@
+# 진단용: 네이버 검색어 해석 비교 (수동 실행)
+name: 검색 진단
+on:
+  workflow_dispatch:
+    inputs:
+      queries: { description: "쉼표로 구분한 검색어 (비우면 기본값)", default: "" }
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - env:
+          NAVER_HUB_ID: ${{ secrets.NAVER_HUB_ID }}
+          NAVER_HUB_SECRET: ${{ secrets.NAVER_HUB_SECRET }}
+          QUERIES: ${{ inputs.queries }}
+        run: |
+          IFS=',' read -ra Q <<< "$QUERIES"
+          python probe_search.py "${Q[@]}"
+      - run: |
+          git config user.name "collector-bot"; git config user.email "collector-bot@users.noreply.github.com"
+          git add probe_log.json; git commit -m "diag: 검색 진단" || exit 0; git pull --rebase; git push
