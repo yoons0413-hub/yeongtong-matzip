@@ -94,7 +94,7 @@ def over_budget():
 
 
 # ── 네이버 블로그 검색 ────────────────────────────────────────────
-def naver_blog(q, n=30):
+def naver_blog(q, n=100):
     with LOCK:
         if STATE["naver"] >= args.max_naver:
             raise RuntimeError("하루 네이버 호출 상한 도달")
@@ -282,7 +282,7 @@ def process(r, name_index, debug=False):
     br = "" if re.fullmatch(r"(본|직영|\d+호)?", branch or "") else branch
     region = area if not (area and area in r["name"]) else ""
     q1 = " ".join(x for x in [core, br or region, leaf] if x)
-    items = naver_blog(q1, 30)
+    items = naver_blog(q1, 100)
     cands = []
     log = {"id": r["id"], "name": r["name"], "q": [q1], "search": [], "body": []}
 
@@ -303,7 +303,7 @@ def process(r, name_index, debug=False):
         road = re.search(r"([가-힣]+)(?:로|길)", r.get("addr") or "")
         q2 = f"{core} {road.group(1) if road else area} 맛집"
         log["q"].append(q2)
-        judge(naver_blog(q2, 30))
+        judge(naver_blog(q2, 100))
 
     rank = {"strong": 0, "name": 1, "weak": 2}
     cands.sort(key=lambda c: (rank[c["lv"]], -int(c["date"] or 0)))
