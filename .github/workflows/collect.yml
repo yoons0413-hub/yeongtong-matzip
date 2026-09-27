@@ -1,12 +1,13 @@
-# 매일 새벽(한국시간 04:17) 후기 수집기를 돌려 데이터를 갱신하고 커밋 → 배포 워크플로가 자동 실행됨
+# 4시간마다(한국시간 01·05·09·13·17·21시 17분) 후기 수집기를 돌려 데이터를 갱신하고 커밋 → 배포 워크플로가 자동 실행됨
+# 1회 400곳 × 하루 6회 = 2,400곳/일. 전부 수집한 뒤에는 할 일이 없어 1분 안에 끝남(45일 지난 곳만 재수집)
 # 수동 실행: GitHub > Actions > 후기 수집 > Run workflow (대상 수·검색어 지정 가능)
 name: 후기 수집
 on:
   schedule:
-    - cron: "17 19 * * *"      # UTC 19:17 = KST 04:17
+    - cron: "17 */4 * * *"     # UTC 0·4·8·12·16·20시 17분 = KST 9·13·17·21·1·5시 17분
   workflow_dispatch:
     inputs:
-      limit:  { description: "처리할 식당 수", default: "1000" }
+      limit:  { description: "처리할 식당 수", default: "400" }
       query:  { description: "업종/검색어로 대상 제한 (예: 초밥, 비우면 전체)", default: "" }
       radius: { description: "반경 km", default: "10" }
       ids:    { description: "특정 카카오 ID만 재수집(쉼표 구분, 비우면 무시)", default: "" }
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,8 +36,8 @@ jobs:
           NAVER_HUB_SECRET: ${{ secrets.NAVER_HUB_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python enrich_v5.py --limit "${{ inputs.limit || '1000' }}" --query "${{ inputs.query }}" \
-            --radius "${{ inputs.radius || '10' }}" --id "${{ inputs.ids }}" --workers 2 --max-naver 20000 --budget-min 75
+          python enrich_v5.py --limit "${{ inputs.limit || '400' }}" --query "${{ inputs.query }}" \
+            --radius "${{ inputs.radius || '10' }}" --id "${{ inputs.ids }}" --workers 2 --max-naver 20000 --budget-min 40
       - name: 변경사항 커밋
         run: |
           git config user.name  "collector-bot"
