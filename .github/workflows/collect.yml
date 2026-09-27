@@ -6,7 +6,7 @@ on:
     - cron: "17 19 * * *"      # UTC 19:17 = KST 04:17
   workflow_dispatch:
     inputs:
-      limit:  { description: "처리할 식당 수", default: "300" }
+      limit:  { description: "처리할 식당 수", default: "1000" }
       query:  { description: "업종/검색어로 대상 제한 (예: 초밥, 비우면 전체)", default: "" }
       radius: { description: "반경 km", default: "10" }
       ids:    { description: "특정 카카오 ID만 재수집(쉼표 구분, 비우면 무시)", default: "" }
@@ -35,7 +35,7 @@ jobs:
           NAVER_HUB_SECRET: ${{ secrets.NAVER_HUB_SECRET }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python enrich_v5.py --limit "${{ inputs.limit || '300' }}" --query "${{ inputs.query }}" \
+          python enrich_v5.py --limit "${{ inputs.limit || '1000' }}" --query "${{ inputs.query }}" \
             --radius "${{ inputs.radius || '10' }}" --id "${{ inputs.ids }}" --workers 2 --max-naver 20000 --budget-min 75
       - name: 변경사항 커밋
         run: |
