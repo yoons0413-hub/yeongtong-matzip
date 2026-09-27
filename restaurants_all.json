@@ -34,7 +34,8 @@
    "facts": {},
    "menu": [],
    "corkage_no": false,
-   "ev": null
+   "ev": null,
+   "collected": "2026-09-27"
   },
   {
    "id": "2136574277",
@@ -100,7 +101,8 @@
    "facts": {},
    "menu": [],
    "corkage_no": false,
-   "ev": null
+   "ev": null,
+   "collected": "2026-09-27"
   },
   {
    "id": "16918598",
@@ -218,7 +220,8 @@
    "facts": {},
    "menu": [],
    "corkage_no": false,
-   "ev": null
+   "ev": null,
+   "collected": "2026-09-27"
   },
   {
    "id": "1052237976",
@@ -230,20 +233,139 @@
    "lng": 127.045343,
    "place_url": "http://place.map.kakao.com/1052237976",
    "dist_m": 117,
-   "reviews": [],
+   "reviews": [
+    {
+     "title": "[영통구청 맛집] 수원 어복쟁반 메뉴가 있는 수원 한정식 맛집 온미....",
+     "link": "https://blog.naver.com/happyday3121/224337687008",
+     "blogger": "JUST 설 LIFE",
+     "date": "20260706",
+     "excerpt": "경기도 수원시 영통구 매탄로108번길 52 온미관 수원영통",
+     "lv": "strong",
+     "why": [
+      "지도카드 상호 일치"
+     ],
+     "body": true
+    },
+    {
+     "title": "영통구 맛집, 수원 영통구청옆 온미관 어복쟁반 2인세트 얼큰곰탕 ....",
+     "link": "https://blog.naver.com/sunpower621/222721221116",
+     "blogger": "엉터리 식객",
+     "date": "20220504",
+     "excerpt": "열 발자국만 걸으시면 바로 영통 맛집 온미관이더라구요",
+     "lv": "strong",
+     "why": [
+      "지도카드 상호 일치"
+     ],
+     "body": true
+    },
+    {
+     "title": "[영통구청맛집] 온미관에서 담백하고 뜨끈한 보양식 수원어복쟁반 ....",
+     "link": "https://blog.naver.com/kkimminjiiii/224404021035",
+     "blogger": "초싸이언",
+     "date": "20260907",
+     "excerpt": "오늘은 최근 다녀온 영통의 핫한 한식 맛집 온미관 영통본점 후기를 들고왔어요.",
+     "lv": "strong",
+     "why": [
+      "지도카드 상호 일치"
+     ],
+     "body": true
+    },
+    {
+     "title": "수원나혜석거리맛집 온미관 매탄동 한식 찾으신다면 어복쟁반으로 ....",
+     "link": "https://blog.naver.com/ezkang777/223798493921",
+     "blogger": "디디의 대나무숲",
+     "date": "20250316",
+     "excerpt": "오늘은 수원나혜석거리맛집으로 유명한 온미관 방문한 후기 알려드릴게요!",
+     "lv": "strong",
+     "why": [
+      "지도카드 상호 일치"
+     ],
+     "body": true
+    },
+    {
+     "title": "안국역 맛집 온미관 안국의 깨끗하고 맛있는 보쌈 냉면과 곰탕, 가....",
+     "link": "https://blog.naver.com/bibada9thart/223426826596",
+     "blogger": "비바다의 받아쓰기 BIBADA 9th Art",
+     "date": "20240425",
+     "excerpt": "지하철 3호선 안국역 2번 출구에 나와서 북쪽으로 직진하면 저렇게 로또 간판과 오른쪽 대각선으로 들어가는 샛길로 가면 온미관 방향의 이정표가 보인다",
+     "lv": "strong",
+     "why": [
+      "지도카드 상호 일치"
+     ],
+     "body": true
+    },
+    {
+     "title": "온미관 안국",
+     "link": "https://solano.tistory.com/166",
+     "blogger": "DICAPOEM",
+     "date": "20230825",
+     "excerpt": "온마관 본점.과 영통구청점 2곳 있구나. 실내 분위기 좋고, 가격도 약간 저렴하여 젊은이들이 많은 것 같다. 오늘은 그냥 보기만 하고 다음을 기약한다. . . . 별실에서 가족모임도 고려해 봄직한데 약간...",
+     "lv": "name",
+     "why": [
+      "지역 일치",
+      "제목에 상호"
+     ],
+     "body": false
+    }
+   ],
    "corkage_free": false,
    "corkage_fee": null,
-   "parking": false,
-   "parking_note": null,
-   "room": false,
+   "parking": true,
+   "parking_note": "주차 가능",
+   "room": true,
    "room_max": null,
-   "summary": null,
-   "sources": [],
-   "verified": false,
-   "facts": {},
-   "menu": [],
+   "summary": "영통구청 룸 식당 찾는다면 온미관 수원 영통 추천!",
+   "sources": [
+    "https://blog.naver.com/happyday3121/224337687008",
+    "https://blog.naver.com/sunpower621/222721221116",
+    "https://blog.naver.com/kkimminjiiii/224404021035",
+    "https://blog.naver.com/ezkang777/223798493921",
+    "https://blog.naver.com/bibada9thart/223426826596",
+    "https://solano.tistory.com/166"
+   ],
+   "verified": true,
+   "facts": {
+    "parking": {
+     "v": true,
+     "note": "주차 가능",
+     "q": "영통구청주차장",
+     "src": "https://blog.naver.com/happyday3121/224337687008",
+     "n": 3,
+     "conflict": 1,
+     "conf": "low",
+     "srcs": [
+      "https://blog.naver.com/happyday3121/224337687008",
+      "https://blog.naver.com/sunpower621/222721221116",
+      "https://blog.naver.com/kkimminjiiii/224404021035"
+     ]
+    },
+    "room": {
+     "v": true,
+     "max": null,
+     "q": "안쪽에는 공간분리된 룸도 있어서",
+     "src": "https://blog.naver.com/happyday3121/224337687008",
+     "n": 5,
+     "conflict": 0,
+     "conf": "high",
+     "srcs": [
+      "https://blog.naver.com/happyday3121/224337687008",
+      "https://blog.naver.com/sunpower621/222721221116",
+      "https://blog.naver.com/kkimminjiiii/224404021035"
+     ]
+    }
+   },
+   "menu": [
+    "인 세트",
+    "보쌈",
+    "물냉면 하나",
+    "통해 영수증 리뷰를 남겨서"
+   ],
    "corkage_no": false,
-   "ev": null
+   "ev": {
+    "parking": "영통구청주차장",
+    "room": "안쪽에는 공간분리된 룸도 있어서"
+   },
+   "collected": "2026-09-27"
   },
   {
    "id": "1527347013",
@@ -268,7 +390,8 @@
    "facts": {},
    "menu": [],
    "corkage_no": false,
-   "ev": null
+   "ev": null,
+   "collected": "2026-09-27"
   },
   {
    "id": "11886687",
