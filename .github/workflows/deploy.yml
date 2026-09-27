@@ -1,0 +1,37 @@
+# main 에 push 되거나 '후기 수집'이 끝날 때마다 index.html 을 새로 빌드해 GitHub Pages 에 자동 배포
+name: 사이트 배포
+on:
+  push:
+    branches: [main]
+  workflow_run:                 # 수집 봇의 커밋은 push 트리거를 못 깨우므로, 수집이 끝나면 여기서 이어서 배포
+    workflows: ["후기 수집"]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.dep.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: index.html 빌드
+        env:
+          KAKAO_JS_KEY: ${{ secrets.KAKAO_JS_KEY }}
+        run: |
+          mkdir -p _site
+          python build_site.py restaurants_all.json _site/index.html
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+      - id: dep
+        uses: actions/deploy-pages@v4

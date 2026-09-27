@@ -1,0 +1,19 @@
+# 비밀키 — 절대 커밋 금지 (GitHub 에서는 Settings > Secrets 사용)
+keys.env
+*.env
+!keys.env.example
+
+# 수집 캐시/백업 (용량 큼, 재생성 가능)
+body_cache.json
+enrich_cache.json
+jina_cache.json
+restaurants_all.orig.json
+restaurants_raw.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# 빌드 산출물 (배포는 Actions 가 매번 새로 빌드)
+index.html
+_site/

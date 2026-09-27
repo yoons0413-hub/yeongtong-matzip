@@ -1,0 +1,658 @@
+[
+ {
+  "id": "mock-0001",
+  "name": "황금양꼬치 영통점",
+  "category": "양꼬치",
+  "category_major": "중식",
+  "category_sub": "양꼬치",
+  "genre": "양꼬치",
+  "menu": [
+   {
+    "name": "양꼬치",
+    "price": 18000
+   },
+   {
+    "name": "양갈비",
+    "price": 25000
+   },
+   {
+    "name": "꿔바로우",
+    "price": 19000
+   }
+  ],
+  "corkage": 20000,
+  "corkage_text": "20,000원",
+  "room": true,
+  "room_size_bucket": "0-6",
+  "group_capacity_bucket": "~20",
+  "parking": true,
+  "lat": 37.257,
+  "lng": 127.046,
+  "address": "경기 수원시 영통구 영통로 100",
+  "road_address": "경기 수원시 영통구 영통로 100",
+  "phone": "031-000-1001",
+  "place_url": "",
+  "dist_m": 292,
+  "sources": 12,
+  "verified": "2026-09-10",
+  "confidence": "high",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0002",
+  "name": "발해양꼬치 (샘플)",
+  "category": "양꼬치",
+  "category_major": "중식",
+  "category_sub": "양꼬치",
+  "genre": "양꼬치",
+  "menu": [
+   {
+    "name": "양꼬치",
+    "price": 17000
+   },
+   {
+    "name": "양볶음밥",
+    "price": 9000
+   }
+  ],
+  "corkage": 0,
+  "corkage_text": "무료",
+  "room": false,
+  "room_size_bucket": null,
+  "group_capacity_bucket": "~20",
+  "parking": true,
+  "lat": 37.25949,
+  "lng": 127.0449,
+  "address": "경기 수원시 영통구 매탄로 21",
+  "road_address": "경기 수원시 영통구 매탄로 21",
+  "phone": "031-000-1002",
+  "place_url": "",
+  "dist_m": 142,
+  "sources": 31,
+  "verified": "2026-09-08",
+  "confidence": "high",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0003",
+  "name": "매탄 훠궈하우스",
+  "category": "양꼬치",
+  "category_major": "중식",
+  "category_sub": "훠궈",
+  "genre": "훠궈",
+  "menu": [
+   {
+    "name": "훠궈 무한리필",
+    "price": 25000
+   },
+   {
+    "name": "마라탕",
+    "price": 13000
+   }
+  ],
+  "corkage": null,
+  "corkage_text": null,
+  "room": true,
+  "room_size_bucket": "6-8",
+  "group_capacity_bucket": "21-40",
+  "parking": true,
+  "lat": 37.252,
+  "lng": 127.052,
+  "address": "경기 수원시 영통구 매탄동 500",
+  "road_address": "경기 수원시 영통구 매탄동 500",
+  "phone": "031-000-1003",
+  "place_url": "",
+  "dist_m": 975,
+  "sources": 8,
+  "verified": "2026-08-30",
+  "confidence": "medium",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0004",
+  "name": "영통 삼겹살 명가",
+  "category": "양꼬치",
+  "category_major": "한식",
+  "category_sub": "구이",
+  "genre": "삼겹살",
+  "menu": [
+   {
+    "name": "삼겹살",
+    "price": 16000
+   },
+   {
+    "name": "목살",
+    "price": 15000
+   },
+   {
+    "name": "된장찌개",
+    "price": 8000
+   }
+  ],
+  "corkage": 10000,
+  "corkage_text": "10,000원",
+  "room": true,
+  "room_size_bucket": "6-8",
+  "group_capacity_bucket": "~20",
+  "parking": true,
+  "lat": 37.264,
+  "lng": 127.044,
+  "address": "경기 수원시 영통구 봉영로 12",
+  "road_address": "경기 수원시 영통구 봉영로 12",
+  "phone": "031-000-1004",
+  "place_url": "",
+  "dist_m": 537,
+  "sources": 22,
+  "verified": "2026-09-05",
+  "confidence": "high",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0005",
+  "name": "광교 스시 오마카세",
+  "category": "양꼬치",
+  "category_major": "일식",
+  "category_sub": "초밥",
+  "genre": "오마카세",
+  "menu": [
+   {
+    "name": "오마카세",
+    "price": 80000
+   },
+   {
+    "name": "런치 오마카세",
+    "price": 45000
+   }
+  ],
+  "corkage": 30000,
+  "corkage_text": "30,000원",
+  "room": true,
+  "room_size_bucket": "0-6",
+  "group_capacity_bucket": null,
+  "parking": true,
+  "lat": 37.295,
+  "lng": 127.05,
+  "address": "경기 수원시 영통구 광교중앙로 140",
+  "road_address": "경기 수원시 영통구 광교중앙로 140",
+  "phone": "031-000-1005",
+  "place_url": "",
+  "dist_m": 3948,
+  "sources": 5,
+  "verified": "2026-07-28",
+  "confidence": "medium",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0006",
+  "name": "능동 마라탕",
+  "category": "양꼬치",
+  "category_major": "중식",
+  "category_sub": "마라탕",
+  "genre": "마라탕",
+  "menu": [
+   {
+    "name": "마라탕",
+    "price": 12000
+   },
+   {
+    "name": "꿔바로우",
+    "price": 18000
+   }
+  ],
+  "corkage": null,
+  "corkage_text": null,
+  "room": false,
+  "room_size_bucket": null,
+  "group_capacity_bucket": "~20",
+  "parking": false,
+  "lat": 37.26,
+  "lng": 127.052,
+  "address": "경기 수원시 영통구 능동로 33",
+  "road_address": "경기 수원시 영통구 능동로 33",
+  "phone": "031-000-1006",
+  "place_url": "",
+  "dist_m": 489,
+  "sources": 14,
+  "verified": "2026-09-01",
+  "confidence": "medium",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0007",
+  "name": "아주냉면 영통점",
+  "category": "양꼬치",
+  "category_major": "한식",
+  "category_sub": "냉면",
+  "genre": "냉면",
+  "menu": [
+   {
+    "name": "평양냉면",
+    "price": 14000
+   },
+   {
+    "name": "수육",
+    "price": 25000
+   }
+  ],
+  "corkage": 0,
+  "corkage_text": "무료",
+  "room": false,
+  "room_size_bucket": null,
+  "group_capacity_bucket": "~20",
+  "parking": false,
+  "lat": 37.25,
+  "lng": 127.04,
+  "address": "경기 수원시 영통구 아주로 7",
+  "road_address": "경기 수원시 영통구 아주로 7",
+  "phone": "031-000-1007",
+  "place_url": "",
+  "dist_m": 1213,
+  "sources": 19,
+  "verified": "2026-09-03",
+  "confidence": "high",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0008",
+  "name": "살라댕 파스타",
+  "category": "양꼬치",
+  "category_major": "양식",
+  "category_sub": "이탈리안",
+  "genre": "파스타",
+  "menu": [
+   {
+    "name": "파스타",
+    "price": 19000
+   },
+   {
+    "name": "스테이크",
+    "price": 38000
+   }
+  ],
+  "corkage": 25000,
+  "corkage_text": "25,000원",
+  "room": true,
+  "room_size_bucket": "0-6",
+  "group_capacity_bucket": null,
+  "parking": true,
+  "lat": 37.28,
+  "lng": 127.06,
+  "address": "경기 수원시 영통구 센트럴타운로 55",
+  "road_address": "경기 수원시 영통구 센트럴타운로 55",
+  "phone": "031-000-1008",
+  "place_url": "",
+  "dist_m": 2564,
+  "sources": 7,
+  "verified": "2026-08-21",
+  "confidence": "medium",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0009",
+  "name": "북문 갈비탕",
+  "category": "양꼬치",
+  "category_major": "한식",
+  "category_sub": "탕",
+  "genre": "갈비탕",
+  "menu": [
+   {
+    "name": "갈비탕",
+    "price": 13000
+   },
+   {
+    "name": "왕갈비찜",
+    "price": 42000
+   }
+  ],
+  "corkage": null,
+  "corkage_text": null,
+  "room": true,
+  "room_size_bucket": "6-8",
+  "group_capacity_bucket": "21-40",
+  "parking": true,
+  "lat": 37.27,
+  "lng": 127.035,
+  "address": "경기 수원시 영통구 북문로 9",
+  "road_address": "경기 수원시 영통구 북문로 9",
+  "phone": "031-000-1009",
+  "place_url": "",
+  "dist_m": 1540,
+  "sources": 11,
+  "verified": "2026-08-15",
+  "confidence": "medium",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0010",
+  "name": "영통 곱창 소금구이",
+  "category": "양꼬치",
+  "category_major": "한식",
+  "category_sub": "곱창",
+  "genre": "곱창",
+  "menu": [
+   {
+    "name": "곱창",
+    "price": 18000
+   },
+   {
+    "name": "막창",
+    "price": 17000
+   }
+  ],
+  "corkage": 12000,
+  "corkage_text": "12,000원",
+  "room": true,
+  "room_size_bucket": "0-6",
+  "group_capacity_bucket": "~20",
+  "parking": false,
+  "lat": 37.261,
+  "lng": 127.043,
+  "address": "경기 수원시 영통구 영통로 200",
+  "road_address": "경기 수원시 영통구 영통로 200",
+  "phone": "031-000-1010",
+  "place_url": "",
+  "dist_m": 347,
+  "sources": 26,
+  "verified": "2026-09-12",
+  "confidence": "high",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0011",
+  "name": "카페 그린테라스",
+  "category": "양꼬치",
+  "category_major": "카페",
+  "category_sub": "카페",
+  "genre": "디저트",
+  "menu": [
+   {
+    "name": "아메리카노",
+    "price": 5000
+   },
+   {
+    "name": "치즈케이크",
+    "price": 7000
+   }
+  ],
+  "corkage": null,
+  "corkage_text": null,
+  "room": true,
+  "room_size_bucket": "6-8",
+  "group_capacity_bucket": "~20",
+  "parking": true,
+  "lat": 37.285,
+  "lng": 127.07,
+  "address": "경기 수원시 영통구 광교호수로 21",
+  "road_address": "경기 수원시 영통구 광교호수로 21",
+  "phone": "031-000-1011",
+  "place_url": "",
+  "dist_m": 3507,
+  "sources": 4,
+  "verified": "2026-08-09",
+  "confidence": "low",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0012",
+  "name": "태장동 양갈비집",
+  "category": "양꼬치",
+  "category_major": "중식",
+  "category_sub": "양꼬치",
+  "genre": "양갈비",
+  "menu": [
+   {
+    "name": "양갈비",
+    "price": 26000
+   },
+   {
+    "name": "양꼬치",
+    "price": 18000
+   }
+  ],
+  "corkage": 15000,
+  "corkage_text": "15,000원",
+  "room": true,
+  "room_size_bucket": "8+",
+  "group_capacity_bucket": "21-40",
+  "parking": true,
+  "lat": 37.29,
+  "lng": 127.02,
+  "address": "경기 수원시 영통구 태장로 88",
+  "road_address": "경기 수원시 영통구 태장로 88",
+  "phone": "031-000-1012",
+  "place_url": "",
+  "dist_m": 4114,
+  "sources": 9,
+  "verified": "2026-09-07",
+  "confidence": "medium",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0013",
+  "name": "신갈 손칼국수",
+  "category": "양꼬치",
+  "category_major": "한식",
+  "category_sub": "국수",
+  "genre": "칼국수",
+  "menu": [
+   {
+    "name": "칼국수",
+    "price": 9000
+   },
+   {
+    "name": "만두",
+    "price": 8000
+   }
+  ],
+  "corkage": null,
+  "corkage_text": null,
+  "room": null,
+  "room_size_bucket": null,
+  "group_capacity_bucket": "~20",
+  "parking": false,
+  "lat": 37.3,
+  "lng": 127.09,
+  "address": "경기 용인시 기흥구 신갈로 3",
+  "road_address": "경기 용인시 기흥구 신갈로 3",
+  "phone": "031-000-1013",
+  "place_url": "",
+  "dist_m": 5916,
+  "sources": 6,
+  "verified": "2026-07-19",
+  "confidence": "low",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0014",
+  "name": "영통 일식 이자카야",
+  "category": "양꼬치",
+  "category_major": "일식",
+  "category_sub": "이자카야",
+  "genre": "사시미",
+  "menu": [
+   {
+    "name": "사시미",
+    "price": 28000
+   },
+   {
+    "name": "모둠꼬치",
+    "price": 22000
+   }
+  ],
+  "corkage": 20000,
+  "corkage_text": "20,000원",
+  "room": true,
+  "room_size_bucket": "0-6",
+  "group_capacity_bucket": "~20",
+  "parking": false,
+  "lat": 37.262,
+  "lng": 127.048,
+  "address": "경기 수원시 영통구 영통로 175",
+  "road_address": "경기 수원시 영통구 영통로 175",
+  "phone": "031-000-1014",
+  "place_url": "",
+  "dist_m": 298,
+  "sources": 13,
+  "verified": "2026-09-09",
+  "confidence": "high",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0015",
+  "name": "망포 브런치 카페",
+  "category": "양꼬치",
+  "category_major": "양식",
+  "category_sub": "브런치",
+  "genre": "브런치",
+  "menu": [
+   {
+    "name": "브런치 플레이트",
+    "price": 18000
+   },
+   {
+    "name": "에그베네딕트",
+    "price": 16000
+   }
+  ],
+  "corkage": null,
+  "corkage_text": null,
+  "room": true,
+  "room_size_bucket": "8+",
+  "group_capacity_bucket": "21-40",
+  "parking": true,
+  "lat": 37.312,
+  "lng": 127.09,
+  "address": "경기 수원시 영통구 망포로 40",
+  "road_address": "경기 수원시 영통구 망포로 40",
+  "phone": "031-000-1015",
+  "place_url": "",
+  "dist_m": 6983,
+  "sources": 10,
+  "verified": "2026-08-26",
+  "confidence": "medium",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0016",
+  "name": "영통 떡볶이 왕국",
+  "category": "양꼬치",
+  "category_major": "분식",
+  "category_sub": "분식",
+  "genre": "떡볶이",
+  "menu": [
+   {
+    "name": "떡볶이",
+    "price": 6000
+   },
+   {
+    "name": "튀김",
+    "price": 5000
+   }
+  ],
+  "corkage": null,
+  "corkage_text": null,
+  "room": false,
+  "room_size_bucket": null,
+  "group_capacity_bucket": "~20",
+  "parking": false,
+  "lat": 37.256,
+  "lng": 127.047,
+  "address": "경기 수원시 영통구 영통로 150",
+  "road_address": "경기 수원시 영통구 영통로 150",
+  "phone": "031-000-1016",
+  "place_url": "",
+  "dist_m": 403,
+  "sources": 17,
+  "verified": "2026-09-04",
+  "confidence": "medium",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0017",
+  "name": "원천동 백숙 & 닭볶음탕",
+  "category": "양꼬치",
+  "category_major": "한식",
+  "category_sub": "백숙",
+  "genre": "백숙",
+  "menu": [
+   {
+    "name": "백숙(한마리)",
+    "price": 50000
+   },
+   {
+    "name": "닭볶음탕",
+    "price": 38000
+   }
+  ],
+  "corkage": 0,
+  "corkage_text": "무료",
+  "room": true,
+  "room_size_bucket": "8+",
+  "group_capacity_bucket": "21-40",
+  "parking": true,
+  "lat": 37.285,
+  "lng": 127.01,
+  "address": "경기 수원시 영통구 원천로 12",
+  "road_address": "경기 수원시 영통구 원천로 12",
+  "phone": "031-000-1017",
+  "place_url": "",
+  "dist_m": 4290,
+  "sources": 15,
+  "verified": "2026-08-30",
+  "confidence": "high",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ },
+ {
+  "id": "mock-0018",
+  "name": "영통 고기뷔페 만찬",
+  "category": "양꼬치",
+  "category_major": "한식",
+  "category_sub": "뷔페",
+  "genre": "뷔페",
+  "menu": [
+   {
+    "name": "성인 뷔페",
+    "price": 26000
+   },
+   {
+    "name": "소인 뷔페",
+    "price": 15000
+   }
+  ],
+  "corkage": null,
+  "corkage_text": null,
+  "room": true,
+  "room_size_bucket": "8+",
+  "group_capacity_bucket": "21-40",
+  "parking": true,
+  "lat": 37.26,
+  "lng": 127.041,
+  "address": "경기 수원시 영통구 영통로 60",
+  "road_address": "경기 수원시 영통구 영통로 60",
+  "phone": "031-000-1018",
+  "place_url": "",
+  "dist_m": 489,
+  "sources": 20,
+  "verified": "2026-09-11",
+  "confidence": "high",
+  "note": "샘플 데이터(데모용 가상 업체)",
+  "data_source": "mock"
+ }
+]
