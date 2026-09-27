@@ -272,7 +272,16 @@ def process(r, name_index, debug=False):
     gu = next((t[:-1] for t in (r.get("addr") or "").split() if t.endswith("구") and len(t) >= 3), "")
     city = next((t[:-1] for t in (r.get("addr") or "").split() if t.endswith("시") and len(t) >= 3), "")
     area = gu or city
-    q1 = r["name"] if (area and area in r["name"]) else f"{r['name']} {area}".strip()
+    # 업종 단어를 붙여야 네이버가 음식 글을 돌려준다 (상호만 넣으면 병원·약국 목록 같은 엉뚱한 글이 섞임)
+    parts = [x.strip() for x in (r.get("category") or "").split(">") if x.strip() and x.strip() != "음식점"]
+    leaf = re.split(r"[,/]", parts[-1])[0] if parts else ""
+    if leaf in ("한식", "양식", "중식", "일식", "분식", "술집", "간식", "아시아음식", "퓨전요리") or not leaf:
+        leaf = "맛집"                                    # 대분류뿐이면 '맛집'이 검색 품질이 더 좋음
+    if leaf in core:
+        leaf = ""
+    br = "" if re.fullmatch(r"(본|직영|\d+호)?", branch or "") else branch
+    region = area if not (area and area in r["name"]) else ""
+    q1 = " ".join(x for x in [core, br or region, leaf] if x)
     items = naver_blog(q1, 30)
     cands = []
     log = {"id": r["id"], "name": r["name"], "q": [q1], "search": [], "body": []}
@@ -292,7 +301,7 @@ def process(r, name_index, debug=False):
     judge(items)
     if sum(1 for c in cands if c["lv"] in ("strong", "name")) < 2 and not over_budget():
         road = re.search(r"([가-힣]+)(?:로|길)", r.get("addr") or "")
-        q2 = f"\"{core}\" {road.group(1) if road else area} 맛집"
+        q2 = f"{core} {road.group(1) if road else area} 맛집"
         log["q"].append(q2)
         judge(naver_blog(q2, 30))
 

@@ -202,12 +202,21 @@ def parse_blog_html(raw):
 
 def match_body(sig, body_text, maps):
     """원문 본문 기준 재판정 (지도카드/주소/전화가 가장 강한 근거)"""
+    other_branch = False
     for mp in maps:
-        if norm(mp.get("title")) and (norm(mp.get("title")) == sig["full"] or
-                                      (sig["core"] and sig["core"] in norm(mp.get("title")) and not sig["generic"])):
-            return "strong", ["지도카드 상호 일치"]
-        if sig["addr_tail"] and sig["addr_tail"] in norm(mp.get("addr")):
+        maddr = norm(mp.get("addr"))
+        if sig["addr_tail"] and sig["addr_tail"] in maddr:
             return "strong", ["지도카드 주소 일치"]
+        title_ok = norm(mp.get("title")) and (norm(mp.get("title")) == sig["full"] or
+                                              (sig["core"] and sig["core"] in norm(mp.get("title")) and not sig["generic"]))
+        if title_ok:
+            # 지도카드에 주소가 있으면 우리 식당 지역(구/도로명)과 맞아야 함 → 다른 지점 글 차단
+            if maddr and not any(rg and rg in maddr for rg in sig["regions"]):
+                other_branch = True
+                continue
+            return "strong", ["지도카드 상호 일치"]
+    if other_branch:
+        return None, ["지도카드 주소가 다른 지점"]
     level, why = match_text(sig, "", body_text)
     if level == "strong":
         return level, why
