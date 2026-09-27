@@ -327,8 +327,15 @@ def process(r, name_index, debug=False):
                 print(f"   ✗ 제외 {c['title'][:40]} {why}")
             continue
         src_text = text if text else (c["title"] + ". " + c["excerpt"])
-        fx = extract_facts(src_text)
-        if args.gemini and text and re.search(r"콜키지|주차|발렛|룸|단체|개별실", text):
+        multi = len(maps) >= 2 and len(set(norm(m.get("title")) for m in maps)) >= 2
+        if multi:
+            # 한 글에 여러 식당 지도카드 → 후기로는 남기되 조건·메뉴는 추출하지 않음(다른 식당 정보 혼입 방지)
+            fx = {"corkage": None, "parking": None, "room": None, "menu": []}
+            why = why + ["여러 식당 글(조건 추출 제외)"]
+        else:
+            fx = extract_facts(src_text)
+        fx["menu"] = [m for m in fx["menu"] if norm(m) not in name_index and norm(core) not in norm(m)]
+        if args.gemini and text and not multi and re.search(r"콜키지|주차|발렛|룸|단체|개별실", text):
             gfx = gemini_to_facts(gemini_facts(r["name"], text), text)
             for k in ("corkage", "parking", "room"):
                 if gfx[k] and not fx[k]:
