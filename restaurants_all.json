@@ -4599,18 +4599,6 @@
       "https://blog.naver.com/audxothd/223110747629",
       "https://blog.naver.com/hr918/222397711024"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "제주살때 집 앞에 청년다방이 있었는데 거기 떡볶이로 유명하쟎아요.",
-     "src": "https://blog.naver.com/makafood/224313709212",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/makafood/224313709212"
-     ]
     }
    },
    "menu": [
@@ -4635,11 +4623,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "주차 혼잡(주변 공영주차장 이용)",
-    "room": "제주살때 집 앞에 청년다방이 있었는데 거기 떡볶이로 유명하쟎아요."
+    "parking": "주차 혼잡(주변 공영주차장 이용)"
    },
    "name": "보드람치킨 매탄점",
    "category": "음식점 > 치킨 > 보드람치킨",
@@ -4808,18 +4795,6 @@
      "srcs": [
       "https://blog.naver.com/soraeeee-/224230601911"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "TMI로 여기 이건물 5층에 프로방스라는 노래방이 있었는데",
-     "src": "https://blog.naver.com/lexsux/224016391052",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/lexsux/224016391052"
-     ]
     }
    },
    "menu": [],
@@ -4835,11 +4810,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "📍주차: 영통구청 주차장",
-    "room": "TMI로 여기 이건물 5층에 프로방스라는 노래방이 있었는데"
+    "parking": "📍주차: 영통구청 주차장"
    },
    "name": "울금향 매탄점",
    "category": "음식점 > 중식 > 중국요리",
@@ -19245,18 +19219,6 @@
       "https://blog.naver.com/tmvkdltl123/223608187352"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "가장 안 쪽에 주방이 있었다",
-     "src": "https://blog.naver.com/paradance98/223681549863",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/paradance98/223681549863"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -19290,11 +19252,10 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": "주차 어려움",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "parking": "태장식당 매탄직영점에는 따로 주차장이 없다",
-    "room": "가장 안 쪽에 주방이 있었다",
     "group": "매장 내부기 넓기 때문에 매탄동 회식장소로도 좋아 보여요"
    },
    "name": "태장식당 매탄직영점",
@@ -23747,18 +23708,6 @@
       "https://blog.naver.com/waiuflk/224013995507"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "오픈 주방이 있는 아담한 가게를 찾는다면 바로 이곳!",
-     "src": "https://blog.naver.com/waiuflk/224013995507",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/waiuflk/224013995507"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -23790,11 +23739,10 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": "주차 어려움",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "parking": "주차 X/ 포장O/ 예약 O",
-    "room": "오픈 주방이 있는 아담한 가게를 찾는다면 바로 이곳!",
     "group": "편하게 넓은 공간에서 먹을 수 있으니 좋았습니다"
    },
    "name": "위드핫도그",
@@ -39582,12 +39530,11 @@
      "max": null,
      "q": "프라이빗한 공간에서 체험할 수 있다는 점까지 더해져",
      "src": "https://blog.naver.com/todayfinish/223862327532",
-     "n": 2,
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/todayfinish/223862327532",
-      "https://blog.naver.com/soyounrlaalt/223341346186"
+      "https://blog.naver.com/todayfinish/223862327532"
      ]
     }
    },
@@ -51854,20 +51801,7 @@
      "body": false
     }
    ],
-   "facts": {
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "청담김밥은 한방이 있는데 고슬촌 김밥으",
-     "src": "https://blog.naver.com/limjae355/222605828795",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/limjae355/222605828795"
-     ]
-    }
-   },
+   "facts": {},
    "menu": [
     "심하면",
     "각각"
@@ -51887,11 +51821,9 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": null,
-   "room": true,
+   "room": false,
    "room_max": null,
-   "ev": {
-    "room": "청담김밥은 한방이 있는데 고슬촌 김밥으"
-   },
+   "ev": null,
    "name": "고슬촌",
    "category": "음식점 > 분식",
    "phone": "",
@@ -86040,20 +85972,7 @@
      "body": false
     }
    ],
-   "facts": {
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "들어가는 왼쪽편에 바로 주방이 있는데",
-     "src": "https://blog.naver.com/imlalalayam/222958644484",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/imlalalayam/222958644484"
-     ]
-    }
-   },
+   "facts": {},
    "menu": [
     "뼈다귀 해장국",
     "콩나물 해장국",
@@ -86075,11 +85994,9 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": null,
-   "room": true,
+   "room": false,
    "room_max": null,
-   "ev": {
-    "room": "들어가는 왼쪽편에 바로 주방이 있는데"
-   },
+   "ev": null,
    "name": "일번가해장국",
    "category": "음식점 > 한식 > 해장국",
    "phone": "031-225-7599",
@@ -86249,18 +86166,6 @@
      "srcs": [
       "https://blog.naver.com/dare-al/223691948674"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "입구 앞쪽으로 주방이 있고",
-     "src": "https://blog.naver.com/dare-al/223691948674",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/dare-al/223691948674"
-     ]
     }
    },
    "menu": [],
@@ -86278,11 +86183,10 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": "주차 어려움",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "🚗 주차 : 주차장 없음",
-    "room": "입구 앞쪽으로 주방이 있고"
+    "parking": "🚗 주차 : 주차장 없음"
    },
    "name": "동네빈대떡",
    "category": "음식점 > 한식",
@@ -102903,18 +102807,6 @@
       "https://blog.naver.com/rnfmamom/223489666043"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "옆에 코인 노래방이 있어서 그런가",
-     "src": "https://blog.naver.com/wjsdbals709/224135812431",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/wjsdbals709/224135812431"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -102946,11 +102838,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "parking": "1층에 주차공간이 있긴한데",
-    "room": "옆에 코인 노래방이 있어서 그런가",
     "group": "홀은 꽤 넓은 편이고 단체석도 있어요 !"
    },
    "name": "시장을여는사람들 인계점",
@@ -132022,18 +131913,6 @@
       "https://jindoong2.tistory.com/132"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "그리구 놀이방이 있어요 !!!!!!!!!!!",
-     "src": "https://blog.naver.com/wldus7002/223165727352",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/wldus7002/223165727352"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -132074,11 +131953,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "parking": "✔️주차가능",
-    "room": "그리구 놀이방이 있어요 !!!!!!!!!!!",
     "group": "회식하기도 좋을 듯 해용"
    },
    "name": "가츠스시",
