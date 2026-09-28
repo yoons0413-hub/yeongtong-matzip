@@ -609,7 +609,7 @@
    "corkage_fee": "병당 1만원",
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "summary": "너무 맛있는 맛집 탑스키친...",
    "sources": [
@@ -648,18 +648,6 @@
       "https://blog.naver.com/bns038/224285364763"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "이 날은 단체 손님도 있었는데 저희가 이른 시간에 방문한 덕분에 아주 프라이빗하고 조용하게 식사를 마칠 수 있어서 더 만족도가 높았어요..!",
-     "src": "https://blog.naver.com/easylife_ho/224289532397",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/easylife_ho/224289532397"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -678,7 +666,6 @@
    "ev": {
     "corkage": "콜키지 정책 : 1만원/병",
     "parking": "영통구청 주차장 (유료)",
-    "room": "이 날은 단체 손님도 있었는데 저희가 이른 시간에 방문한 덕분에 아주 프라이빗하고 조용하게 식사를 마칠 수 있어서 더 만족도가 높았어요..!",
     "group": "이 날은 단체 손님도 있었는데 저희가 이른 시간에 방문한 덕분에 아주 프라이빗하고 조용하게 식사를 마칠 수 있어서 더 만족도가 높았어요..!"
    },
    "collected": "2026-09-27",
@@ -1885,14 +1872,12 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "프라이빗 파티션으로 나뉘어진",
-     "src": "https://blog.naver.com/jhbluesss/224359202004",
-     "n": 3,
+     "q": "깔끔한 인테리어 그리고 각종 룸들이 다양하게 준비되어 있어서 모임장소 혹은 회식하기에 아주 좋을 것 같아요!",
+     "src": "https://blog.naver.com/lovelymi0428/224310353558",
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/jhbluesss/224359202004",
-      "https://blog.naver.com/chaemeeeee/224318124885",
       "https://blog.naver.com/lovelymi0428/224310353558"
      ]
     },
@@ -1915,7 +1900,7 @@
    "corkage_no": false,
    "ev": {
     "parking": "영통구청 주차장",
-    "room": "프라이빗 파티션으로 나뉘어진",
+    "room": "깔끔한 인테리어 그리고 각종 룸들이 다양하게 준비되어 있어서 모임장소 혹은 회식하기에 아주 좋을 것 같아요!",
     "group": "회식하기 좋은 영통구청 맛집,"
    },
    "collected": "2026-09-27",
@@ -6538,18 +6523,6 @@
       "https://blog.naver.com/dkfk2685/222850259780"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "프라이빗하게 케어받는 프리미엄 미용실에 온 느낌이였어요.​",
-     "src": "https://blog.naver.com/dkfk2685/222850259780",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/dkfk2685/222850259780"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -6581,11 +6554,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "무료",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "parking": "주차 : X, 영통구청 주차 저렴 or 노상주차장 20시 이후 무료",
-    "room": "프라이빗하게 케어받는 프리미엄 미용실에 온 느낌이였어요.​",
     "group": "기타: 단체석, 포장, 예약, 무선 인터넷"
    },
    "name": "매드후라이치킨 수원영통구청점",
@@ -6703,18 +6675,6 @@
       "https://blog.naver.com/hsg8270/223700955150"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "한켠엔 단체회식 테이블로 프라이빗하게 나뉘어진 공간도 있었고요 걍 회식장소에 최적화된 고기집 이에요.",
-     "src": "https://blog.naver.com/qhcjswo1/223864056407",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/qhcjswo1/223864056407"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -6757,12 +6717,11 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "corkage": "예약, 단체이용가능, 유아의자, 콜키지가능(무료)",
     "parking": "주차 : 가게인근 노상 공영주차장 or 전화문의",
-    "room": "한켠엔 단체회식 테이블로 프라이빗하게 나뉘어진 공간도 있었고요 걍 회식장소에 최적화된 고기집 이에요.",
     "group": "이번 회식 장소는 영통구청 맛집으로 이미 입소문이 난"
    },
    "name": "식껍 영통구청점",
@@ -10533,20 +10492,7 @@
      "body": false
     }
    ],
-   "facts": {
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "프라이빗하게 관리받는 기분이 들어서 너무 좋더라고요^^",
-     "src": "https://blog.naver.com/zcgouu0686/224251871024",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/zcgouu0686/224251871024"
-     ]
-    }
-   },
+   "facts": {},
    "menu": [],
    "summary": "오직 PT만 전문으로 하는 곳이라 분위기부터가 다르더라고요.",
    "sources": [
@@ -10563,11 +10509,9 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": null,
-   "room": true,
+   "room": false,
    "room_max": null,
-   "ev": {
-    "room": "프라이빗하게 관리받는 기분이 들어서 너무 좋더라고요^^"
-   },
+   "ev": null,
    "name": "박만배아리랑보쌈 수원매탄점",
    "category": "음식점 > 한식 > 육류,고기 > 족발,보쌈 > 박만배아리랑보쌈",
    "phone": "070-8667-0217",
@@ -11224,7 +11168,7 @@
      "max": null,
      "q": "특히 전 좌석을 독립된 프라이빗 룸으로 운영한다고 안내되어 있어서 단체 모임이나 대화 위주 식사로 고민하는 분도 확인해볼 만해요.",
      "src": "https://blog.naver.com/loyya30/224378445501",
-     "n": 6,
+     "n": 5,
      "conflict": 0,
      "conf": "high",
      "srcs": [
@@ -12327,18 +12271,6 @@
       "https://blog.naver.com/sosofood7/224418844133",
       "https://blog.naver.com/msr0829/223817188123"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "수원 인계동 카페 24시 연중무휴 프라이빗한 분위기 대형카페 더콤마라운지 주차 카공가능",
-     "src": "https://blog.naver.com/sosofood7/224418844133",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/sosofood7/224418844133"
-     ]
     }
    },
    "menu": [
@@ -12360,11 +12292,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "1시간 무료",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "주차 또한, 해당 건물에 대면 1시간 무료 주차 지원도 가능해서",
-    "room": "수원 인계동 카페 24시 연중무휴 프라이빗한 분위기 대형카페 더콤마라운지 주차 카공가능"
+    "parking": "주차 또한, 해당 건물에 대면 1시간 무료 주차 지원도 가능해서"
    },
    "name": "노브랜드버거 수원영통구청점",
    "category": "음식점 > 패스트푸드 > 노브랜드버거",
@@ -14728,7 +14659,7 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "나름 홀 안편에 프라이빗한 단체석이 있다.",
+     "q": "다만 문으로 완전히 단절되는 독립된 룸 타입은 아님 주의.",
      "src": "https://blog.naver.com/boyakmukza/221713025193",
      "n": 2,
      "conflict": 0,
@@ -14772,7 +14703,7 @@
    "room": true,
    "room_max": null,
    "ev": {
-    "room": "나름 홀 안편에 프라이빗한 단체석이 있다.",
+    "room": "다만 문으로 완전히 단절되는 독립된 룸 타입은 아님 주의.",
     "group": "1904 | 수원 매탄동 회식장소, 줘마양꼬치, 양다리구이, 담소소사골순대, 모듬순대"
    },
    "name": "줘마양꼬치구이",
@@ -15598,18 +15529,6 @@
      "srcs": [
       "https://blog.naver.com/namellghs/224122520937"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "아늑하고 프라이빗한 분위기라",
-     "src": "https://blog.naver.com/ddogam_/224397233678",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/ddogam_/224397233678"
-     ]
     }
    },
    "menu": [],
@@ -15628,11 +15547,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "주차장은 따로 없으며",
-    "room": "아늑하고 프라이빗한 분위기라"
+    "parking": "주차장은 따로 없으며"
    },
    "name": "구름전",
    "category": "음식점 > 양식",
@@ -15714,18 +15632,6 @@
      "srcs": [
       "https://blog.naver.com/qeman513/224414119183"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "경북 예천 더비경 프라이빗 풀빌라",
-     "src": "https://blog.naver.com/cj721114/220600468411",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/cj721114/220600468411"
-     ]
     }
    },
    "menu": [],
@@ -15742,11 +15648,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "보보스프라자 주차장 입구 바로 옆에",
-    "room": "경북 예천 더비경 프라이빗 풀빌라"
+    "parking": "보보스프라자 주차장 입구 바로 옆에"
    },
    "name": "보보스",
    "category": "음식점 > 술집",
@@ -16038,13 +15943,12 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "이렇게 나름 프라이빗한(?) 공간에",
-     "src": "https://blog.naver.com/32daisy/223208608260",
-     "n": 2,
+     "q": "그리고 초심 안에는 프라이빗한 룸 단체석도 있어 단체석",
+     "src": "https://blog.naver.com/tjddmswn22/223125931118",
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/32daisy/223208608260",
       "https://blog.naver.com/tjddmswn22/223125931118"
      ]
     },
@@ -16083,7 +15987,7 @@
    "room": true,
    "room_max": null,
    "ev": {
-    "room": "이렇게 나름 프라이빗한(?) 공간에",
+    "room": "그리고 초심 안에는 프라이빗한 룸 단체석도 있어 단체석",
     "group": "고깃집같은 회식 장소는 많은데"
    },
    "name": "초심",
@@ -19832,18 +19736,6 @@
      "srcs": [
       "https://blog.naver.com/www9086/224264593099"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "사이에 있는 조그만 프라이빗한 자리도 있었는데",
-     "src": "https://blog.naver.com/po_daily_/224414467774",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/po_daily_/224414467774"
-     ]
     }
    },
    "menu": [
@@ -19872,11 +19764,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "🚘주차 가능(매장 앞 2대)",
-    "room": "사이에 있는 조그만 프라이빗한 자리도 있었는데"
+    "parking": "🚘주차 가능(매장 앞 2대)"
    },
    "name": "중앙즉석닭발 수원매탄점",
    "category": "음식점 > 한식 > 육류,고기 > 닭요리",
@@ -38324,18 +38215,6 @@
       "https://blog.naver.com/seul_yoon__20/224052920700"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "프라이빗하게 분리된 소파석까지",
-     "src": "https://blog.naver.com/yeonddori_/223997775454",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/yeonddori_/223997775454"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -38365,12 +38244,11 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": "주차 어려움",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "corkage": "콜키지 가능(유료)",
     "parking": "주차 불가",
-    "room": "프라이빗하게 분리된 소파석까지",
     "group": "※유료 콜키 가능, 생일 혜, 단체 가능,"
    },
    "name": "글렌베니",
@@ -39593,19 +39471,6 @@
       "https://blog.naver.com/ygbb1043/223819530932"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "특히 2층이 프라이빗해서, 연말 단체모임 가족모임 생일파티 회식장소 등으로 추천하는 인계동 나혜석거리 조용한 술집 밤슐랭입니다.",
-     "src": "https://blog.naver.com/vincent2gogh/223825688549",
-     "n": 2,
-     "conflict": 0,
-     "conf": "high",
-     "srcs": [
-      "https://blog.naver.com/vincent2gogh/223825688549",
-      "https://blog.naver.com/anaeeee/223821952154"
-     ]
-    },
     "group": {
      "v": true,
      "max": "최대 8명",
@@ -39639,12 +39504,11 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": "주차 어려움",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "corkage": "콜키지 유료, 단체, 예약, 간편 결제",
     "parking": "✔️ 매장내 주차불가,",
-    "room": "특히 2층이 프라이빗해서, 연말 단체모임 가족모임 생일파티 회식장소 등으로 추천하는 인계동 나혜석거리 조용한 술집 밤슐랭입니다.",
     "group": "8명 이상 단체 예약 손님들을 위한 이벤트도 준비되어 있더라고요 :)"
    },
    "name": "밤슐랭 수원인계점",
@@ -39716,13 +39580,12 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "프라이빗한 수업을 받아볼 수 있어 좋았어요 ㅎㅎ",
-     "src": "https://blog.naver.com/nana0102_/223924080905",
-     "n": 3,
+     "q": "프라이빗한 공간에서 체험할 수 있다는 점까지 더해져",
+     "src": "https://blog.naver.com/todayfinish/223862327532",
+     "n": 2,
      "conflict": 0,
      "conf": "high",
      "srcs": [
-      "https://blog.naver.com/nana0102_/223924080905",
       "https://blog.naver.com/todayfinish/223862327532",
       "https://blog.naver.com/soyounrlaalt/223341346186"
      ]
@@ -39745,7 +39608,7 @@
    "room_max": null,
    "ev": {
     "parking": "\"영롱달빛\"의 주차장",
-    "room": "프라이빗한 수업을 받아볼 수 있어 좋았어요 ㅎㅎ"
+    "room": "프라이빗한 공간에서 체험할 수 있다는 점까지 더해져"
    },
    "name": "달빛",
    "category": "음식점 > 술집 > 호프,요리주점",
@@ -40066,18 +39929,6 @@
      "srcs": [
       "https://blog.naver.com/jinjinjine_/224244347001"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "오늘은 프라이빗하게 놀러왔어요.",
-     "src": "https://blog.naver.com/yogoni/224227492035",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/yogoni/224227492035"
-     ]
     }
    },
    "menu": [
@@ -40099,11 +39950,10 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": "주차 어려움",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "- 건물 주차 불가, 예약자 한정으로 매장 앞 주차가능",
-    "room": "오늘은 프라이빗하게 놀러왔어요."
+    "parking": "- 건물 주차 불가, 예약자 한정으로 매장 앞 주차가능"
    },
    "name": "야키토리마고",
    "category": "음식점 > 일식",
@@ -42457,12 +42307,11 @@
      "max": null,
      "q": "안쪽에 있는 계단으로 올라가면 룸이 있어서 프라이빗한 분위기에서 조용하게 식사하기 좋게 되어 있어서 모임이나 회식, 가족외식으로 좋다",
      "src": "https://blog.naver.com/paradance98/224222852691",
-     "n": 3,
+     "n": 2,
      "conflict": 0,
      "conf": "high",
      "srcs": [
       "https://blog.naver.com/paradance98/224222852691",
-      "https://blog.naver.com/messig_y/224224075509",
       "https://blog.naver.com/zkvnclsh55/223891688480"
      ]
     }
@@ -42946,13 +42795,12 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "여긴 더 프라이빗하고 조용한 느낌으로",
-     "src": "https://blog.naver.com/lovedmsal87/224295611584",
-     "n": 2,
+     "q": "단체 이용 가능(80명), 룸예약, 일반예약, 넷, 남/녀 화장실, 생일혜택, 유아의자, 대기공간, 입식, 테라스, 루프탑",
+     "src": "https://blog.naver.com/woogomii/223965997893",
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/lovedmsal87/224295611584",
       "https://blog.naver.com/woogomii/223965997893"
      ]
     },
@@ -42998,7 +42846,7 @@
    "room_max": null,
    "ev": {
     "parking": "전용 주차장 X",
-    "room": "여긴 더 프라이빗하고 조용한 느낌으로",
+    "room": "단체 이용 가능(80명), 룸예약, 일반예약, 넷, 남/녀 화장실, 생일혜택, 유아의자, 대기공간, 입식, 테라스, 루프탑",
     "group": "단체 이용 가능(80명), 룸예약, 일반예약, 넷, 남/녀 화장실, 생일혜택, 유아의자, 대기공간, 입식, 테라스, 루프탑"
    },
    "name": "태백상회 인계본점",
@@ -43484,8 +43332,8 @@
     },
     "room": {
      "v": true,
-     "max": null,
-     "q": "프라이빗하게 회식이나 모임 즐길 수 있게",
+     "max": "최대 8명",
+     "q": "룸은 8인, 16인, 30인, 40인, 70인, 150룸",
      "src": "https://blog.naver.com/miyoung0615/223807214558",
      "n": 2,
      "conflict": 0,
@@ -43528,10 +43376,10 @@
    "parking": false,
    "parking_note": "주차 어려움",
    "room": true,
-   "room_max": null,
+   "room_max": "최대 8명",
    "ev": {
     "parking": "인계동 맛집들은 주차 불편한 곳들이 많은데",
-    "room": "프라이빗하게 회식이나 모임 즐길 수 있게",
+    "room": "룸은 8인, 16인, 30인, 40인, 70인, 150룸",
     "group": "수원 인계동 회식장소 추천"
    },
    "name": "고기랑",
@@ -43761,18 +43609,6 @@
       "https://blog.naver.com/kkk20s/224347746607"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "1층은 오픈키친과 바 테이블 특유의 이자카야 감성, 2층은 조금 더 편안하고 프라이빗하게 모임을 즐기는 느낌이라 방문 목적에 따라 자리를 선택하기 좋았답니다 ♡",
-     "src": "https://blog.naver.com/he_he_land/224391447626",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/he_he_land/224391447626"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -43814,12 +43650,11 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "무료",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "corkage": "콜키지 가능(유료)",
     "parking": "건물 내 무료주차가 가능해서 차 가지고 가시는 분들도",
-    "room": "1층은 오픈키친과 바 테이블 특유의 이자카야 감성, 2층은 조금 더 편안하고 프라이빗하게 모임을 즐기는 느낌이라 방문 목적에 따라 자리를 선택하기 좋았답니다 ♡",
     "group": "특히 테이블을 붙여서 이용할 수 있는 좌석도 있고 공간이 비교적 여유롭게 구성되어 있어서 친구들 모임이나 단체 술자리, 인계동 회식 장소 찾는 분들에게도 괜찮을 듯 ദ്ദി ˉ͈̀꒳ˉ͈́ )✧"
    },
    "name": "훈성",
@@ -45376,13 +45211,13 @@
      "max": null,
      "q": "이곳은 프라이빗한 룸 형태의 테이블 좌석을 완비하여 단체회식이나 가족 모임에 적합하며 아기의자도 구비되어 있다.",
      "src": "https://blog.naver.com/gaebong1000/224245855729",
-     "n": 5,
+     "n": 4,
      "conflict": 0,
      "conf": "high",
      "srcs": [
       "https://blog.naver.com/gaebong1000/224245855729",
       "https://blog.naver.com/jsvlar/224232490514",
-      "https://blog.naver.com/tokki506/224193227759"
+      "https://blog.naver.com/h_sj0117/224131514091"
      ]
     },
     "group": {
@@ -47899,13 +47734,13 @@
      "max": null,
      "q": "대부분은 룸으로 된 곳에 앉아서 식사하시더라구요.",
      "src": "https://blog.naver.com/bin__nv/224229852509",
-     "n": 5,
+     "n": 4,
      "conflict": 0,
      "conf": "high",
      "srcs": [
       "https://blog.naver.com/bin__nv/224229852509",
-      "https://blog.naver.com/leeso1208/224103639258",
-      "https://blog.naver.com/didsuj/224095279764"
+      "https://blog.naver.com/didsuj/224095279764",
+      "https://blog.naver.com/kangkun5/224035185872"
      ]
     },
     "group": {
@@ -48556,13 +48391,12 @@
      "max": null,
      "q": "안쪽에는 여러 룸과 어린이 놀이터도 있었는데요!",
      "src": "https://blog.naver.com/bbang_jyuni/224258095538",
-     "n": 3,
+     "n": 2,
      "conflict": 0,
      "conf": "high",
      "srcs": [
       "https://blog.naver.com/bbang_jyuni/224258095538",
-      "https://blog.naver.com/ra_he224/223964568943",
-      "https://blog.naver.com/6sjjdw/223818958204"
+      "https://blog.naver.com/ra_he224/223964568943"
      ]
     },
     "group": {
@@ -54673,18 +54507,6 @@
       "https://blog.naver.com/wlswlsahs/223862454917"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "무엇보다 테이블 간 간격도 넓어서 프라이빗한 느낌이 들고,",
-     "src": "https://blog.naver.com/flow_88/224020320592",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/flow_88/224020320592"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -54719,11 +54541,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "parking": "주변엔 주차장이 거의 없어서",
-    "room": "무엇보다 테이블 간 간격도 넓어서 프라이빗한 느낌이 들고,",
     "group": "발리·하와이 휴가 느낌 나는 단체모임 술집"
    },
    "name": "발리다포차 인계점",
@@ -58709,13 +58530,12 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "또 좌석이 넉넉하고 프라이빗하게 배치되어 있는 곳도 있어 친구들과의 모임이나 회식 장소로도 많이 선택되는 곳이랍니다.",
-     "src": "https://blog.naver.com/sje821009/223980749453",
-     "n": 2,
+     "q": "12월이 되면 연말 마무리도 해야 하고 송년모임이나 각종 모임이 많아질 때죠 투어클락은 룸 형식으로 분리가 잘 되어있는 공간이 있어 가족이나 연인 소개팅 등 피로연 하기에도 적당한 장소랍니다 이런…",
+     "src": "https://blog.naver.com/hsking72/223278319929",
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/sje821009/223980749453",
       "https://blog.naver.com/hsking72/223278319929"
      ]
     },
@@ -58750,7 +58570,7 @@
    "ev": {
     "corkage": "와인을 좋아하시는 분들은 콜키지 프리 정책 덕분에 좋아하는 와인을 가져와 합리적인 가격으로 즐길 수 있다는 점도 매력적이에요.",
     "parking": "주차장/건물 뒤편 이용",
-    "room": "또 좌석이 넉넉하고 프라이빗하게 배치되어 있는 곳도 있어 친구들과의 모임이나 회식 장소로도 많이 선택되는 곳이랍니다.",
+    "room": "12월이 되면 연말 마무리도 해야 하고 송년모임이나 각종 모임이 많아질 때죠 투어클락은 룸 형식으로 분리가 잘 되어있는 공간이 있어 가족이나 연인 소개팅 등 피로연 하기에도 적당한 장소랍니다 이런…",
     "group": "또 좌석이 넉넉하고 프라이빗하게 배치되어 있는 곳도 있어 친구들과의 모임이나 회식 장소로도 많이 선택되는 곳이랍니다."
    },
    "name": "2어클락",
@@ -60754,11 +60574,10 @@
      "max": "최대 6명",
      "q": "룸 최소 6명 ~",
      "src": "https://blog.naver.com/dosel234/224374787953",
-     "n": 2,
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/yuh4706/224407527146",
       "https://blog.naver.com/dosel234/224374787953"
      ]
     },
@@ -70639,20 +70458,6 @@
     }
    ],
    "facts": {
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "포인트가 뭐냐면 좌석간 프라이빗하게",
-     "src": "https://blog.naver.com/orangelike/222965144046",
-     "n": 3,
-     "conflict": 0,
-     "conf": "high",
-     "srcs": [
-      "https://blog.naver.com/orangelike/222965144046",
-      "https://blog.naver.com/kimseis2/222957406870",
-      "https://blog.naver.com/niceq9/223553607630"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -70684,10 +70489,9 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": null,
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "room": "포인트가 뭐냐면 좌석간 프라이빗하게",
     "group": "조명에 단체석으로 예약도 가능하고"
    },
    "name": "펀비어킹 수원인계파비오점",
@@ -72669,7 +72473,7 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "아이들과 함께 온 가족 단위 손님들에게는 최고의 놀이터가 될 것 같고, 연인끼리 오붓하게 프라이빗한 시간을 보내기에도 더할 나위 없이 좋아 보였어요.",
+     "q": "매장이 워낙커서 커뮤니티룸 대관도 해주네요!!",
      "src": "https://blog.naver.com/daily_222/224350260754",
      "n": 2,
      "conflict": 0,
@@ -72721,7 +72525,7 @@
    "room_max": null,
    "ev": {
     "parking": "주차: 건물 지하주차장 2시간 무료",
-    "room": "아이들과 함께 온 가족 단위 손님들에게는 최고의 놀이터가 될 것 같고, 연인끼리 오붓하게 프라이빗한 시간을 보내기에도 더할 나위 없이 좋아 보였어요.",
+    "room": "매장이 워낙커서 커뮤니티룸 대관도 해주네요!!",
     "group": "긴 단체석도 있었어요"
    },
    "name": "베이콜로지 빵학개론 수원영통점",
@@ -77671,18 +77475,6 @@
       "https://blog.naver.com/pyo920108/224391973335"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "그나마 프라이빗하게(?) 받을 수 있었어요",
-     "src": "https://blog.naver.com/kongboogie/224411323232",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/kongboogie/224411323232"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -77713,11 +77505,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "1시간 무료",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "parking": "연계 주차장 이용 가능 (평일 주간 1시간 무료, 평일 야간·주말·공휴일 최대 3시간 무료 / 자세한 사항은 방문 전 매장에 문의해 보시는 걸 추천드려요)",
-    "room": "그나마 프라이빗하게(?) 받을 수 있었어요",
     "group": "매장이 넓어서 단체 모임 장소로 좋습니다!"
    },
    "name": "속초종합어시장 인계점",
@@ -83187,7 +82978,7 @@
    "corkage_fee": null,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "summary": "다녀온 인계동 윤곽관리 맛집, 끌리메 에스테틱",
    "sources": [
@@ -83208,25 +82999,12 @@
       "https://blog.naver.com/gdgdd25/224217404303",
       "https://blog.naver.com/modu_nahonza/224385031497"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "맞이해주셔서 에스테틱 특유의 프라이빗한",
-     "src": "https://blog.naver.com/gdgdd25/224217404303",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/gdgdd25/224217404303"
-     ]
     }
    },
    "menu": [],
    "corkage_no": false,
    "ev": {
-    "parking": "🚗 주차: '끌리메 건물 주차장' 이용 가능",
-    "room": "맞이해주셔서 에스테틱 특유의 프라이빗한"
+    "parking": "🚗 주차: '끌리메 건물 주차장' 이용 가능"
    },
    "collected": "2026-09-27",
    "group": false,
@@ -83722,7 +83500,7 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "기대 이상으로 박스 안에 위치해 있는 술집인데도 조용하고 편안한 분위기에 프라이빗하게 즐길 수 있는 술집이라 너무 만족스러웠습니다.",
+     "q": "커튼이 달린 룸 형태의 자리는 커튼을 치면 프라이빗한 공간으로 편안하게 사용할 수 있어 주변 시선을 신경 쓰지 않아도 되었고, 대화를 나누기에도 좋았습니다.",
      "src": "https://blog.naver.com/trend10947/224026584976",
      "n": 1,
      "conflict": 0,
@@ -83758,7 +83536,7 @@
    "room": true,
    "room_max": null,
    "ev": {
-    "room": "기대 이상으로 박스 안에 위치해 있는 술집인데도 조용하고 편안한 분위기에 프라이빗하게 즐길 수 있는 술집이라 너무 만족스러웠습니다.",
+    "room": "커튼이 달린 룸 형태의 자리는 커튼을 치면 프라이빗한 공간으로 편안하게 사용할 수 있어 주변 시선을 신경 쓰지 않아도 되었고, 대화를 나누기에도 좋았습니다.",
     "group": "무엇보다 안주 가성비가 좋아서 친구들과의 약속은 물론, 단체 모임이나 회식 자리로도 충분히 고려할 만한 곳이라는 생각이 들었습니다."
    },
    "name": "술다방",
@@ -89816,13 +89594,12 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "부산 프라이빗 평일웨딩박람회",
-     "src": "https://begas.tistory.com/374",
-     "n": 2,
+     "q": "입구에 있는 룸에서 식사 하시는 분들이 보였지만 넓고 깨끗한 홀에도 외국인을 비롯한 저녁을 먹기 위해 연이어 들어서는 분들이 보였다",
+     "src": "https://blog.naver.com/nailstan/150165728085",
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://begas.tistory.com/374",
       "https://blog.naver.com/nailstan/150165728085"
      ]
     }
@@ -89843,7 +89620,7 @@
    "room_max": null,
    "ev": {
     "parking": "여행을 가면 그 지역특산품과 함께 하는 시간이 즐겁다 G마크 \"한우, 한돈 1등급 정품, 정량\"을 제공하는 수원 한우람명품관은 누린맛없이 부드럽게 씹히는 맛난 한우외에도 반찬 하나 하나 입에 맞아…",
-    "room": "부산 프라이빗 평일웨딩박람회"
+    "room": "입구에 있는 룸에서 식사 하시는 분들이 보였지만 넓고 깨끗한 홀에도 외국인을 비롯한 저녁을 먹기 위해 연이어 들어서는 분들이 보였다"
    },
    "name": "명품관",
    "category": "음식점 > 술집",
@@ -91450,18 +91227,6 @@
       "https://blog.naver.com/deearma/223664917194",
       "https://blog.naver.com/aj8072/223996927670"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "마치 프라이빗 와인바🍷에 온 것 같은 느낌이었어요.",
-     "src": "https://blog.naver.com/aj8072/223996927670",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/aj8072/223996927670"
-     ]
     }
    },
    "menu": [],
@@ -91480,11 +91245,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "만차시 제1,2공영주차장 이용 가능",
-    "room": "마치 프라이빗 와인바🍷에 온 것 같은 느낌이었어요."
+    "parking": "만차시 제1,2공영주차장 이용 가능"
    },
    "name": "흑카츠",
    "category": "음식점 > 일식 > 돈까스,우동",
@@ -92950,20 +92714,7 @@
      "body": true
     }
    ],
-   "facts": {
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "1층에는 계단 아래 숨겨진 프라이빗한 자리가 있는데,",
-     "src": "https://blog.naver.com/eatroad/223737493547",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/eatroad/223737493547"
-     ]
-    }
-   },
+   "facts": {},
    "menu": [],
    "summary": "수원 영통 신동에 있는 노가리앤비어에서 오랜만에 그런 분위기를 느껴봤어요.",
    "sources": [
@@ -92979,11 +92730,9 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": null,
-   "room": true,
+   "room": false,
    "room_max": null,
-   "ev": {
-    "room": "1층에는 계단 아래 숨겨진 프라이빗한 자리가 있는데,"
-   },
+   "ev": null,
    "name": "노가리앤비어 영통점",
    "category": "음식점 > 술집 > 호프,요리주점",
    "phone": "031-205-4676",
@@ -93655,13 +93404,11 @@
      "max": null,
      "q": "대부분의 참치 전문점은 룸 위주로 운영되거나 다소 무거운 분위기가 많은데, 이곳은 밝고 깔끔한 인테리어 덕분에 부담 없이 방문하기 좋았습니다.",
      "src": "https://blog.naver.com/shinsj0215/224385383480",
-     "n": 3,
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/shinsj0215/224385383480",
-      "https://blog.naver.com/immer_neu_/224411796496",
-      "https://blog.naver.com/311ok/224394248554"
+      "https://blog.naver.com/shinsj0215/224385383480"
      ]
     },
     "group": {
@@ -95355,19 +95102,6 @@
       "https://blog.naver.com/jipm1211/224361913973"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "프라이빗하게 식사가 가능해요!",
-     "src": "https://blog.naver.com/dalji_log/224412314930",
-     "n": 2,
-     "conflict": 0,
-     "conf": "high",
-     "srcs": [
-      "https://blog.naver.com/dalji_log/224412314930",
-      "https://blog.naver.com/joel004/224388621041"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -95401,11 +95135,10 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": "주차 어려움",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "parking": "주차불가 , 근처 유료주차장 이용",
-    "room": "프라이빗하게 식사가 가능해요!",
     "group": "단체 이용 가능, 예약, 무선 인터넷"
    },
    "name": "호르몬치치",
@@ -95748,18 +95481,6 @@
     }
    ],
    "facts": {
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "프라이빗하고 서로간의",
-     "src": "https://blog.naver.com/j_y0324/223966870628",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/j_y0324/223966870628"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -95785,10 +95506,9 @@
    "corkage_no": false,
    "parking": false,
    "parking_note": null,
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "room": "프라이빗하고 서로간의",
     "group": "넓은 공간이 준비되어 있습니다"
    },
    "name": "잭슨피자 인계점",
@@ -103340,13 +103060,12 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "단체석은 물론이고 혼술 또는 프라이빗 한 모임이",
-     "src": "https://blog.naver.com/kimmm120300/223719831521",
-     "n": 3,
+     "q": "말하면 누구나 아는 이 곳은 분위기도 좋고, 오픈형 파티룸도",
+     "src": "https://blog.naver.com/lucy_fullmoon/223677817715",
+     "n": 2,
      "conflict": 0,
      "conf": "high",
      "srcs": [
-      "https://blog.naver.com/kimmm120300/223719831521",
       "https://blog.naver.com/lucy_fullmoon/223677817715",
       "https://blog.naver.com/abcccc22/223672463183"
      ]
@@ -103390,7 +103109,7 @@
    "room_max": null,
    "ev": {
     "parking": "주차장은 가게 1층에",
-    "room": "단체석은 물론이고 혼술 또는 프라이빗 한 모임이",
+    "room": "말하면 누구나 아는 이 곳은 분위기도 좋고, 오픈형 파티룸도",
     "group": "👨‍👩‍👧‍👧 단체 이용 가능 (최대 8명)"
    },
    "name": "현창이네 시즌2",
@@ -106381,18 +106100,6 @@
      "srcs": [
       "https://blog.naver.com/dreamake1/223830994470"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "‘지나,스킨’ 이라는 프라이빗 1인샵이에요 💗",
-     "src": "https://blog.naver.com/dreamake1/223830994470",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/dreamake1/223830994470"
-     ]
     }
    },
    "menu": [],
@@ -106407,11 +106114,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "3시간 무료",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "주차: 맞은편 현진상가 주차장 이용 가능 (3시간 무료!)",
-    "room": "‘지나,스킨’ 이라는 프라이빗 1인샵이에요 💗"
+    "parking": "주차: 맞은편 현진상가 주차장 이용 가능 (3시간 무료!)"
    },
    "name": "육회지존 인계점",
    "category": "음식점 > 한식 > 육류,고기 > 육회지존",
@@ -107924,13 +107630,12 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "프라이빗한 느낌의 회식은 어렵겠지만 점심에 몸보신 하러 오기는 좋은 식당인 것 같아요ㅎㅎㅎ",
-     "src": "https://blog.naver.com/chejjod/224366669178",
-     "n": 2,
+     "q": "단체룸도 준비되어 있어서 모임도",
+     "src": "https://blog.naver.com/nunna79/224092493983",
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/chejjod/224366669178",
       "https://blog.naver.com/nunna79/224092493983"
      ]
     },
@@ -107969,7 +107674,7 @@
    "room_max": null,
    "ev": {
     "parking": "● 주차 : 가능",
-    "room": "프라이빗한 느낌의 회식은 어렵겠지만 점심에 몸보신 하러 오기는 좋은 식당인 것 같아요ㅎㅎㅎ",
+    "room": "단체룸도 준비되어 있어서 모임도",
     "group": "다행히 가게도 꽤 넓어서 단체 손님도 100명까지 수용 가능하다고 합니다~"
    },
    "name": "초암골",
@@ -108197,7 +107902,7 @@
    "corkage_fee": null,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "summary": "동백카츠 맛있게 먹는 방법도 있으니 참고하기 !!",
    "sources": [
@@ -108221,18 +107926,6 @@
      "srcs": [
       "https://blog.naver.com/lovely_eve_1105/224274531182",
       "https://blog.naver.com/powerppodea/223986323775",
-      "https://blog.naver.com/boossa1/223223973005"
-     ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "각 자리마다 프라이빗한 느낌으로 아늑하게",
-     "src": "https://blog.naver.com/boossa1/223223973005",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
       "https://blog.naver.com/boossa1/223223973005"
      ]
     },
@@ -108260,7 +107953,6 @@
    "corkage_no": false,
    "ev": {
     "parking": "단체 가능, 포장, 배달, 예약, 주차가능,",
-    "room": "각 자리마다 프라이빗한 느낌으로 아늑하게",
     "group": "단체 가능, 포장, 배달, 예약, 주차가능,"
    },
    "collected": "2026-09-27",
@@ -108382,7 +108074,7 @@
    "corkage_fee": null,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "summary": "수원 온수골온천 맛집으로 유명한 소담촌 후기 렛츠고.",
    "sources": [
@@ -108409,18 +108101,6 @@
       "https://blog.naver.com/drem446/224038494499"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "좀 더 프라이빗하게 식사를 즐기실 수 있어요.",
-     "src": "https://blog.naver.com/ygbb1043/223954099129",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/ygbb1043/223954099129"
-     ]
-    },
     "group": {
      "v": true,
      "max": null,
@@ -108438,7 +108118,6 @@
    "corkage_no": false,
    "ev": {
     "parking": "인계동 소담촌 주차장🚗",
-    "room": "좀 더 프라이빗하게 식사를 즐기실 수 있어요.",
     "group": "단체 모임으로도 추천드리는 곳이에요."
    },
    "collected": "2026-09-27",
@@ -108536,7 +108215,7 @@
    "parking": true,
    "parking_note": "무료",
    "room": true,
-   "room_max": null,
+   "room_max": "최대 6명",
    "summary": "반찬이 맛있는점도 달구운바람의 장점인거 같은데요.",
    "sources": [
     "https://blog.naver.com/rud4649/224396870294",
@@ -108583,7 +108262,7 @@
     },
     "room": {
      "v": true,
-     "max": null,
+     "max": "최대 6명",
      "q": "안쪽으로는 4~6인이 앉을 수 있는 룸 형태의 공간도 있었어요.",
      "src": "https://blog.naver.com/won-young-/224335656841",
      "n": 3,
@@ -117194,19 +116873,6 @@
       "https://blog.naver.com/bangwoori_1269/223480563014",
       "https://blog.naver.com/borydn/222989197454"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "1층에 위치해 있던 곳인데도 너무 노출되지 않고, 프라이빗한 느낌을 연출하는 인테리어였다",
-     "src": "https://blog.naver.com/sandy9253/223493594868",
-     "n": 2,
-     "conflict": 0,
-     "conf": "high",
-     "srcs": [
-      "https://blog.naver.com/sandy9253/223493594868",
-      "https://blog.naver.com/bangwoori_1269/223480563014"
-     ]
     }
    },
    "menu": [],
@@ -117225,11 +116891,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "주차: 건물 내 지하주차장",
-    "room": "1층에 위치해 있던 곳인데도 너무 노출되지 않고, 프라이빗한 느낌을 연출하는 인테리어였다"
+    "parking": "주차: 건물 내 지하주차장"
    },
    "name": "스시아키라",
    "category": "음식점 > 일식 > 일식집",
@@ -202434,18 +202099,6 @@
       "https://blog.naver.com/rara1480/224350112267"
      ]
     },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "1인 운영 매장이라 프라이빗하고",
-     "src": "https://blog.naver.com/amy_bv/224401407671",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/amy_bv/224401407671"
-     ]
-    },
     "group": {
      "v": true,
      "max": "최대 9명",
@@ -202478,12 +202131,11 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "corkage": "콜키지 가능(유료)-병당 20,000원",
     "parking": "주차 : 가능",
-    "room": "1인 운영 매장이라 프라이빗하고",
     "group": "9명 단체라서 대관예약후 이용했는데"
    },
    "name": "스시라쿠",
@@ -223012,20 +222664,6 @@
       "https://blog.naver.com/youngjae1993/224311934091",
       "https://blog.naver.com/jo_hee___/224281788247"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "되게 고급지고 프라이빗한 분위기에서",
-     "src": "https://blog.naver.com/soda_ne/224415452880",
-     "n": 3,
-     "conflict": 0,
-     "conf": "high",
-     "srcs": [
-      "https://blog.naver.com/soda_ne/224415452880",
-      "https://blog.naver.com/youngjae1993/224311934091",
-      "https://blog.naver.com/hoeun520/224235065805"
-     ]
     }
    },
    "menu": [
@@ -223048,12 +222686,11 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
     "corkage": "예약 가능, 주차 가능, 콜키지 가능, 노키즈존",
-    "parking": "🚗주차가능",
-    "room": "되게 고급지고 프라이빗한 분위기에서"
+    "parking": "🚗주차가능"
    },
    "name": "스시니토",
    "category": "음식점 > 일식 > 일식집",
@@ -255559,18 +255196,6 @@
       "https://blog.naver.com/key1789/224356944309",
       "https://blog.naver.com/hji_log/224106222870"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "우드 톤의 파티션으로 자리마다 프라이빗하게",
-     "src": "https://blog.naver.com/daybyhee/223986786816",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/daybyhee/223986786816"
-     ]
     }
    },
    "menu": [],
@@ -255589,11 +255214,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "📍주차: 광교스마트법조프라자 건물 주차장에 편하게 주차 가능하셔서 자차로 방문하기 아주 좋습니다!",
-    "room": "우드 톤의 파티션으로 자리마다 프라이빗하게"
+    "parking": "📍주차: 광교스마트법조프라자 건물 주차장에 편하게 주차 가능하셔서 자차로 방문하기 아주 좋습니다!"
    },
    "name": "토리스시",
    "category": "음식점 > 일식 > 초밥,롤",
@@ -263224,12 +262848,11 @@
      "max": null,
      "q": "아, 차분하고 프라이빗 한 공간이다 보니",
      "src": "https://blog.naver.com/andre90/223912898599",
-     "n": 2,
+     "n": 1,
      "conflict": 0,
-     "conf": "high",
+     "conf": "medium",
      "srcs": [
-      "https://blog.naver.com/andre90/223912898599",
-      "https://blog.naver.com/chlqhfka86/223501163501"
+      "https://blog.naver.com/andre90/223912898599"
      ]
     },
     "group": {
@@ -295824,18 +295447,6 @@
       "https://blog.naver.com/sjh170497/224327411574",
       "https://blog.naver.com/soo_world_soo/224223391997"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "5-6인까지 앉을 수 있는 다소 프라이빗한",
-     "src": "https://blog.naver.com/soo_world_soo/224223391997",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/soo_world_soo/224223391997"
-     ]
     }
    },
    "menu": [
@@ -295856,11 +295467,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "주차 가능",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "인근 현재민영 유료주차장",
-    "room": "5-6인까지 앉을 수 있는 다소 프라이빗한"
+    "parking": "인근 현재민영 유료주차장"
    },
    "name": "하시도",
    "category": "음식점 > 일식 > 초밥,롤",
@@ -300048,7 +299658,7 @@
    "corkage_fee": null,
    "parking": false,
    "parking_note": null,
-   "room": true,
+   "room": false,
    "room_max": null,
    "summary": "광교초밥, 스시지금의 메뉴판을 살펴보니 다양한 초밥을 신선하게 즐길 수 있구요,",
    "sources": [
@@ -300056,23 +299666,8 @@
     "https://blog.naver.com/realphotography/223337784889"
    ],
    "verified": true,
-   "ev": {
-    "room": "안쪽에는 프라이빗하게 식사를"
-   },
-   "facts": {
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "안쪽에는 프라이빗하게 식사를",
-     "src": "https://blog.naver.com/antoskan82/223761937265",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/antoskan82/223761937265"
-     ]
-    }
-   },
+   "ev": null,
+   "facts": {},
    "menu": [],
    "corkage_no": false,
    "collected": "2026-09-27",
@@ -396028,7 +395623,7 @@
     "room": {
      "v": true,
      "max": null,
-     "q": "안쪽에는 프라이빗하게 식사를 즐길 수",
+     "q": "있는 개별 룸까지 마련되어 있어요.",
      "src": "https://blog.naver.com/chicchiccccc/224287555046",
      "n": 5,
      "conflict": 0,
@@ -396074,7 +395669,7 @@
    "room_max": null,
    "ev": {
     "parking": "주차 : 건물 지하 무료주차 가능",
-    "room": "안쪽에는 프라이빗하게 식사를 즐길 수",
+    "room": "있는 개별 룸까지 마련되어 있어요.",
     "group": "회식장소로도 추천드려요 :)"
    },
    "name": "호마레",
@@ -427692,11 +427287,10 @@
      "max": "최대 6명",
      "q": "현장에서 6인룸으로 들어갔음",
      "src": "https://blog.naver.com/reality1920/224402717411",
-     "n": 3,
+     "n": 2,
      "conflict": 0,
      "conf": "high",
      "srcs": [
-      "https://blog.naver.com/leahmoney/223806385127",
       "https://blog.naver.com/net_suji/222592340271",
       "https://blog.naver.com/reality1920/224402717411"
      ]
@@ -516917,13 +516511,12 @@
      "max": "최대 4명",
      "q": "안쪽에 룸도 있어서 4인 이상이면 룸으로 잡고 가는 것도 좋아보인다.",
      "src": "https://blog.naver.com/qkrrud_12/224345074712",
-     "n": 3,
+     "n": 2,
      "conflict": 0,
      "conf": "high",
      "srcs": [
       "https://blog.naver.com/gukjung/222491947992",
-      "https://blog.naver.com/qkrrud_12/224345074712",
-      "https://blog.naver.com/leahmoney/223941467625"
+      "https://blog.naver.com/qkrrud_12/224345074712"
      ]
     },
     "group": {
@@ -570256,7 +569849,7 @@
    "parking": false,
    "parking_note": null,
    "room": true,
-   "room_max": "최대 10명",
+   "room_max": "최대 7명",
    "summary": null,
    "sources": [
     "https://blog.naver.com/fairy_sam/223472357899"
@@ -570269,7 +569862,7 @@
    "facts": {
     "room": {
      "v": true,
-     "max": "최대 10명",
+     "max": "최대 7명",
      "q": "가게 내부 4~7명 정도 앉을 수 있는 룸, 8~10명 정도 앉을 수 있는 단체석...",
      "src": "https://blog.naver.com/fairy_sam/223472357899",
      "n": 1,
@@ -606239,18 +605832,6 @@
       "https://blog.naver.com/yj6166/223901144466",
       "https://blog.naver.com/chouchou02/223244287074"
      ]
-    },
-    "room": {
-     "v": true,
-     "max": null,
-     "q": "간막이가 쳐 있어서 프라이빗하게 식사하기",
-     "src": "https://blog.naver.com/chouchou02/223244287074",
-     "n": 1,
-     "conflict": 0,
-     "conf": "medium",
-     "srcs": [
-      "https://blog.naver.com/chouchou02/223244287074"
-     ]
     }
    },
    "menu": [],
@@ -606267,11 +605848,10 @@
    "corkage_no": false,
    "parking": true,
    "parking_note": "1시간 무료",
-   "room": true,
+   "room": false,
    "room_max": null,
    "ev": {
-    "parking": "메리팰리스 건물 주차 가능 1시간 무료 🚗=3",
-    "room": "간막이가 쳐 있어서 프라이빗하게 식사하기"
+    "parking": "메리팰리스 건물 주차 가능 1시간 무료 🚗=3"
    },
    "name": "동백초밥",
    "category": "음식점 > 일식 > 초밥,롤",
