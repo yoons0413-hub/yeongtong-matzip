@@ -11,7 +11,8 @@ reextract.py — 이미 읽어둔 블로그 원문(body_cache.json)으로 조건
 import os, sys, json, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); os.chdir(HERE)
-from review_match import extract_facts, aggregate, apply_flat, norm
+import re
+from review_match import extract_facts, aggregate, apply_flat, norm, ROOM_KW, GROUP_KW
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--data", default="restaurants_all.json")
@@ -60,7 +61,11 @@ for r in R:
         elif k in facts and not manual and not missing:
             del facts[k]                                    # 원문이 다 있을 때만 '근거 없음'으로 삭제
         elif missing:
-            st["kept_missing"] += 1
+            kw = {"room": ROOM_KW, "group": GROUP_KW}.get(k)
+            if kw and old and not re.search(kw, old.get("q") or "") and not manual:
+                del facts[k]                                # 유지하려던 옛 값의 근거 문장이 이 항목과 무관 → 삭제
+            else:
+                st["kept_missing"] += 1
     r["facts"] = facts
     apply_flat(r)
 
