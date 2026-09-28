@@ -65,7 +65,8 @@ GROUPS = [
 ATTR_WORDS = {
     "콜키지": "cork", "콜키지프리": "free", "콜키지무료": "free",
     "주차": "park", "주차가능": "park", "발렛": "park",
-    "룸": "room", "단체": "room", "단체석": "room", "회식": "room", "개별룸": "room", "프라이빗룸": "room",
+    "룸": "room", "개별룸": "room", "프라이빗룸": "room", "룸식당": "room",
+    "단체": "group", "단체석": "group", "회식": "group", "대관": "group", "단체모임": "group",
 }
 
 

@@ -54,18 +54,23 @@ ap.add_argument("--radius", type=float, default=10.0, help="km")
 ap.add_argument("--max-calls", type=int, default=30000)
 ap.add_argument("--code", default="FD6", help="카카오 카테고리 코드 (FD6=음식점, CE7=카페)")
 ap.add_argument("--dry", action="store_true", help="저장하지 않고 개수만 출력")
+ap.add_argument("--new-only", action="store_true", help="첫 기준점 원 안(이미 수집한 구역)은 건너뛰고 새 구역만 훑음")
 args = ap.parse_args()
 
-CLAT, CLNG = 37.2596035813079, 127.04662480454          # 영통구청
+CLAT, CLNG = 37.2596035813079, 127.04662480454          # 영통구청 (첫 번째 기준점, dist_m 기준)
 RM = args.radius * 1000
+# 기준점 목록: 여기 적힌 모든 기준점의 반경 합집합을 수집. 좌표는 실행 시 카카오 키워드 검색으로 확인
+CENTERS = [{"key": "yt", "name": "영통구청", "query": "영통구청", "lat": CLAT, "lng": CLNG},
+           {"key": "gg", "name": "광교중앙역", "query": "광교중앙역 신분당선", "lat": None, "lng": None}]
 C = {"calls": 0, "fail": 0, "cells": 0, "split": 0, "dense": 0}
 DENSE_WORDS = ["한식", "중식", "일식", "양식", "분식", "치킨", "피자", "고기", "국밥", "면", "술집", "카페", "베이커리", "패스트푸드", "아시아", "뷔페", "음식점"]
 FOUND = {}
 
 
-def hav(la, lo):
-    p1, p2 = math.radians(CLAT), math.radians(la)
-    dp, dl = p2 - p1, math.radians(lo - CLNG)
+def hav(la, lo, cla=None, clo=None):
+    cla = CLAT if cla is None else cla; clo = CLNG if clo is None else clo
+    p1, p2 = math.radians(cla), math.radians(la)
+    dp, dl = p2 - p1, math.radians(lo - clo)
     a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
     return 6371000 * 2 * math.asin(math.sqrt(a))
 
@@ -99,9 +104,36 @@ def api(params, url="https://dapi.kakao.com/v2/local/search/category.json"):
 
 
 def rect_outside_circle(x1, y1, x2, y2):
-    # 사각형에서 중심에 가장 가까운 점까지 거리 > 반경이면 건너뜀
-    nx, ny = min(max(CLNG, x1), x2), min(max(CLAT, y1), y2)
-    return hav(ny, nx) > RM + 50
+    # 모든 기준점 원 밖이면 건너뜀. --new-only 면 첫 기준점(이미 수집한 원) 안에 완전히 들어간 칸도 건너뜀
+    out_all = True
+    for c in CENTERS:
+        nx, ny = min(max(c["lng"], x1), x2), min(max(c["lat"], y1), y2)
+        if hav(ny, nx, c["lat"], c["lng"]) <= RM + 50:
+            out_all = False
+            break
+    if out_all:
+        return True
+    if args.new_only:
+        c0 = CENTERS[0]
+        if all(hav(y, x, c0["lat"], c0["lng"]) <= RM - 50 for x in (x1, x2) for y in (y1, y2)):
+            return True
+    return False
+
+
+def in_union(la, lo):
+    return any(hav(la, lo, c["lat"], c["lng"]) <= RM for c in CENTERS)
+
+
+def resolve_centers():
+    for c in CENTERS:
+        if c["lat"] is not None:
+            continue
+        d = kw_api({"query": c["query"], "size": 1})
+        doc = (d or {}).get("documents", [{}])[0] if d and d.get("documents") else None
+        if not doc:
+            raise RuntimeError(f"기준점 '{c['name']}' 좌표를 찾지 못함")
+        c["lat"], c["lng"] = float(doc["y"]), float(doc["x"])
+        print(f"[기준점] {c['name']} = {doc['place_name']} ({c['lat']:.5f}, {c['lng']:.5f})", flush=True)
 
 
 def sweep(x1, y1, x2, y2, depth=0):
@@ -153,11 +185,15 @@ def main():
     if not KEY:
         print("[오류] KAKAO_REST_KEY 가 없습니다 (keys.env 또는 환경변수)"); sys.exit(1)
     T0 = time.time()
+    resolve_centers()
     dlat = RM / 111320.0
     dlng = RM / (111320.0 * math.cos(math.radians(CLAT)))
-    print(f"[장소] 영통구청 반경 {args.radius}km · 카테고리 {args.code} · 적응형 4분할 스윕 시작", flush=True)
+    x1 = min(c["lng"] for c in CENTERS) - dlng; x2 = max(c["lng"] for c in CENTERS) + dlng
+    y1 = min(c["lat"] for c in CENTERS) - dlat; y2 = max(c["lat"] for c in CENTERS) + dlat
+    print(f"[장소] {' + '.join(c['name'] for c in CENTERS)} 반경 {args.radius}km 합집합 · 카테고리 {args.code}"
+          f"{' · 새 구역만' if args.new_only else ''} · 적응형 4분할 스윕 시작", flush=True)
     try:
-        sweep(CLNG - dlng, CLAT - dlat, CLNG + dlng, CLAT + dlat)
+        sweep(x1, y1, x2, y2)
     except RuntimeError as e:
         print("[중단]", e)
         C["fail"] += 1
@@ -165,7 +201,7 @@ def main():
     for doc in FOUND.values():
         la, lo = float(doc["y"]), float(doc["x"])
         dm = hav(la, lo)
-        if dm <= RM:
+        if in_union(la, lo):
             recs_new[doc["id"]] = (doc, la, lo, dm)
     print(f"[장소] 스윕 완료 {len(recs_new):,}곳 (반경 내) · 콜 {C['calls']:,} · 실패 {C['fail']} · 밀집칸 보충 {C['dense']} · {time.time()-T0:.0f}초", flush=True)
     if args.dry:
@@ -186,7 +222,13 @@ def main():
                   "lat": round(la, 6), "lng": round(lo, 6),
                   "place_url": doc.get("place_url", ""), "dist_m": round(dm)})
         out.append(r)
-    gone = [r for pid, r in old.items() if pid not in recs_new]
+    kept_ids = set(recs_new)
+    for pid, r in old.items():          # --new-only: 기존 원 안의 식당은 이번에 안 훑었으므로 그대로 유지
+        if pid not in kept_ids and args.new_only and hav(r["lat"], r["lng"]) <= RM - 50:
+            out.append(r); kept_ids.add(pid)
+    for r in out:                       # 기준점별 거리 기록 (화면에서 기준점 전환용)
+        r["dists"] = {c["key"]: round(hav(r["lat"], r["lng"], c["lat"], c["lng"])) for c in CENTERS}
+    gone = [r for pid, r in old.items() if pid not in kept_ids]
     if C["fail"]:
         # 스윕이 불완전하면 기존 식당을 지우지 않는다 (안전)
         out += [r for r in gone]
@@ -197,6 +239,7 @@ def main():
     out.sort(key=lambda r: r["dist_m"])
     d["restaurants"] = out
     d["meta"].update({"center": [CLAT, CLNG], "center_name": "영통구청", "radius_m": RM,
+                      "centers": [{k: c[k] for k in ("key", "name", "lat", "lng")} for c in CENTERS],
                       "generated": datetime.date.today().isoformat(),
                       "source": "Kakao Local FD6 (adaptive quadtree sweep) + 네이버 블로그 원문 검증"})
     json.dump(d, open(args.data, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

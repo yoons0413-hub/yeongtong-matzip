@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>영통 맛집 지도</title>
-<meta name="description" content="영통구청 반경 10km 음식점을 콜키지·주차·룸 조건과 블로그 원문 근거로 찾는 지도">
+<meta name="description" content="영통구청·광교중앙역 반경 10km 음식점을 콜키지·주차·룸 조건과 블로그 원문 근거로 찾는 지도">
 <link rel="preconnect" href="https://cdn.jsdelivr.net">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -57,10 +57,11 @@ a{color:inherit}
 .selrow{display:flex;gap:8px;padding:0 20px 10px}
 .selrow select{height:40px;border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:0 10px;font-size:13.5px;font-weight:600;cursor:pointer}
 #f-cat{flex:1;min-width:0}
-.chipwrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:6px;padding:0 20px 10px}
+.chipwrap{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:6px;padding:0 20px 10px}
 .chipwrap .chip{text-align:center}
 .ctrls{display:flex;gap:10px;align-items:center;padding:0 20px 12px;font-size:12.5px;color:var(--muted)}
-.ctrls .rad{flex:1;display:flex;align-items:center;gap:8px}
+#f-center{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:5px 6px;font-size:12.5px;font-weight:600}
+.ctrls .rad{flex:1;display:flex;align-items:center;gap:8px;white-space:nowrap;min-width:0}
 .ctrls input[type=range]{flex:1;accent-color:var(--brand)}
 #f-radv{font-weight:700;color:var(--ink);min-width:44px;text-align:right}
 #f-sort{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;padding:6px 8px;font-size:12.5px}
@@ -181,8 +182,8 @@ a.rvi:hover .t{color:var(--brand-ink)}
   .search{margin-top:10px}
   #f-q{height:44px}
   .selrow,.chipwrap{padding-left:16px;padding-right:16px}
-  .chipwrap{grid-template-columns:repeat(4,1fr)}
-  .chipwrap .chip{padding:7px 4px;font-size:12.5px}
+  .chipwrap{grid-template-columns:1.25fr 1.25fr 1fr 1fr 1fr;gap:5px}
+  .chipwrap .chip{padding:7px 2px;font-size:12px}
   .ctrls{padding:0 16px 10px}
   #listhead{padding:8px 16px}
   #toggle{display:grid;place-items:center;position:absolute;right:12px;top:10px;width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer;z-index:2;color:var(--ink-2)}
@@ -200,7 +201,7 @@ a.rvi:hover .t{color:var(--brand-ink)}
     <div id="sbhead">
       <div class="brand">
         <div class="logo" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-        <div><h1>영통 맛집 지도</h1><div class="sub">영통구청 반경 10km · <span id="h-cnt">-</span>곳 · 후기 확인 <span id="h-rev">-</span>곳</div><div class="sub" id="h-upd"></div></div>
+        <div><h1>영통 맛집 지도</h1><div class="sub"><span id="h-area">영통구청 반경 10km</span> · <span id="h-cnt">-</span>곳 · 후기 확인 <span id="h-rev">-</span>곳</div><div class="sub" id="h-upd"></div></div>
         <button class="theme" id="theme" title="화면 테마 전환" aria-label="화면 테마 전환"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
       </div>
       <button id="toggle" aria-label="목록 접기/펼치기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -219,9 +220,11 @@ a.rvi:hover .t{color:var(--brand-ink)}
       <label class="chip cond"><input type="checkbox" id="f-free">콜키지 무료</label>
       <label class="chip cond"><input type="checkbox" id="f-fee">콜키지 가능</label>
       <label class="chip cond"><input type="checkbox" id="f-park">주차</label>
-      <label class="chip cond"><input type="checkbox" id="f-room">룸·단체</label>
+      <label class="chip cond"><input type="checkbox" id="f-room">룸</label>
+      <label class="chip cond"><input type="checkbox" id="f-group">단체</label>
     </div>
     <div class="ctrls">
+      <select id="f-center" aria-label="거리 기준점"></select>
       <div class="rad"><span>반경</span><input id="f-rad" type="range" min="0.5" max="10" step="0.5" value="10" aria-label="반경"><span id="f-radv">10km</span></div>
     </div>
     <div id="listhead"><span><b id="r-cnt">0</b>곳</span><span id="r-note"></span></div>
@@ -247,7 +250,9 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   "use strict";
   var SITE=window.__SITE__||{meta:{},restaurants:[],terms:{groups:[],attrs:{}}},META=SITE.meta||{},DATA=SITE.restaurants||[];
   var GROUPS=(SITE.terms&&SITE.terms.groups)||[],ATTRS=(SITE.terms&&SITE.terms.attrs)||{};
-  var CENTER={lat:(META.center?META.center[0]:37.2596),lng:(META.center?META.center[1]:127.0466)};
+  var CENTERS=(META.centers&&META.centers.length)?META.centers:[{key:"yt",name:"영통구청",lat:(META.center?META.center[0]:37.2596),lng:(META.center?META.center[1]:127.0466)}];
+  var CENTER={lat:CENTERS[0].lat,lng:CENTERS[0].lng,name:CENTERS[0].name,key:CENTERS[0].key};
+  function havm(a,b,c,d){var R=6371000,p1=a*Math.PI/180,p2=c*Math.PI/180,dp=p2-p1,dl=(d-b)*Math.PI/180;var x=Math.sin(dp/2)*Math.sin(dp/2)+Math.cos(p1)*Math.cos(p2)*Math.sin(dl/2)*Math.sin(dl/2);return Math.round(R*2*Math.asin(Math.sqrt(x)));}
   var selected=new Set(),activeId=null,cvList=[],shown=0,PAGE=40,lastOut=[];
   function $(id){return document.getElementById(id);}
   function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
@@ -266,6 +271,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     r._lm=(r.m||[]).join(" ").toLowerCase();
     r._lr=(r.rv||[]).map(function(v){return v.t;}).join(" ").toLowerCase();
     MAJORS[r._maj]=(MAJORS[r._maj]||0)+1;
+    r._ds={};CENTERS.forEach(function(c,i){r._ds[c.key]=(i===0&&r.d!=null)?r.d:(r.dd&&r.dd[c.key]!=null?r.dd[c.key]:havm(c.lat,c.lng,r.la,r.lo));});
   });
   $("h-cnt").textContent=(META.count!=null?META.count:DATA.length).toLocaleString();
   var nRev=DATA.filter(function(r){return r.rv;}).length;$("h-rev").textContent=nRev.toLocaleString();
@@ -319,14 +325,15 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     if(t.raw.length>=2&&r._lr&&r._lr.indexOf(t.raw)>=0)return [30,"후기 제목"];
     return null;}
 
-  function st(){return {q:$("f-q").value.trim(),rad:parseFloat($("f-rad").value)*1000,free:$("f-free").checked,fee:$("f-fee").checked,park:$("f-park").checked,room:$("f-room").checked,rev:false,sort:$("f-sort").value};}
+  function st(){return {q:$("f-q").value.trim(),rad:parseFloat($("f-rad").value)*1000,free:$("f-free").checked,fee:$("f-fee").checked,park:$("f-park").checked,room:$("f-room").checked,group:$("f-group").checked,rev:false,sort:$("f-sort").value};}
   function fv(r,k){return r.f&&r.f[k]?r.f[k]:null;}
   function apply(){
     var s=st(),pq=parseQuery(s.q),out=[];
-    var needFree=s.free||pq.attrs.free,needCork=s.fee||pq.attrs.cork,needPark=s.park||pq.attrs.park,needRoom=s.room||pq.attrs.room;
+    var needFree=s.free||pq.attrs.free,needCork=s.fee||pq.attrs.cork,needPark=s.park||pq.attrs.park,needRoom=s.room||pq.attrs.room,needGroup=s.group||pq.attrs.group;
     for(var i=0;i<DATA.length;i++){var r=DATA[i];
       if(r.d>s.rad||!catOk(r))continue;
-      var c=fv(r,"c"),p=fv(r,"p"),m=fv(r,"r");
+      var c=fv(r,"c"),p=fv(r,"p"),m=fv(r,"r"),g=fv(r,"g");
+      if(needGroup&&!(g&&g[0]===true))continue;
       if(needFree&&!(c&&c[0]==="free"))continue;
       if(needCork&&!(c&&(c[0]==="free"||c[0]==="paid")))continue;
       if(needPark&&!(p&&p[0]===true))continue;
@@ -350,7 +357,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
       if(t.label){var cats=t.cat.filter(function(x){return x!==t.raw;}).slice(0,3).map(function(x){return x.replace(/^> /,"");});
         return "<b>"+esc(t.raw)+"</b> → 업종 "+esc(cats.join("·")||t.raw)+", 상호·메뉴 포함";}
       return "<b>"+esc(t.raw)+"</b> → 상호·업종·주소·메뉴에서 찾음";});
-    var am={free:"콜키지 무료",cork:"콜키지 가능",park:"주차",room:"룸·단체"};
+    var am={free:"콜키지 무료",cork:"콜키지 가능",park:"주차",room:"룸",group:"단체"};
     Object.keys(pq.attrs).forEach(function(a){parts.push("<b>"+am[a]+"</b> 조건 적용");});
     el.innerHTML=parts.join(" · ");}
 
@@ -362,6 +369,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
       else if(c[0]==="no")h+='<span class="bd r">'+confDot(c)+'콜키지 불가</span>';}
     if(p){h+=p[0]?'<span class="bd b">'+confDot(p)+'주차 '+esc(p[1]&&p[1]!=="주차 가능"?p[1]:"가능")+'</span>':'<span class="bd r">'+confDot(p)+'주차 어려움</span>';}
     if(m&&m[0])h+='<span class="bd">'+confDot(m)+'룸 '+esc(m[1]||"있음")+'</span>';
+    var g=fv(r,"g");if(g&&g[0])h+='<span class="bd">'+confDot(g)+'단체 '+esc(g[1]||"가능")+'</span>';
     return h?'<div class="badges">'+h+'</div>':"";}
   function cardHTML(r){
     var rvn=(r.rv||[]).length,orig=(r.rv||[]).filter(function(v){return v.o;}).length;
@@ -418,7 +426,8 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     h+='<div class="sec"><h3>조건 정보</h3><div class="facts">'+
       factRow("콜키지",fv(r,"c"),function(f){return f[0]==="free"?"무료":f[0]==="no"?"불가":esc(f[1]||"가능(요금 미상)");})+
       factRow("주차",fv(r,"p"),function(f){return f[0]?esc(f[1]||"가능"):"어려움";})+
-      factRow("룸·단체",fv(r,"r"),function(f){return f[0]?esc(f[1]||"있음(인원 미상)"):"없음";})+'</div></div>';
+      factRow("룸",fv(r,"r"),function(f){return f[0]?esc(f[1]||"있음(인원 미상)"):"없음";})+
+      factRow("단체",fv(r,"g"),function(f){return f[0]?esc(f[1]||"가능(인원 미상)"):"어려움";})+'</div></div>';
     if(r.m&&r.m.length)h+='<div class="sec"><h3>후기에 나온 메뉴</h3><div class="menus">'+r.m.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div></div>';
     if(r.s)h+='<div class="sec"><h3>후기 한 줄</h3><div class="kv">“'+esc(r.s)+'”</div></div>';
     h+='<div class="sec"><h3>블로그 후기 '+rv.length+'건</h3>';
@@ -445,7 +454,8 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     var b='<table id="cmptable"><thead>'+th+'</thead><tbody>';
     b+=row("콜키지",function(r){return cmpFact(fv(r,"c"),function(f){return f[0]==="free"?"무료":f[0]==="no"?"불가":esc(f[1]||"가능");});});
     b+=row("주차",function(r){return cmpFact(fv(r,"p"),function(f){return f[0]?esc(f[1]||"가능"):"어려움";});});
-    b+=row("룸·단체",function(r){return cmpFact(fv(r,"r"),function(f){return f[0]?esc(f[1]||"있음"):"없음";});});
+    b+=row("룸",function(r){return cmpFact(fv(r,"r"),function(f){return f[0]?esc(f[1]||"있음"):"없음";});});
+    b+=row("단체",function(r){return cmpFact(fv(r,"g"),function(f){return f[0]?esc(f[1]||"가능"):"어려움";});});
     b+=row("메뉴",function(r){return r.m?esc(r.m.slice(0,5).join(", ")):'<span class="no">정보 없음</span>';});
     b+=row("후기",function(r){var rv=(r.rv||[]).filter(function(v){return safeUrl(v.l);});return rv.length?rv.slice(0,3).map(function(v,i){return '<a target="_blank" rel="noopener" href="'+esc(safeUrl(v.l))+'">후기 '+(i+1)+'</a>';}).join(" · "):'<span class="no">없음</span>';});
     b+=row("주소",function(r){return esc(r.a||"");});
@@ -458,7 +468,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   $("cmp").addEventListener("click",function(e){if(e.target===$("cmp"))$("cmp").classList.remove("on");});
 
   /* ── 좌표 지도(카카오 타일이 막힐 때 자동 폴백 · 키 불필요) ── */
-  var cv=$("cv"),ctx=cv.getContext("2d"),VIEW={lat:CENTER.lat,lng:CENTER.lng,span:0.24},drag=null,mapLabel="영통구청 중심 · 반경 10km";
+  var cv=$("cv"),ctx=cv.getContext("2d"),VIEW={lat:CENTER.lat,lng:CENTER.lng,span:0.24},drag=null,mapLabel=CENTER.name+" 중심 · 반경 10km";
   function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
   function sizeCv(){var w=$("mapwrap").clientWidth,h=$("mapwrap").clientHeight,dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;cv.style.width=w+"px";cv.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0);}
   function ppd(){return Math.min($("mapwrap").clientWidth,$("mapwrap").clientHeight)/VIEW.span;}
@@ -474,11 +484,12 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     ctx.strokeStyle=dk?"#232321":"#e3dfd7";ctx.lineWidth=1;
     for(var la=Math.floor((VIEW.lat-VIEW.span)/step)*step;la<=VIEW.lat+VIEW.span;la+=step){var y=proj(la,VIEW.lng)[1];ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();}
     for(var lo=Math.floor((VIEW.lng-VIEW.span*1.5)/step)*step;lo<=VIEW.lng+VIEW.span*1.5;lo+=step){var x=proj(VIEW.lat,lo)[0];ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,h);ctx.stroke();}
+    CENTERS.forEach(function(c){if(c.key===CENTER.key)return;var q=proj(c.lat,c.lng);ctx.beginPath();ctx.arc(q[0],q[1],10000/111320*ppd(),0,Math.PI*2);ctx.setLineDash([2,6]);ctx.strokeStyle=dk?"#3a3a38":"#d8d3ca";ctx.lineWidth=1.2;ctx.stroke();ctx.setLineDash([]);});
     var c0=proj(CENTER.lat,CENTER.lng),r10=10000/111320*ppd();
     ctx.beginPath();ctx.arc(c0[0],c0[1],r10,0,Math.PI*2);ctx.setLineDash([6,6]);ctx.strokeStyle=dk?"#4a3a33":"#e9b6a5";ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);
     ctx.fillStyle="rgba(255,90,54,.04)";ctx.fill();
     ctx.beginPath();ctx.arc(c0[0],c0[1],5,0,Math.PI*2);ctx.fillStyle=dk?"#f1efea":"#1a1a1a";ctx.fill();
-    ctx.font="600 12px Pretendard Variable, sans-serif";ctx.fillStyle=dk?"#c9c6bf":"#4a4a48";ctx.fillText("영통구청",c0[0]+9,c0[1]+4);
+    ctx.font="600 12px Pretendard Variable, sans-serif";ctx.fillStyle=dk?"#c9c6bf":"#4a4a48";ctx.fillText(CENTER.name,c0[0]+9,c0[1]+4);
     var cell=62;buckets={};
     cvList.forEach(function(r){var q=proj(r.la,r.lo);if(q[0]<-40||q[1]<-40||q[0]>w+40||q[1]>h+40)return;var k=Math.floor(q[0]/cell)+":"+Math.floor(q[1]/cell);(buckets[k]=buckets[k]||[]).push({r:r,p:q});});
     var brand=css("--brand")||"#ff5a36";
@@ -526,7 +537,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     syncKakao();if(kMap.relayout)kMap.relayout();
     setTimeout(function(){var imgs=document.querySelectorAll("#map img"),ok=0;
       for(var i=0;i<imgs.length;i++){if(imgs[i].naturalWidth>4)ok++;}
-      if(ok>=1){cv.style.display="none";$("map").style.visibility="visible";if(kMap.relayout)kMap.relayout();mapLabel="카카오맵 · 영통구청 반경 10km";$("mapbar").textContent=mapLabel;}
+      if(ok>=1){cv.style.display="none";$("map").style.visibility="visible";if(kMap.relayout)kMap.relayout();mapLabel="카카오맵 · "+CENTER.name+" 반경 10km";$("mapbar").textContent=mapLabel;}
       else useCanvas("카카오 지도 타일이 안 떠서 좌표 지도로 표시 중 (도메인 등록 필요)");},2200);}
   function useCanvas(msg){if($("map"))$("map").style.visibility="hidden";cv.style.display="block";kMap=null;mapLabel=msg||"좌표 지도";$("mapbar").textContent=mapLabel;drawCanvas();}
   var MAXMK=4000;
@@ -542,14 +553,14 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
       content:'<div style="background:#1a1a1a;color:#fff;padding:6px 10px;border-radius:8px;font:700 13px Pretendard Variable,sans-serif;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25)">'+esc(r.n)+'</div>'});kSel.setMap(kMap);}
   var KEY=(window.__KAKAO_KEY__||"");
   if(KEY&&KEY.indexOf("__KAKAO")!==0){loadSDK(KEY).then(initKakao).catch(function(){useCanvas("카카오맵을 불러오지 못해 좌표 지도로 표시 중");});}
-  else{mapLabel="좌표 지도 · 영통구청 반경 10km";$("mapbar").textContent=mapLabel;}
+  else{mapLabel="좌표 지도 · "+CENTER.name+" 반경 10km";$("mapbar").textContent=mapLabel;}
 
   /* ── 이벤트 ── */
   var tmr=null;
   $("f-q").addEventListener("input",function(){$("q-clear").classList.toggle("on",!!this.value);clearTimeout(tmr);tmr=setTimeout(function(){if($("f-q").value.trim())$("f-sort").value="rel";render(true);},140);});
   $("q-clear").addEventListener("click",function(){$("f-q").value="";this.classList.remove("on");$("f-q").focus();render(true);});
   $("f-sort").addEventListener("change",function(){render(true);});
-  ["f-free","f-fee","f-park","f-room"].forEach(function(id){$(id).addEventListener("change",function(){this.closest(".chip").classList.toggle("on",this.checked);render(true);});});
+  ["f-free","f-fee","f-park","f-room","f-group"].forEach(function(id){$(id).addEventListener("change",function(){this.closest(".chip").classList.toggle("on",this.checked);render(true);});});
   $("f-rad").addEventListener("input",function(){$("f-radv").textContent=parseFloat(this.value)+"km";clearTimeout(tmr);tmr=setTimeout(function(){render(true);},80);});
   $("toggle").addEventListener("click",function(){$("sidebar").classList.toggle("min");});
   $("theme").addEventListener("click",function(){var cur=dark()?"dark":"light",next=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",next);try{localStorage.setItem("theme",next);}catch(e){}drawCanvas();});
@@ -557,6 +568,21 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   if(window.matchMedia)matchMedia("(prefers-color-scheme: dark)").addEventListener&&matchMedia("(prefers-color-scheme: dark)").addEventListener("change",drawCanvas);
   var initQ="";try{initQ=new URLSearchParams(location.search).get("q")||"";}catch(e){}
   if(initQ){$("f-q").value=initQ;$("q-clear").classList.add("on");}
+  /* 기준점 전환: 거리·반경·지도 중심이 모두 선택한 기준점 기준으로 바뀜 */
+  CENTERS.forEach(function(c){var o=document.createElement("option");o.value=c.key;o.textContent=c.name+" 기준";$("f-center").appendChild(o);});
+  if(CENTERS.length<2)$("f-center").style.display="none";
+  function setCenter(key){var c=CENTERS.filter(function(x){return x.key===key;})[0]||CENTERS[0];
+    CENTER.lat=c.lat;CENTER.lng=c.lng;CENTER.name=c.name;CENTER.key=c.key;
+    DATA.forEach(function(r){r.d=r._ds[c.key];});
+    $("h-area").textContent=CENTERS.map(function(x){return x.name;}).join("·")+" 반경 10km";
+    mapLabel=(kMap?"카카오맵 · ":"")+c.name+" 기준 · 반경 10km";$("mapbar").textContent=mapLabel;
+    VIEW.lat=c.lat;VIEW.lng=c.lng;
+    if(kMap){try{kMap.setCenter(new kakao.maps.LatLng(c.lat,c.lng));}catch(e){}}
+    try{localStorage.setItem("center",c.key);}catch(e){}}
+  $("f-center").addEventListener("change",function(){setCenter(this.value);render(true);});
+  var savedC=null;try{savedC=localStorage.getItem("center");}catch(e){}
+  if(savedC&&CENTERS.some(function(x){return x.key===savedC;})){$("f-center").value=savedC;}
+  setCenter($("f-center").value||CENTERS[0].key);
   sizeCv();render(true);
 })();
 </script>

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_run:                 # 수집 봇의 커밋은 push 트리거를 못 깨우므로, 수집이 끝나면 여기서 이어서 배포
-    workflows: ["후기 수집", "장소 목록 갱신"]
+    workflows: ["후기 수집", "장소 목록 갱신", "조건 재분류"]
     types: [completed]
   workflow_dispatch:
 permissions:

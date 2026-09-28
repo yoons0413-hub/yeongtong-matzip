@@ -16,6 +16,7 @@ match level
   None     : 불일치(버림)
 """
 import re
+import datetime
 import html as _html
 
 # ── 정규화 ────────────────────────────────────────────────────────
@@ -229,6 +230,10 @@ def match_body(sig, body_text, maps):
 
 # ── 근거 추출(규칙 기반, 원문 문장 인용) ──────────────────────────
 MONEY = r"(\d{1,3}(?:,\d{3})+|\d{1,6})\s*(원|만\s*원|천\s*원)"
+ROOM_KW = r"(룸|프라이빗|개별실|별실|독립\s?공간|방이\s?(따로\s?)?있|방으로\s?(된|나뉜))"
+ROOM_FALSE = r"(원룸|투룸|룸메|쇼룸|룸서비스|파우더룸|레스트룸|드레스룸|룸미러|베이비룸|키즈룸|룸카페)"
+GROUP_KW = (r"(단체석|단체\s?(예약|손님|모임|회식|이용|가능|방문|석)|대관|회식\s?(하기|장소|자리|모임)|"
+            r"\d{2,3}\s?(명|인)\s?(까지|이상)?\s?(수용|단체|대관)|좌석\s?(수)?[이가]?\s?많|넓은\s?(홀|매장|공간)|대형\s?(홀|매장))")
 SENT_SPLIT = re.compile(r"(?<=[.!?。~])\s+|\n+")
 
 
@@ -249,7 +254,7 @@ def extract_facts(text):
       room:    {"v": True|False, "max": str|None, "q": ...} | None
       menu:    [메뉴명...] (가격이 함께 적힌 것만)
     """
-    out = {"corkage": None, "parking": None, "room": None, "menu": []}
+    out = {"corkage": None, "parking": None, "room": None, "group": None, "menu": []}
     for s in sentences(text):
         f = s.replace(" ", "")
         if out["corkage"] is None and "콜키지" in f:
@@ -273,16 +278,22 @@ def extract_facts(text):
                 if m:
                     note = f"{m.group(1)}시간 무료"
                 out["parking"] = {"v": True, "note": note or "주차 가능", "q": _q(s)}
-        if out["room"] is None and re.search(r"룸|프라이빗|개별실|단체석|단체\s?예약|별실|방이\s?있", s):
-            if re.search(r"(룸|개별실|별실)[^.]{0,6}(없|X)", s):
+        if out["room"] is None and re.search(ROOM_KW, s) and not re.search(ROOM_FALSE, s):
+            if re.search(r"(룸|개별실|별실)[^.]{0,6}(없|X|는 없)", s):
                 out["room"] = {"v": False, "max": None, "q": _q(s)}
-            elif not re.search(r"(원룸|투룸|룸메|쇼룸|룸서비스|파우더룸|레스트룸|드레스룸|룸미러)", s):
-                m = (re.search(r"(?:룸|단체|별실|개별실)[^.\n]{0,16}?(?:최대\s*)?(\d{1,3})\s*(?:명|인)", s)
-                     or re.search(r"(\d{1,3})\s*(?:명|인)\s*(?:까지|이상)?[^.\n]{0,8}(?:룸|단체|수용)", s))
-                mx = None
-                if m and 2 <= int(m.group(1)) <= 200:
-                    mx = f"최대 {m.group(1)}명"
+            else:
+                m = (re.search(r"(?:룸|개별실|별실|방)[^.\n]{0,16}?(?:최대\s*)?(\d{1,2})\s*(?:명|인)", s)
+                     or re.search(r"(\d{1,2})\s*(?:명|인)\s*(?:까지|이상)?\s*(?:이용\s?가능한\s?|정도\s?)?(?:룸|개별실|별실|방)", s))
+                mx = f"최대 {m.group(1)}명" if (m and 2 <= int(m.group(1)) <= 40) else None
                 out["room"] = {"v": True, "max": mx, "q": _q(s)}
+        if out["group"] is None and re.search(GROUP_KW, s):
+            if re.search(r"단체[^.]{0,6}(불가|안\s?돼|안\s?됨|어려|힘들)", s):
+                out["group"] = {"v": False, "max": None, "q": _q(s)}
+            else:
+                m = (re.search(r"(?:단체|최대|대관|수용|회식)[^.\n]{0,14}?(\d{1,3})\s*(?:명|인)", s)
+                     or re.search(r"(\d{1,3})\s*(?:명|인)\s*(?:까지|이상)?\s*(?:수용|단체|대관|예약\s?가능|가능)", s))
+                mx = f"최대 {m.group(1)}명" if (m and 8 <= int(m.group(1)) <= 300) else None
+                out["group"] = {"v": True, "max": mx, "q": _q(s)}
         for m in re.finditer(r"([가-힣A-Za-z][가-힣A-Za-z\s]{1,14}?)\s*[:：\-]?\s*(\d{1,3},\d{3}|\d{4,6})\s*원", s):
             nm = m.group(1).strip()
             nm = re.sub(r"^(?:[가-힣]\s|메뉴\s*|가격\s*)", "", nm).strip()          # '인 세트' 같은 잘린 앞머리 제거
@@ -296,7 +307,7 @@ def extract_facts(text):
 def apply_flat(r):
     """facts → 기존 화면/필터가 쓰던 평면 필드로 동기화"""
     f = r.get("facts") or {}
-    c, p, m = f.get("corkage"), f.get("parking"), f.get("room")
+    c, p, m, g = f.get("corkage"), f.get("parking"), f.get("room"), f.get("group")
     r["corkage_free"] = bool(c and c["v"] == "free")
     r["corkage_fee"] = (c.get("fee") or "유료(금액 미상)") if (c and c["v"] == "paid") else None
     r["corkage_no"] = bool(c and c["v"] == "no")
@@ -304,7 +315,9 @@ def apply_flat(r):
     r["parking_note"] = (p.get("note") if p else None) if (p and p["v"]) else ("주차 어려움" if p else None)
     r["room"] = bool(m and m["v"] is True)
     r["room_max"] = m.get("max") if (m and m["v"]) else None
-    r["ev"] = {k: v.get("q") for k, v in (("corkage", c), ("parking", p), ("room", m)) if v and v.get("q")} or None
+    r["group"] = bool(g and g["v"] is True)
+    r["group_max"] = g.get("max") if (g and g["v"]) else None
+    r["ev"] = {k: v.get("q") for k, v in (("corkage", c), ("parking", p), ("room", m), ("group", g)) if v and v.get("q")} or None
 
 
 def good_summary(s, sig=None):
@@ -319,3 +332,36 @@ def good_summary(s, sig=None):
     if len(re.findall(r"[가-힣]", s)) < 8:
         return False
     return True
+
+
+def aggregate(evid):
+    """evid: [(facts_dict, link, level, date)] → facts{corkage,parking,room,group} + menu[]"""
+    facts = {}
+    for key in ("corkage", "parking", "room", "group"):
+        votes = {}
+        for fx, link, lv, date in evid:
+            f = fx.get(key)
+            if not f:
+                continue
+            v = f["v"]
+            w = 1.5 if lv == "strong" else 1.0
+            w *= 1.2 if (date or "") >= str(datetime.date.today().year - 1) else 1.0   # 최근 글 가중
+            e = votes.setdefault(str(v), {"w": 0, "n": 0, "best": None, "srcs": [], "dates": []})
+            e["dates"].append(date or ""); e["w"] += w; e["n"] += 1; e["srcs"].append(link)
+            if e["best"] is None or (f.get("fee") or f.get("max") or f.get("note")) and not (
+                    e["best"].get("fee") or e["best"].get("max") or e["best"].get("note")):
+                e["best"] = dict(f, src=link)
+        if not votes:
+            continue
+        win_k = max(votes, key=lambda k: (votes[k]["w"], max(votes[k]["dates"])))
+        win = votes[win_k]
+        total = sum(v["n"] for v in votes.values())
+        conflict = total - win["n"]
+        conf = "high" if (win["n"] >= 2 and conflict == 0) else ("medium" if conflict == 0 else "low")
+        facts[key] = dict(win["best"], n=win["n"], conflict=conflict, conf=conf, srcs=win["srcs"][:3])
+    menu_cnt = {}
+    for fx, *_ in evid:
+        for m in fx.get("menu") or []:
+            menu_cnt[m] = menu_cnt.get(m, 0) + 1
+    menu = [m for m, _ in sorted(menu_cnt.items(), key=lambda x: -x[1])][:10]
+    return facts, menu

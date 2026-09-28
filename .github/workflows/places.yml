@@ -1,4 +1,4 @@
-# 카카오 로컬로 반경 10km 음식점 목록을 '빠짐없이' 다시 모음 (적응형 4분할 스윕)
+# 카카오 로컬로 영통구청·광교중앙역 반경 10km(합집합) 음식점 목록을 '빠짐없이' 다시 모음 (적응형 4분할 스윕)
 # 매월 1일 새벽(한국시간 03:07) 자동 + 수동 실행 가능. 끝나면 '사이트 배포'가 이어서 실행됨
 name: 장소 목록 갱신
 on:
@@ -7,6 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       radius: { description: "반경 km", default: "10" }
+      new_only: { description: "이미 수집한 영통구청 원 안은 건너뛰기(호출 절약)", type: boolean, default: false }
 permissions:
   contents: write
 concurrency:
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   places:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -23,7 +24,7 @@ jobs:
       - name: 장소 스윕 (카카오 무료 쿼터 내)
         env:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
-        run: python collect_places.py --radius "${{ inputs.radius || '10' }}" --max-calls 30000
+        run: python collect_places.py --radius "${{ inputs.radius || '10' }}" --max-calls 50000 ${{ inputs.new_only && '--new-only' || '' }}
       - name: 변경사항 커밋
         run: |
           git config user.name  "collector-bot"

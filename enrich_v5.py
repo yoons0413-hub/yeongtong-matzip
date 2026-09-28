@@ -41,7 +41,7 @@ except Exception:
         return urllib.request.urlopen(req, timeout=timeout)
 
 from review_match import (place_signals, match_text, match_body, count_other_names, norm, clean_html,
-                          naver_mobile_url, parse_blog_html, extract_facts, apply_flat, good_summary, split_branch, is_generic, sentences)
+                          naver_mobile_url, parse_blog_html, extract_facts, apply_flat, good_summary, aggregate, split_branch, is_generic, sentences)
 from search_terms import expand_query, category_matches
 
 
@@ -219,39 +219,6 @@ def gemini_to_facts(g, text):
 
 
 # ── 집계 ──────────────────────────────────────────────────────────
-def aggregate(evid):
-    """evid: [(facts_dict, link, level, date)] → facts{corkage,parking,room} + menu[]"""
-    facts = {}
-    for key in ("corkage", "parking", "room"):
-        votes = {}
-        for fx, link, lv, date in evid:
-            f = fx.get(key)
-            if not f:
-                continue
-            v = f["v"]
-            w = 1.5 if lv == "strong" else 1.0
-            w *= 1.2 if (date or "") >= str(datetime.date.today().year - 1) else 1.0   # 최근 글 가중
-            e = votes.setdefault(str(v), {"w": 0, "n": 0, "best": None, "srcs": [], "dates": []})
-            e["dates"].append(date or ""); e["w"] += w; e["n"] += 1; e["srcs"].append(link)
-            if e["best"] is None or (f.get("fee") or f.get("max") or f.get("note")) and not (
-                    e["best"].get("fee") or e["best"].get("max") or e["best"].get("note")):
-                e["best"] = dict(f, src=link)
-        if not votes:
-            continue
-        win_k = max(votes, key=lambda k: (votes[k]["w"], max(votes[k]["dates"])))
-        win = votes[win_k]
-        total = sum(v["n"] for v in votes.values())
-        conflict = total - win["n"]
-        conf = "high" if (win["n"] >= 2 and conflict == 0) else ("medium" if conflict == 0 else "low")
-        facts[key] = dict(win["best"], n=win["n"], conflict=conflict, conf=conf, srcs=win["srcs"][:3])
-    menu_cnt = {}
-    for fx, *_ in evid:
-        for m in fx.get("menu") or []:
-            menu_cnt[m] = menu_cnt.get(m, 0) + 1
-    menu = [m for m, _ in sorted(menu_cnt.items(), key=lambda x: -x[1])][:10]
-    return facts, menu
-
-
 def pick_summary(core, kept_bodies, sig=None):
     TASTE = r"(맛|유명|인기|분위기|추천|재방문|친절|양이|식감|고소|담백|얼큰|부드|신선|쫄깃|푸짐|깔끔)"
     for text, link in kept_bodies:          # 1순위: 상호 + 맛 표현
@@ -330,7 +297,7 @@ def process(r, name_index, debug=False):
         multi = len(maps) >= 2 and len(set(norm(m.get("title")) for m in maps)) >= 2
         if multi:
             # 한 글에 여러 식당 지도카드 → 후기로는 남기되 조건·메뉴는 추출하지 않음(다른 식당 정보 혼입 방지)
-            fx = {"corkage": None, "parking": None, "room": None, "menu": []}
+            fx = {"corkage": None, "parking": None, "room": None, "group": None, "menu": []}
             why = why + ["여러 식당 글(조건 추출 제외)"]
         else:
             fx = extract_facts(src_text)
@@ -338,7 +305,7 @@ def process(r, name_index, debug=False):
         if args.gemini and text and not multi and re.search(r"콜키지|주차|발렛|룸|단체|개별실", text):
             gfx = gemini_to_facts(gemini_facts(r["name"], text), text)
             for k in ("corkage", "parking", "room"):
-                if gfx[k] and not fx[k]:
+                if gfx.get(k) and not fx.get(k):
                     fx[k] = gfx[k]
             if gfx["menu"]:
                 fx["menu"] = list(dict.fromkeys(gfx["menu"] + fx["menu"]))[:12]
@@ -419,10 +386,11 @@ def main():
     else:
         cutoff = (datetime.date.today() - datetime.timedelta(days=args.refresh_days)).isoformat()
         terms = expand_query(args.query) if args.query else None
-        targets = [r for r in R if r["dist_m"] <= args.radius * 1000 and (r.get("collected") or "") < cutoff
+        near = lambda r: min((r.get("dists") or {}).values() or [r["dist_m"]])
+        targets = [r for r in R if near(r) <= args.radius * 1000 and (r.get("collected") or "") < cutoff
                    and (not terms or category_matches(r, terms))]
         # 후기 없는 곳 → 가까운 곳 순
-        targets.sort(key=lambda r: (bool(r.get("reviews")), r["dist_m"]))
+        targets.sort(key=lambda r: (bool(r.get("reviews")), near(r)))
         targets = targets[:args.limit]
     print(f"[v5] 대상 {len(targets)}곳 · 오늘 네이버 {STATE['naver']}/{args.max_naver}콜 사용 · 원문 최대 {args.fetch_per}건/곳"
           f" · Gemini {'끔' if not args.gemini else str(args.gemini)+'콜/일'}", flush=True)

@@ -47,12 +47,15 @@ for r in R:
                    "x": re.sub(r"\s{2,}", " ", re.sub(r"#\S+", "", v.get("excerpt") or "")).strip(" .")[:150], "lv": v.get("lv", "name"), "o": 1 if v.get("body") else 0})
     o = {"id": r["id"], "n": r["name"], "c": r.get("category", ""), "p": r.get("phone", ""), "a": r.get("addr", ""),
          "la": r["lat"], "lo": r["lng"], "d": r["dist_m"]}
-    fc = {"c": fact(f.get("corkage"), "fee"), "p": fact(f.get("parking"), "note"), "r": fact(f.get("room"), "max")}
+    fc = {"c": fact(f.get("corkage"), "fee"), "p": fact(f.get("parking"), "note"), "r": fact(f.get("room"), "max"),
+          "g": fact(f.get("group"), "max")}
     fc = {k: v for k, v in fc.items() if v}
     if fc: o["f"] = fc
     if r.get("menu"): o["m"] = r["menu"][:10]
     if r.get("summary"): o["s"] = r["summary"][:150]
     if rv: o["rv"] = rv
+    ds = r.get("dists") or {}
+    if len(ds) > 1: o["dd"] = {k: v for k, v in ds.items() if k != "yt"}
     slim.append(o)
 
 meta = dict(d.get("meta", {}))
