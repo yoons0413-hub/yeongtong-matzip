@@ -269,11 +269,6 @@
  ],
  "kakao": [
   {
-   "url": "https://place.map.kakao.com/main/v/10186458",
-   "ok": false,
-   "err": "HTTP Error 404: Not Found"
-  },
-  {
    "url": "https://place-api.map.kakao.com/places/panel3/10186458",
    "ok": true,
    "len": 48275,
@@ -281,12 +276,92 @@
     "menus",
     "price"
    ],
-   "head": "{\"menu\":{\"menus\":{\"photos\":[{\"confirm_id\":\"10186458\",\"url\":\"https://postfiles.pstatic.net/MjAyNTAzMDlfMTc2/MDAxNzQxNDgwOTU5ODYx.w2ITRSGsL-q-zFPeiui6X6A3x7lf8B3aDdyPew2r-1Yg.BoD78Vyrcumir-UVZ9WoQ2tt6VaOlX0CDkEmr6Q_UYsg.JPEG/900%EF%BC%BFScreenshot%EF%BC%BF20250309%EF%BC%BF094204%EF%BC%BFNAVER_Map.jpg?"
-  },
-  {
-   "url": "https://place.map.kakao.com/main/v/1052237976",
-   "ok": false,
-   "err": "HTTP Error 404: Not Found"
+   "top_keys": [
+    "menu",
+    "place_badge_for_panel3",
+    "ai_mate",
+    "panel_card_tags",
+    "panel_tab_tags",
+    "restrict",
+    "summary",
+    "my_store_notice",
+    "open_hours",
+    "photos",
+    "blog_review",
+    "kakaomap_review",
+    "find_way",
+    "navi_guides",
+    "trend_rank",
+    "place_badge",
+    "place_add_info",
+    "reward",
+    "ai_content_warning"
+   ],
+   "menu_keys2": {
+    "menus": [
+     "photos",
+     "items",
+     "items_updated_at",
+     "menu_type"
+    ],
+    "default_menu_icon_url": "str"
+   },
+   "items": [
+    {
+     "product_id": 12,
+     "name": "남경그옛날짬뽕",
+     "price": 12000,
+     "is_recommend": false,
+     "is_ai_mate": true,
+     "recommend_reasons": [
+      "깔끔하고 담백한 국물",
+      "부드러운 수타면 식감"
+     ],
+     "ai_mate_desc": "맑고 진한 해물 육수에 수타면과 큼직한 야채가 들어간 짬뽕",
+     "mod_at": "2026-06-26 14:31:46"
+    },
+    {
+     "product_id": 11,
+     "name": "남경그옛날짜장면",
+     "price": 9000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-06-10 17:32:40"
+    },
+    {
+     "product_id": 13,
+     "name": "굴짬뽕",
+     "price": 13000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-04-10 13:02:06"
+    },
+    {
+     "product_id": 14,
+     "name": "우동",
+     "price": 12000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-04-10 13:02:06"
+    },
+    {
+     "product_id": 15,
+     "name": "남경사천짜장",
+     "price": 14000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-04-10 13:02:06"
+    },
+    {
+     "product_id": 16,
+     "name": "물만두",
+     "price": 6000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-04-10 13:02:06"
+    }
+   ],
+   "total": 13
   },
   {
    "url": "https://place-api.map.kakao.com/places/panel3/1052237976",
@@ -296,12 +371,87 @@
     "menus",
     "price"
    ],
-   "head": "{\"menu\":{\"menus\":{\"photos\":[{\"confirm_id\":\"1052237976\",\"url\":\"https://postfiles.pstatic.net/MjAyNjAxMTRfMjEg/MDAxNzY4MzI0MDI2ODU2.kgXBML63y312da1byKSoV5hcohGXZuV3S8ItAZvHHb8g.0dt_tj4lRCOygsen7QGkd_wYgNMPT2TbbaLmpJMHSwwg.JPEG/SE-001a2541-b8e6-42ed-8631-7ad3799cf74d.jpg?type=w966\",\"type\":\"BLOG\",\"photo"
-  },
-  {
-   "url": "https://place.map.kakao.com/main/v/1901845409",
-   "ok": false,
-   "err": "HTTP Error 404: Not Found"
+   "top_keys": [
+    "menu",
+    "visitor",
+    "ai_mate",
+    "panel_card_tags",
+    "panel_tab_tags",
+    "restrict",
+    "summary",
+    "my_store_notice",
+    "talk_channel",
+    "open_hours",
+    "photos",
+    "blog_review",
+    "kakaomap_review",
+    "find_way",
+    "navi_guides",
+    "trend_rank",
+    "place_add_info",
+    "reward",
+    "ai_content_warning"
+   ],
+   "menu_keys2": {
+    "menus": [
+     "photos",
+     "items",
+     "items_updated_at",
+     "menu_type"
+    ],
+    "default_menu_icon_url": "str"
+   },
+   "items": [
+    {
+     "product_id": 4,
+     "name": "서울식소불고기(1인분)",
+     "price": 18000,
+     "desc": "2인이상 주문가능",
+     "is_recommend": false,
+     "is_ai_mate": true,
+     "recommend_reasons": [
+      "담백하고 깔끔한 맛",
+      "풍미 가득한 국물"
+     ],
+     "ai_mate_desc": "부드러운 소고기와 채소, 당면이 어우러진 국물 자작 불고기",
+     "mod_at": "2021-12-03 15:33:18"
+    },
+    {
+     "product_id": 2,
+     "name": "냉면",
+     "price": 10000,
+     "desc": "물/비빔",
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2023-05-22 17:03:14"
+    },
+    {
+     "product_id": 3,
+     "name": "보쌈한상",
+     "price": 14000,
+     "desc": "맑은/얼큰",
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2023-05-22 17:03:14"
+    },
+    {
+     "product_id": 1,
+     "name": "맑은 곰탕",
+     "price": 10000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2023-05-22 17:03:14"
+    },
+    {
+     "product_id": 5,
+     "name": "만두",
+     "price": 9000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2023-05-22 17:03:14"
+    }
+   ],
+   "total": 5
   },
   {
    "url": "https://place-api.map.kakao.com/places/panel3/1901845409",
@@ -311,7 +461,301 @@
     "menus",
     "price"
    ],
-   "head": "{\"menu\":{\"menus\":{\"photos\":[{\"confirm_id\":\"1901845409\",\"url\":\"https://postfiles.pstatic.net/MjAyNjA3MTBfNSAg/MDAxNzgzNjcyNzUxOTM5.k82EbuWdskbZxgL5pv7DbWAjYzJ411mf41hhxsbbEhgg.PBnC68IbiX2zC8z9p7cqKJa8WWFE9GTK7HxzpmuP2-kg.JPEG/900_20260709_185251.jpg?type=w773\",\"type\":\"BLOG\",\"photo_id\":1677136853,\"rev"
+   "top_keys": [
+    "menu",
+    "ai_mate",
+    "panel_card_tags",
+    "panel_tab_tags",
+    "restrict",
+    "summary",
+    "my_store_notice",
+    "open_hours",
+    "photos",
+    "blog_review",
+    "kakaomap_review",
+    "find_way",
+    "navi_guides",
+    "trend_rank",
+    "place_add_info",
+    "reward",
+    "ai_content_warning"
+   ],
+   "menu_keys2": {
+    "menus": [
+     "photos",
+     "items",
+     "items_updated_at",
+     "menu_type"
+    ],
+    "default_menu_icon_url": "str"
+   },
+   "items": [
+    {
+     "product_id": 7,
+     "name": "연어뱃살초밥(10p)",
+     "price": 26000,
+     "is_recommend": false,
+     "is_ai_mate": true,
+     "recommend_reasons": [
+      "기름지고 부드러운 식감",
+      "윤기 자르르 비주얼"
+     ],
+     "ai_mate_desc": "도톰하고 윤기 나는 연어뱃살 초밥",
+     "mod_at": "2026-07-21 23:02:43"
+    },
+    {
+     "product_id": 6,
+     "name": "광어연어초밥(10p)",
+     "price": 27000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-07-21 10:53:58"
+    },
+    {
+     "product_id": 8,
+     "name": "연어초밥(10p)",
+     "price": 24000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-07-21 23:09:27"
+    },
+    {
+     "product_id": 9,
+     "name": "왕새우초밥(10p)",
+     "price": 16000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-07-21 23:35:19"
+    },
+    {
+     "product_id": 10,
+     "name": "계란유부초밥(10p)",
+     "price": 10000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-07-22 15:32:09"
+    },
+    {
+     "product_id": 11,
+     "name": "후토마끼(10p)",
+     "price": 35000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-07-21 23:12:49"
+    }
+   ],
+   "total": 6
+  },
+  {
+   "url": "https://place-api.map.kakao.com/places/panel3/10915533",
+   "ok": true,
+   "len": 78200,
+   "menu_keys": [
+    "menus",
+    "price"
+   ],
+   "top_keys": [
+    "menu",
+    "visitor",
+    "place_badge_for_panel3",
+    "ai_mate",
+    "panel_card_tags",
+    "panel_tab_tags",
+    "restrict",
+    "summary",
+    "my_store_notice",
+    "open_hours",
+    "photos",
+    "blog_review",
+    "kakaomap_review",
+    "find_way",
+    "trend_rank",
+    "place_badge",
+    "place_add_info",
+    "reward",
+    "ai_content_warning"
+   ],
+   "menu_keys2": {
+    "menus": [
+     "photos",
+     "items",
+     "items_updated_at",
+     "menu_type"
+    ],
+    "default_menu_icon_url": "str"
+   },
+   "items": [
+    {
+     "product_id": 355835,
+     "name": "간짜장",
+     "price": 9000,
+     "is_recommend": false,
+     "is_ai_mate": true,
+     "recommend_reasons": [
+      "감칠맛 가득한 소스",
+      "푸짐한 양과 신선한 재료"
+     ],
+     "ai_mate_desc": "춘장 소스와 큼직한 양파, 쫄깃한 면발이 어우러진 간짜장",
+     "mod_at": "2026-08-28 16:49:25"
+    },
+    {
+     "product_id": 355851,
+     "name": "짬뽕",
+     "price": 9000,
+     "is_recommend": false,
+     "is_ai_mate": true,
+     "recommend_reasons": [
+      "풍부한 해물과 채소",
+      "얼큰하고 시원한 국물맛"
+     ],
+     "ai_mate_desc": "해물과 채소가 풍부하게 들어가 얼큰하고 시원한 짬뽕국물과 쫄깃한 면발",
+     "mod_at": "2026-08-28 16:49:25"
+    },
+    {
+     "product_id": 355834,
+     "name": "자장면",
+     "price": 8000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-08-28 16:49:25"
+    },
+    {
+     "product_id": 355838,
+     "name": "기스면",
+     "price": 9000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-08-28 16:49:25"
+    },
+    {
+     "product_id": 355839,
+     "name": "낙지짬뽕",
+     "price": 14000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-08-28 16:49:25"
+    },
+    {
+     "product_id": 355852,
+     "name": "고추짬뽕",
+     "price": 9000,
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2026-08-28 16:49:25"
+    }
+   ],
+   "total": 15
+  },
+  {
+   "url": "https://place-api.map.kakao.com/places/panel3/589385204",
+   "ok": true,
+   "len": 48961,
+   "menu_keys": [
+    "menus",
+    "price"
+   ],
+   "top_keys": [
+    "menu",
+    "available_tickets",
+    "reservation",
+    "panel_card_tags",
+    "panel_tab_tags",
+    "restrict",
+    "summary",
+    "biz_connects",
+    "my_store_notice",
+    "talk_channel",
+    "open_hours",
+    "photos",
+    "blog_review",
+    "kakaomap_review",
+    "find_way",
+    "trend_rank",
+    "place_add_info",
+    "reward",
+    "ai_content_warning"
+   ],
+   "menu_keys2": {
+    "menus": [
+     "items",
+     "items_updated_at",
+     "menu_type"
+    ],
+    "yogiyo_menus": [
+     "items",
+     "items_updated_at",
+     "yogiyo_shop_url"
+    ],
+    "yogiyo_pickup_menus": [
+     "items",
+     "items_updated_at",
+     "yogiyo_shop_url"
+    ],
+    "default_menu_icon_url": "str"
+   },
+   "items": [
+    {
+     "product_id": 22,
+     "name": "혼술플러스(30피스)",
+     "price": 37000,
+     "photo_url": "http://t1.kakaocdn.net/mystore/970E0C6DD31D411399309193B079845A",
+     "desc": "총 30피스로 구성된 메뉴로 푸짐하게 혼술하고 싶으신 분이나 혹은 가볍게 2분이서 드시기에 좋은 메뉴입니다",
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-10-19 17:07:11"
+    },
+    {
+     "product_id": 23,
+     "name": "골드(소)(1인)",
+     "price": 35000,
+     "photo_url": "http://t1.kakaocdn.net/mystore/828FAE8975794C3391E9E668469C588C",
+     "desc": "기본적으로 많이 드시는 조합으로 구성된 메뉴입니다. 참다랑어 비율이 절반 이상 들어가서 무난하게 참치를 즐기기 좋습니다.",
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-10-19 17:07:11"
+    },
+    {
+     "product_id": 24,
+     "name": "골드(중)(2인)",
+     "price": 55000,
+     "photo_url": "http://t1.kakaocdn.net/mystore/94E8CFBAF35A471789CCDE929FC2E1EE",
+     "desc": "기본적으로 많이 드시는 조합으로 구성된 메뉴입니다. 참다랑어 비율이 절반 이상 들어가서 무난하게 참치를 즐기기 좋습니다.",
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-10-19 17:07:11"
+    },
+    {
+     "product_id": 25,
+     "name": "골드(대)(3인)",
+     "price": 75000,
+     "photo_url": "http://t1.kakaocdn.net/mystore/CAE3ED355FA74051AC2FFCFC77F7539D",
+     "desc": "기본적으로 많이 드시는 조합으로 구성된 메뉴입니다. 참다랑어 비율이 절반 이상 들어가서 무난하게 참치를 즐기기 좋습니다.",
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-10-19 17:07:11"
+    },
+    {
+     "product_id": 26,
+     "name": "실버(소)(1인)",
+     "price": 25000,
+     "photo_url": "http://t1.kakaocdn.net/mystore/837359F3449B4ABFA723E8944E65E827",
+     "desc": "저렴한 가격에 참치를 드시고 싶은 분들께 추천드립니다",
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-10-19 17:07:11"
+    },
+    {
+     "product_id": 27,
+     "name": "실버(중)(2인)",
+     "price": 36000,
+     "photo_url": "http://t1.kakaocdn.net/mystore/D9E0526EAB0946AE8C6BCE06BB38ACFB",
+     "desc": "저렴한 가격에 참치를 드시고 싶은 분들께 추천드립니다",
+     "is_recommend": false,
+     "is_ai_mate": false,
+     "mod_at": "2025-10-19 17:07:11"
+    }
+   ],
+   "total": 15
   }
  ]
 }
