@@ -31,7 +31,7 @@ for n, c, mp in random.sample(rows, min(25, len(rows))):
 # 카카오맵 가게 페이지(공식 메뉴판) 접근 시험 — 3곳
 ids = [r["id"] for r in R if r["name"] in ("스시선 영통구청점", "온미관 본점", "남경", "행화촌", "착한참치상회")][:5]
 for pid in ids:
-    for url, hd in (("https://place-api.map.kakao.com/places/panel3/" + pid, {"pf": "web", "Referer": "https://place.map.kakao.com/"})):
+    for url, hd in [("https://place-api.map.kakao.com/places/panel3/" + pid, {"pf": "web", "Referer": "https://place.map.kakao.com/"})]:
         try:
             req = urllib.request.Request(url, headers=dict({"User-Agent": "Mozilla/5.0", "Accept": "application/json"}, **hd))
             raw = urllib.request.urlopen(req, timeout=15).read().decode("utf-8", "ignore")
