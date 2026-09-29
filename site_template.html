@@ -139,6 +139,16 @@ a{color:inherit}
 .quote{margin-top:8px;font-size:12.5px;color:var(--ink-2);line-height:1.55;padding:8px 10px;background:var(--surface-2);border-radius:8px;border-left:3px solid var(--line-2)}
 .quote a{color:var(--blue);font-weight:600;text-decoration:none;white-space:nowrap}
 .menus{display:flex;flex-wrap:wrap;gap:6px}
+.mlist{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.mrow{display:flex;align-items:baseline;gap:8px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:13.5px}
+.mrow:last-child{border-bottom:0}
+.mrow .mn{flex:1;min-width:0;color:var(--ink)}
+.mrow .mn .rc{font-size:10.5px;font-weight:700;color:var(--brand-ink);margin-left:5px}
+.mrow .mp{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mnote{margin-top:7px;font-size:11.5px;color:var(--muted)}
+.prange{font-weight:700}
+.cmpmenu div{white-space:nowrap}
+.cmpmenu b{font-variant-numeric:tabular-nums}
 .menus span{font-size:12.5px;padding:5px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line)}
 .rvi{display:block;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
 .rvi:last-child{border-bottom:0}
@@ -277,7 +287,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     if(parts[0]==="음식점")parts.shift();
     r._maj=parts[0]||"기타";r._leaf=parts[parts.length-1]||"";r._cat=parts.join(" · ");
     r._lc=(r.c||"").toLowerCase();r._ln=(r.n||"").toLowerCase();r._la=(r.a||"").toLowerCase();
-    r._lm=(r.m||[]).join(" ").toLowerCase();
+    r._lm=((r.m||[]).join(" ")+" "+((r.mk&&r.mk.i)||[]).map(function(x){return x[0];}).join(" ")+" "+(r.mb||[]).map(function(x){return x[0];}).join(" ")).toLowerCase();
     r._lr=(r.rv||[]).map(function(v){return v.t;}).join(" ").toLowerCase();
     MAJORS[r._maj]=(MAJORS[r._maj]||0)+1;
     r._ds={};CENTERS.forEach(function(c,i){r._ds[c.key]=(i===0&&r.d!=null)?r.d:(r.dd&&r.dd[c.key]!=null?r.dd[c.key]:havm(c.lat,c.lng,r.la,r.lo));});
@@ -424,6 +434,22 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     var src=safeUrl(f[3]);
     return '<div class="fact"><div class="row"><span class="k">'+label+'</span><span class="v">'+valFn(f)+'</span><span class="conf '+esc(f[4])+'">'+(f[6]?"후기마다 다름":CONF[f[4]]||"낮음")+(f[5]>1?" · "+f[5]+"건":"")+'</span></div>'+
       (f[2]?'<div class="quote">“'+esc(f[2])+'”'+(src?' <a href="'+esc(src)+'" target="_blank" rel="noopener">출처 ↗</a>':"")+'</div>':"")+'</div>';}
+  /* ── 메뉴·가격 ── 카카오 메뉴판(mk) 우선, 없으면 블로그 속 가격(mb, 2개 이상 글에서 언급) */
+  function won(p){return p?Number(p).toLocaleString()+"원":"";}
+  function menuItems(r){if(r.mk&&r.mk.i&&r.mk.i.length)return r.mk.i;if(r.mb&&r.mb.length)return r.mb;return [];}
+  function priceRange(r){var ps=menuItems(r).map(function(x){return x[1];}).filter(function(p){return p&&p>=3000;});
+    if(!ps.length)return "";var lo=Math.min.apply(null,ps),hi=Math.max.apply(null,ps);return lo===hi?won(lo):won(lo).replace("원","")+"~"+won(hi);}
+  function menuSec(r){
+    if(r.mk&&r.mk.i&&r.mk.i.length){
+      return '<div class="sec"><h3>대표 메뉴 · 가격</h3><div class="mlist">'+r.mk.i.slice(0,8).map(function(x){
+        return '<div class="mrow"><span class="mn">'+esc(x[0])+(x[2]?'<span class="rc">추천</span>':'')+'</span><span class="mp">'+(x[1]?won(x[1]):'<span class="no">가격 미표기</span>')+'</span></div>';}).join("")+
+        '</div><div class="mnote">카카오맵 가게 메뉴판'+(r.mk.u?' · '+esc(r.mk.u)+' 수정':'')+(r.mk.i.length>8?' · 외 '+(r.mk.i.length-8)+'개':'')+' · 실제 가격은 달라질 수 있어요</div></div>';}
+    if(r.mb&&r.mb.length){
+      return '<div class="sec"><h3>후기 속 메뉴 · 가격</h3><div class="mlist">'+r.mb.map(function(x){
+        return '<div class="mrow"><span class="mn">'+esc(x[0])+'</span><span class="mp">'+won(x[1])+'</span></div>';}).join("")+
+        '</div><div class="mnote">블로그 후기 2건 이상에서 언급된 가격 · 작성 시점이 달라 현재 가격과 다를 수 있어요</div></div>';}
+    if(r.m&&r.m.length)return '<div class="sec"><h3>후기에 나온 메뉴</h3><div class="menus">'+r.m.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div></div>';
+    return "";}
   function openDetail(id,fromList){
     var r=findById(id);if(!r)return;activeId=id;
     Array.prototype.forEach.call(document.querySelectorAll(".card.sel"),function(c){c.classList.remove("sel");});
@@ -439,7 +465,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
       factRow("주차",fv(r,"p"),function(f){return f[0]?esc(f[1]||"가능"):"어려움";})+
       factRow("룸",fv(r,"r"),function(f){return f[0]?esc(f[1]||"있음(인원 미상)"):"없음";})+
       factRow("단체",fv(r,"g"),function(f){return f[0]?esc(f[1]||"가능(인원 미상)"):"어려움";})+'</div></div>';
-    if(r.m&&r.m.length)h+='<div class="sec"><h3>후기에 나온 메뉴</h3><div class="menus">'+r.m.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div></div>';
+    h+=menuSec(r);
     if(r.s)h+='<div class="sec"><h3>후기 한 줄</h3><div class="kv">“'+esc(r.s)+'”</div></div>';
     h+='<div class="sec"><h3>블로그 후기 '+rv.length+'건</h3>';
     if(rv.length){rv.forEach(function(v){var u=safeUrl(v.l),tag=v.o?'<span class="tag">원문 확인</span>':'<span class="tag s">발췌</span>';
@@ -467,7 +493,8 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     b+=row("주차",function(r){return cmpFact(fv(r,"p"),function(f){return f[0]?esc(f[1]||"가능"):"어려움";});});
     b+=row("룸",function(r){return cmpFact(fv(r,"r"),function(f){return f[0]?esc(f[1]||"있음"):"없음";});});
     b+=row("단체",function(r){return cmpFact(fv(r,"g"),function(f){return f[0]?esc(f[1]||"가능"):"어려움";});});
-    b+=row("메뉴",function(r){return r.m?esc(r.m.slice(0,5).join(", ")):'<span class="no">정보 없음</span>';});
+    b+=row("가격대",function(r){var pr=priceRange(r);return pr?'<span class="prange">'+pr+'</span>'+(r.mk?"":' <span class="conf low">후기 속 가격</span>'):'<span class="no">정보 없음</span>';});
+    b+=row("대표 메뉴",function(r){var it=menuItems(r).slice(0,5);return it.length?'<div class="cmpmenu">'+it.map(function(x){return '<div>'+esc(x[0])+(x[1]?' <b>'+won(x[1])+'</b>':'')+'</div>';}).join("")+'</div>':'<span class="no">정보 없음</span>';});
     b+=row("후기",function(r){var rv=(r.rv||[]).filter(function(v){return safeUrl(v.l);});return rv.length?rv.slice(0,3).map(function(v,i){return '<a target="_blank" rel="noopener" href="'+esc(safeUrl(v.l))+'">후기 '+(i+1)+'</a>';}).join(" · "):'<span class="no">없음</span>';});
     b+=row("주소",function(r){return esc(r.a||"");});
     b+=row("전화",function(r){return r.p?'<a href="tel:'+esc(r.p)+'">'+esc(r.p)+'</a>':'<span class="no">없음</span>';});

@@ -51,7 +51,12 @@ for r in R:
           "g": fact(f.get("group"), "max")}
     fc = {k: v for k, v in fc.items() if v}
     if fc: o["f"] = fc
-    if r.get("menu"): o["m"] = r["menu"][:10]
+    if r.get("kmenu"):
+        o["mk"] = {"i": [[m["n"][:20], m.get("p"), 1 if m.get("r") else 0] for m in r["kmenu"][:10]]}
+        if r.get("kmenu_upd"): o["mk"]["u"] = r["kmenu_upd"]
+    elif r.get("bmenu"):
+        o["mb"] = [[m["n"][:20], m["p"], m.get("c", 1)] for m in r["bmenu"][:6]]
+    elif r.get("menu"): o["m"] = r["menu"][:8]
     if r.get("summary"): o["s"] = r["summary"][:150]
     if rv: o["rv"] = rv
     ds = r.get("dists") or {}
