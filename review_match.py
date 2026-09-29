@@ -367,3 +367,62 @@ def aggregate(evid):
             menu_cnt[m] = menu_cnt.get(m, 0) + 1
     menu = [m for m, _ in sorted(menu_cnt.items(), key=lambda x: -x[1])][:10]
     return facts, menu
+
+
+# ── 메뉴 + 가격 (원문 문장에서만) ─────────────────────────────────
+MENU_BAD = re.compile(r"(콜키지|주차|총|합계|결제|금액|할인|원래|정가|기본|추가|인당|포장|배달|예약금|병당|리뷰|영수증|통해|이벤트|쿠폰|"
+                      r"정도|대략|저희|우리|가격|현금|카드|계좌|주류|음료|공기밥|소주|맥주|사이다|콜라|생수|입장|주차비|배달비|팁|원$)")
+MENU_END_BAD = re.compile(r"(하나|두개|세개|해서|해요|어요|아요|는데|지만|으로|에서|이랑|하고|까지|부터|[을를은는이가도와과로에])$")
+PRICE_PAT = re.compile(r"((?:\d인\s?)?[가-힣A-Za-z][가-힣A-Za-z0-9()\u4e00-\u9fff\s]{0,16}?)\s*[:：\-·…]?\s*"
+                       r"(\d{1,3}(?:,\d{3})+|\d{4,6}|\d{1,2}(?:\.\d)?\s*만)\s*원")
+
+
+def _won(p):
+    p = p.replace(" ", "")
+    if p.endswith("만"):
+        return int(float(p[:-1]) * 10000)
+    return int(p.replace(",", ""))
+
+
+def extract_menu_prices(text):
+    """[(메뉴명, 가격)] — '모듬회 45,000원', '오마카세 : 8만원' 형태만. 1천~50만원 범위."""
+    out, seen = [], set()
+    for s in sentences(text):
+        for m in PRICE_PAT.finditer(s):
+            nm = re.sub(r"^(?:메뉴\s*|가격\s*)", "", m.group(1)).strip()
+            if nm.count("(") != nm.count(")"):
+                nm = nm.replace("(", " ").replace(")", " ").strip()
+            nm = re.sub(r"\s+", " ", nm)
+            if not (2 <= len(nm) <= 14) or nm.count(" ") > 2 or MENU_BAD.search(nm) or MENU_END_BAD.search(nm):
+                continue
+            if nm in ("세트", "메뉴", "음식", "식사", "요리", "점심", "저녁", "런치", "디너", "시간", "특선", "모듬", "기본", "성인", "소인", "아이"):
+                continue
+            try:
+                won = _won(m.group(2))
+            except ValueError:
+                continue
+            if not (1000 <= won <= 500000):
+                continue
+            key = norm(nm)
+            if key in seen:
+                continue
+            seen.add(key); out.append((nm, won))
+            if len(out) >= 20:
+                return out
+    return out
+
+
+def merge_menu_prices(lists, name_index=None, core=""):
+    """여러 글의 [(메뉴, 가격)] → 메뉴별 대표가격(최근 글 우선=먼저 온 목록 우선) + 언급 수. 언급 많은 순 상위 8개"""
+    agg = {}
+    for lst in lists:
+        for nm, won in lst:
+            k = norm(nm)
+            if name_index and k in name_index:
+                continue
+            if core and norm(core) in k:
+                continue
+            a = agg.setdefault(k, {"n": nm, "p": won, "c": 0})
+            a["c"] += 1
+    items = sorted(agg.values(), key=lambda a: (-a["c"], a["p"]))
+    return [{"n": a["n"], "p": a["p"], "c": a["c"]} for a in items[:8]]

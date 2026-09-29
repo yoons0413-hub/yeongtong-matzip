@@ -1,0 +1,17 @@
+# 진단: 메뉴·가격 추출 가능성 확인 (데이터 변경 없음, 수동 실행)
+name: 메뉴 진단
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache/restore@v4
+        with: { path: body_cache.json, key: body-cache-none, restore-keys: body-cache- }
+      - run: python menu_probe.py
+      - run: |
+          git config user.name "collector-bot"; git config user.email "collector-bot@users.noreply.github.com"
+          git add probe_menu.json; git commit -m "diag: 메뉴 진단" || exit 0; git pull --rebase; git push
