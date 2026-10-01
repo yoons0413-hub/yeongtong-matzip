@@ -6,8 +6,8 @@ on:
     - cron: "7 18 1 * *"      # UTC 18:07 (매월 1일) = KST 03:07 (2일)
   workflow_dispatch:
     inputs:
-      radius: { description: "반경 km", default: "10" }
       new_only: { description: "이미 수집한 영통구청 원 안은 건너뛰기(호출 절약)", type: boolean, default: false }
+      centers: { description: "훑을 기준점 (yt=영통구청, gg=광교중앙역, gn=강남역 · 쉼표, 비우면 전체)", default: "" }
 permissions:
   contents: write
 concurrency:
@@ -24,7 +24,7 @@ jobs:
       - name: 장소 스윕 (카카오 무료 쿼터 내)
         env:
           KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
-        run: python collect_places.py --radius "${{ inputs.radius || '10' }}" --max-calls 50000 ${{ inputs.new_only && '--new-only' || '' }}
+        run: python collect_places.py --centers "${{ inputs.centers }}" --max-calls 50000 ${{ inputs.new_only && '--new-only' || '' }}
       - name: 변경사항 커밋
         run: |
           git config user.name  "collector-bot"

@@ -29,7 +29,10 @@ jobs:
           KAKAO_JS_KEY: ${{ secrets.KAKAO_JS_KEY }}
         run: |
           mkdir -p _site
-          python build_site.py restaurants_all.json _site/index.html
+          python build_site.py restaurants_all.json _site/index.html --region suwon
+          if python -c "import json,sys;sys.exit(0 if any(r.get('region')=='gangnam' for r in json.load(open('restaurants_all.json'))['restaurants']) else 1)"; then
+            python build_site.py restaurants_all.json _site/gangnam.html --region gangnam
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }

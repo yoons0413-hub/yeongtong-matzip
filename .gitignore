@@ -17,3 +17,7 @@ Thumbs.db
 # 빌드 산출물 (배포는 Actions 가 매번 새로 빌드)
 index.html
 _site/
+
+# 빌드 산출물(후기 분리 파일)
+*_rv.json
+gangnam.html
