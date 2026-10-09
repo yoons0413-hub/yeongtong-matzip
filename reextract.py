@@ -12,6 +12,7 @@ import os, sys, json, argparse
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); os.chdir(HERE)
 import re
+import store
 from review_match import extract_facts, aggregate, apply_flat, norm, ROOM_KW, GROUP_KW
 
 ap = argparse.ArgumentParser()
@@ -21,7 +22,7 @@ args = ap.parse_args()
 KEYS = [k.strip() for k in args.keys.split(",") if k.strip()]
 
 cache = json.load(open("body_cache.json", encoding="utf-8")) if os.path.exists("body_cache.json") else {}
-d = json.load(open(args.data, encoding="utf-8"))
+d = store.load(args.data)
 R = d["restaurants"]
 st = {"records": 0, "from_body": 0, "from_excerpt": 0, "kept_missing": 0}
 before = {k: sum(1 for r in R if (r.get("facts") or {}).get(k)) for k in KEYS}
@@ -70,7 +71,7 @@ for r in R:
     apply_flat(r)
 
 after = {k: sum(1 for r in R if (r.get("facts") or {}).get(k)) for k in KEYS}
-json.dump(d, open(args.data, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+store.save(d, args.data)
 print(f"[재분류] 대상 {st['records']:,}곳 · 원문 캐시 사용 {st['from_body']:,}건 · 발췌 사용 {st['from_excerpt']:,}건 · 네이버 호출 0 · 캐시 누락으로 기존값 유지 {st['kept_missing']:,}")
 for k in KEYS:
     print(f"   {k}: {before[k]:,} → {after[k]:,}곳")

@@ -7,6 +7,8 @@
 """
 import json, os, sys, re
 from search_terms import to_js
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import store
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 args = list(sys.argv[1:]); key = ""; region = "suwon"
@@ -25,7 +27,7 @@ dp = args[0] if args else "restaurants_all.json"
 op = args[1] if len(args) > 1 else "index.html"
 
 tpl = open(os.path.join(HERE, "site_template.html"), encoding="utf-8").read()
-d = json.load(open(os.path.join(HERE, dp), encoding="utf-8"))
+d = store.load(os.path.join(HERE, dp))
 REG_FILES = {"suwon": "index.html", "gangnam": "gangnam.html"}       # 지역별 페이지 파일명
 meta0 = d.get("meta", {})
 REG_NAMES = meta0.get("regions") or {"suwon": "수원 영통·광교"}

@@ -29,7 +29,8 @@ jobs:
         run: |
           git config user.name  "collector-bot"
           git config user.email "collector-bot@users.noreply.github.com"
-          git add restaurants_all.json
+          git add -A data
+          git rm -q --cached --ignore-unmatch restaurants_all.json
           git diff --cached --quiet && echo "변경 없음" && exit 0
           git commit -m "data: 장소 목록 갱신 $(date +%F)"
           git push

@@ -2,9 +2,10 @@
 """menu_probe.py — (진단) 메뉴·가격 추출 가능성 확인. 데이터는 바꾸지 않고 probe_menu.json 만 기록"""
 import os, sys, json, random, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.chdir(HERE)
+import store
 from review_match import extract_menu_prices, merge_menu_prices, norm, split_branch, is_generic
 cache = json.load(open("body_cache.json", encoding="utf-8")) if os.path.exists("body_cache.json") else {}
-R = json.load(open("restaurants_all.json", encoding="utf-8"))["restaurants"]
+R = store.load()["restaurants"]
 name_index = set(norm(r["name"]) for r in R if len(norm(r["name"])) >= 4 and not is_generic(split_branch(r["name"])[0]))
 out = {"cache_entries": len(cache), "with_reviews": 0, "with_body": 0, "with_menu": 0, "menu_counts": {}, "samples": [], "kakao": []}
 rows = []

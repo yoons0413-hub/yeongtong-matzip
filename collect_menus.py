@@ -27,6 +27,7 @@ try:
 except Exception:
     def _open(req, timeout=20):
         return urllib.request.urlopen(req, timeout=timeout)
+import store
 from review_match import extract_menu_prices, merge_menu_prices, norm, split_branch, is_generic
 
 ap = argparse.ArgumentParser()
@@ -66,7 +67,7 @@ def kakao_menu(pid):
 
 
 def main():
-    d = json.load(open(args.data, encoding="utf-8"))
+    d = store.load(args.data)
     R = d["restaurants"]
     cache = json.load(open("body_cache.json", encoding="utf-8")) if os.path.exists("body_cache.json") else {}
     name_index = set(norm(r["name"]) for r in R if len(norm(r["name"])) >= 4 and not is_generic(split_branch(r["name"])[0]))
@@ -117,7 +118,7 @@ def main():
         elif cache:
             r.pop("bmenu", None)
 
-    json.dump(d, open(args.data, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    store.save(d, args.data)
     have_k = sum(1 for r in R if r.get("kmenu")); checked = sum(1 for r in R if r.get("kmenu_at"))
     msg = (f"[메뉴] 이번 확인 {ST['ok']:,}곳(메뉴 있음 {ST['menu']:,} · 없음 {ST['empty']:,}) · 실패 {ST['fail']:,}"
            f" | 누적 카카오 메뉴 {have_k:,}곳 / 확인 {checked:,}곳 · 블로그 가격 {sum(1 for r in R if r.get('bmenu')):,}곳")

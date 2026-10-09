@@ -25,6 +25,7 @@ import urllib.request, urllib.parse, urllib.error
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import store
 os.chdir(HERE)
 try:
     import netfix
@@ -229,7 +230,7 @@ def main():
     if args.dry:
         return
 
-    d = json.load(open(args.data, encoding="utf-8")) if os.path.exists(args.data) else {"meta": {}, "restaurants": []}
+    d = store.load(args.data)
     old = {r["id"]: r for r in d["restaurants"]}
     out, added = [], 0
     for pid, (doc, la, lo, dm) in recs_new.items():
@@ -272,7 +273,7 @@ def main():
                       "centers": [{k: c[k] for k in ("key", "name", "lat", "lng", "km", "region")} for c in CENTERS if c["lat"] is not None],
                       "generated": datetime.date.today().isoformat(),
                       "source": "Kakao Local FD6 (adaptive quadtree sweep) + 네이버 블로그 원문 검증"})
-    json.dump(d, open(args.data, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    store.save(d, args.data)
     print(f"[장소] 저장 {len(out):,}곳 · 신규 {added:,} · 제외(폐업/이전 추정) {gone_n:,} · 후기 보존 {sum(1 for r in out if r.get('reviews')):,}곳")
 
 

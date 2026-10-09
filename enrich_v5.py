@@ -43,6 +43,7 @@ except Exception:
 from review_match import (place_signals, match_text, match_body, count_other_names, norm, clean_html,
                           naver_mobile_url, parse_blog_html, extract_facts, apply_flat, good_summary, aggregate, split_branch, is_generic, sentences)
 from search_terms import expand_query, category_matches
+import store
 
 
 # ── 설정/키 ───────────────────────────────────────────────────────
@@ -376,7 +377,7 @@ def write_summary(d, done, targets):
 def main():
     if not (NID and NSEC):
         print("[오류] NAVER_HUB_ID / NAVER_HUB_SECRET 이 없습니다 (keys.env 또는 환경변수)"); return
-    d = json.load(open(args.data, encoding="utf-8"))
+    d = store.load(args.data)
     R = d["restaurants"]
     name_index = set(norm(r["name"]) for r in R if len(norm(r["name"])) >= 4 and not is_generic(split_branch(r["name"])[0]))
 
@@ -397,7 +398,7 @@ def main():
 
     def save():
         with LOCK:
-            json.dump(d, open(args.data, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            store.save(d, args.data)
             json.dump(STATE, open(STATE_P, "w", encoding="utf-8"), ensure_ascii=False)
             json.dump(BODY_CACHE, open(BODY_CACHE_P, "w", encoding="utf-8"), ensure_ascii=False)
             # 판정 기록(최근 실행분): 왜 채택/제외됐는지 확인용

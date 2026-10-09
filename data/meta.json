@@ -1,0 +1,44 @@
+{
+ "center": [
+  37.2596035813079,
+  127.04662480454
+ ],
+ "center_name": "영통구청",
+ "radius_m": 10000,
+ "generated": "2026-10-01",
+ "source": "Kakao Local FD6 (adaptive quadtree sweep) + 네이버 블로그 원문 검증",
+ "cleaned": "review_match v1 (strict name+region/addr/phone)",
+ "reviews_updated": "2026-10-08 13:52",
+ "collected_n": 24711,
+ "with_reviews_n": 18708,
+ "centers": [
+  {
+   "key": "yt",
+   "name": "영통구청",
+   "lat": 37.2596035813079,
+   "lng": 127.04662480454,
+   "km": 10,
+   "region": "suwon"
+  },
+  {
+   "key": "gg",
+   "name": "광교중앙역",
+   "lat": 37.2883843017536,
+   "lng": 127.051726324729,
+   "km": 10,
+   "region": "suwon"
+  },
+  {
+   "key": "gn",
+   "name": "강남역",
+   "lat": 37.49808633653005,
+   "lng": 127.02800140627488,
+   "km": 5,
+   "region": "gangnam"
+  }
+ ],
+ "regions": {
+  "suwon": "수원 영통·광교",
+  "gangnam": "서울 강남"
+ }
+}

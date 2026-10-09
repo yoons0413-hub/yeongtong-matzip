@@ -8,8 +8,9 @@
 | 파일 | 역할 |
 |---|---|
 | `site_template.html` | 화면(HTML·CSS·JS 한 파일). 데이터와 지도 키가 빌드 때 주입됨 |
-| `build_site.py` | `restaurants_all.json` → `index.html` 빌드 |
-| `restaurants_all.json` | 원본 데이터 (장소 + 검증된 후기 + 근거) |
+| `build_site.py` | `data/` → `index.html`·`gangnam.html` 빌드 |
+| `data/` | 원본 데이터 (장소 + 검증된 후기 + 근거). 지역별·60MB 조각으로 나눠 저장 (GitHub 파일당 100MB 제한) |
+| `store.py` | 데이터 읽기/쓰기 — 모든 스크립트가 이걸 통해 `data/` 를 다룸 |
 | `enrich_v5.py` | **후기 수집기** — 식당별 검색 → 블로그 원문 읽기 → 이 식당 글인지 교차검증 → 근거 추출 |
 | `review_match.py` | 매칭·원문 파싱·근거 추출 규칙 (수집기/정리기 공용) |
 | `search_terms.py` | 검색 동의어·업종 사전 (예: 초밥 → 스시·오마카세·초밥,롤) — 화면 검색도 이 사전을 사용 |

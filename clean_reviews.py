@@ -11,6 +11,7 @@ clean_reviews.py — 기존 restaurants_all.json 의 '잘못 붙은 후기'를 �
 """
 import json, os, sys, re
 from collections import Counter
+import store
 from review_match import good_summary, apply_flat, place_signals, match_text, count_other_names, norm, extract_facts, is_generic, split_branch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,7 +40,7 @@ MANUAL = {
 
 
 def main():
-    d = json.load(open(src, encoding="utf-8"))
+    d = store.load(src)
     R = d["restaurants"]
     name_index = set()
     for r in R:
@@ -95,7 +96,7 @@ def main():
         apply_flat(r)
 
     d["meta"]["cleaned"] = "review_match v1 (strict name+region/addr/phone)"
-    json.dump(d, open(dst, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    store.save(d, dst)
     print("[정리] 후기 판정:", dict(st))
     print(f"[정리] 후기 보유 {sum(1 for r in R if r['reviews'])}곳 · 콜키지무료 {sum(r['corkage_free'] for r in R)} · "
           f"콜키지유료 {sum(1 for r in R if r['corkage_fee'])} · 주차 {sum(r['parking'] for r in R)} · 룸 {sum(r['room'] for r in R)}")
