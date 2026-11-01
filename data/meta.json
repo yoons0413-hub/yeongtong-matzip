@@ -5,7 +5,7 @@
  ],
  "center_name": "영통구청",
  "radius_m": 10000,
- "generated": "2026-10-01",
+ "generated": "2026-11-01",
  "source": "Kakao Local FD6 (adaptive quadtree sweep) + 네이버 블로그 원문 검증",
  "cleaned": "review_match v1 (strict name+region/addr/phone)",
  "reviews_updated": "2026-11-02 00:09",
