@@ -5,6 +5,8 @@ name: 후기 수집
 on:
   schedule:
     - cron: "17 */4 * * *"     # UTC 0·4·8·12·16·20시 17분 = KST 9·13·17·21·1·5시 17분
+  push:
+    paths: [".github/run-collect"]   # 이 파일을 고쳐 올리면 바로 한 번 수집 (수동 실행 대용)
   workflow_dispatch:
     inputs:
       limit:  { description: "처리할 식당 수", default: "400" }
@@ -30,6 +32,11 @@ jobs:
           path: body_cache.json
           key: body-cache-${{ github.run_id }}
           restore-keys: body-cache-
+      - name: 기준점 좌표 확인·거리 계산 (카카오 키워드 검색, 새 기준점만)
+        continue-on-error: true
+        env:
+          KAKAO_REST_KEY: ${{ secrets.KAKAO_REST_KEY }}
+        run: python collect_places.py --dists-only --max-calls 30
       - name: 수집 (무과금 한도 내)
         env:
           NAVER_HUB_ID: ${{ secrets.NAVER_HUB_ID }}

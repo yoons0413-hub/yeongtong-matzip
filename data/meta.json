@@ -35,6 +35,72 @@
    "lng": 127.02800140627488,
    "km": 5,
    "region": "gangnam"
+  },
+  {
+   "key": "ytst",
+   "name": "영통역",
+   "lat": 37.251568,
+   "lng": 127.071183,
+   "km": 5,
+   "region": "suwon",
+   "focus": true,
+   "since": "2026-11-05",
+   "approx": true
+  },
+  {
+   "key": "mp",
+   "name": "망포역",
+   "lat": 37.245795,
+   "lng": 127.057353,
+   "km": 5,
+   "region": "suwon",
+   "focus": true,
+   "since": "2026-11-05",
+   "approx": true
+  },
+  {
+   "key": "mtg",
+   "name": "매탄권선역",
+   "lat": 37.252321,
+   "lng": 127.04055,
+   "km": 5,
+   "region": "suwon",
+   "focus": true,
+   "since": "2026-11-05",
+   "approx": true
+  },
+  {
+   "key": "swch",
+   "name": "수원시청역",
+   "lat": 37.261911,
+   "lng": 127.030736,
+   "km": 5,
+   "region": "suwon",
+   "focus": true,
+   "since": "2026-11-05",
+   "approx": true
+  },
+  {
+   "key": "mg",
+   "name": "매교역",
+   "lat": 37.265481,
+   "lng": 127.015678,
+   "km": 5,
+   "region": "suwon",
+   "focus": true,
+   "since": "2026-11-05",
+   "approx": true
+  },
+  {
+   "key": "hh",
+   "name": "화성행궁",
+   "lat": 37.28187,
+   "lng": 127.013778,
+   "km": 5,
+   "region": "suwon",
+   "focus": true,
+   "since": "2026-11-05",
+   "approx": true
   }
  ],
  "regions": {

@@ -388,10 +388,22 @@ def main():
         cutoff = (datetime.date.today() - datetime.timedelta(days=args.refresh_days)).isoformat()
         terms = expand_query(args.query) if args.query else None
         near = lambda r: min((r.get("dists") or {}).values() or [r["dist_m"]])
-        targets = [r for r in R if near(r) <= args.radius * 1000 and (r.get("collected") or "") < cutoff
+        # 역·명소 기준점(focus) 반경 안 식당은 먼저 처리하고, 기준점을 추가하기 전에 수집했는데 후기가 없던 곳은 한 번 더 찾아본다
+        FOC = [c for c in (d["meta"].get("centers") or []) if c.get("focus")]
+        def focus_of(r):
+            ds = r.get("dists") or {}
+            hit = [c for c in FOC if ds.get(c["key"], 10 ** 9) <= c["km"] * 1000]
+            return min((c.get("since") or "") for c in hit) if hit else None
+        def due(r):
+            col = r.get("collected") or ""
+            if col < cutoff:
+                return True
+            f = focus_of(r)
+            return bool(f) and not r.get("reviews") and col < f
+        targets = [r for r in R if near(r) <= args.radius * 1000 and due(r)
                    and (not terms or category_matches(r, terms))]
-        # 후기 없는 곳 → 가까운 곳 순
-        targets.sort(key=lambda r: (bool(r.get("reviews")), near(r)))
+        # 역·명소 반경 안 → 후기 없는 곳 → 가까운 곳 순
+        targets.sort(key=lambda r: (focus_of(r) is None, bool(r.get("reviews")), near(r)))
         targets = targets[:args.limit]
     print(f"[v5] 대상 {len(targets)}곳 · 오늘 네이버 {STATE['naver']}/{args.max_naver}콜 사용 · 원문 최대 {args.fetch_per}건/곳"
           f" · Gemini {'끔' if not args.gemini else str(args.gemini)+'콜/일'}", flush=True)

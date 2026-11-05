@@ -82,7 +82,7 @@ for r in R:
         o["rc"] = [len(rv), sum(v["o"] for v in rv)]          # 후기 수 / 원문 확인 수 (목록은 별도 파일)
         DET.setdefault(r["id"], {})["v"] = rv
     ds = r.get("dists") or {}
-    dd = {c["key"]: ds[c["key"]] for c in CENTERS[1:] if c["key"] in ds}
+    dd = {c["key"]: ds[c["key"]] for c in CENTERS[1:] if c["key"] in ds and not c.get("focus")}   # 역·명소 기준 거리는 화면에서 계산(용량 절감)
     if dd: o["dd"] = dd
     slim.append(o)
 
@@ -90,7 +90,7 @@ meta = dict(meta0)
 meta["centers"] = CENTERS
 meta["region"] = region
 meta["region_name"] = REG_NAMES.get(region, region)
-meta["radius_km"] = max(c.get("km", 10) for c in CENTERS)
+meta["radius_km"] = max(c.get("km", 10) for c in CENTERS if not c.get("focus")) if any(not c.get("focus") for c in CENTERS) else max(c.get("km", 10) for c in CENTERS)
 present = sorted(set((r.get("region") or "suwon") for r in d.get("restaurants", [])), key=lambda k: list(REG_FILES).index(k) if k in REG_FILES else 99)
 meta["regions_list"] = [{"key": k, "name": REG_NAMES.get(k, k), "file": REG_FILES.get(k, k + ".html")} for k in present]
 meta["center"] = [CENTERS[0]["lat"], CENTERS[0]["lng"]]

@@ -56,6 +56,7 @@ ap.add_argument("--centers", default="", help="이번에 훑을 기준점 key (�
 ap.add_argument("--max-calls", type=int, default=30000)
 ap.add_argument("--code", default="FD6", help="카카오 카테고리 코드 (FD6=음식점, CE7=카페)")
 ap.add_argument("--dry", action="store_true", help="저장하지 않고 개수만 출력")
+ap.add_argument("--dists-only", action="store_true", help="스윕 없이 기준점 좌표만 확인해 기존 식당의 기준점별 거리를 다시 계산 (카카오 호출 = 기준점 수)")
 ap.add_argument("--new-only", action="store_true", help="첫 기준점 원 안(이미 수집한 구역)은 건너뛰고 새 구역만 훑음")
 args = ap.parse_args()
 
@@ -63,7 +64,16 @@ CLAT, CLNG = 37.2596035813079, 127.04662480454          # 영통구청 (첫 번�
 # 기준점 목록 (지역 region 별로 사이트 페이지가 나뉨). 좌표는 실행 시 카카오 키워드 검색으로 확인
 CENTERS = [{"key": "yt", "name": "영통구청", "query": "영통구청", "lat": CLAT, "lng": CLNG, "km": 10, "region": "suwon"},
            {"key": "gg", "name": "광교중앙역", "query": "광교중앙역 신분당선", "lat": None, "lng": None, "km": 10, "region": "suwon"},
-           {"key": "gn", "name": "강남역", "query": "강남역 2호선", "lat": None, "lng": None, "km": 5, "region": "gangnam"}]
+           {"key": "gn", "name": "강남역", "query": "강남역 2호선", "lat": None, "lng": None, "km": 5, "region": "gangnam"},
+           # 역·명소 기준점(반경 5km, 2026-11 추가) — 영통구청 10km 안이라 식당 목록은 그대로, 거리 기준·후기 우선 수집에 사용
+           # ap = 카카오 확인 전 임시 좌표(수집 워크플로가 카카오 키워드 검색으로 정확한 좌표로 바꿈)
+           {"key": "ytst", "name": "영통역", "query": "영통역 수인분당선", "lat": None, "lng": None, "km": 5, "region": "suwon", "focus": True, "ap": (37.251568, 127.071183)},
+           {"key": "mp", "name": "망포역", "query": "망포역 수인분당선", "lat": None, "lng": None, "km": 5, "region": "suwon", "focus": True, "ap": (37.245795, 127.057353)},
+           {"key": "mtg", "name": "매탄권선역", "query": "매탄권선역 수인분당선", "lat": None, "lng": None, "km": 5, "region": "suwon", "focus": True, "ap": (37.252321, 127.040550)},
+           {"key": "swch", "name": "수원시청역", "query": "수원시청역 수인분당선", "lat": None, "lng": None, "km": 5, "region": "suwon", "focus": True, "ap": (37.261911, 127.030736)},
+           {"key": "mg", "name": "매교역", "query": "매교역 수인분당선", "lat": None, "lng": None, "km": 5, "region": "suwon", "focus": True, "ap": (37.265481, 127.015678)},
+           {"key": "hh", "name": "화성행궁", "query": "화성행궁", "lat": None, "lng": None, "km": 5, "region": "suwon", "focus": True, "ap": (37.281870, 127.013778)}]
+FOCUS_SINCE = "2026-11-05"      # 역·명소 기준점 추가일: 이 날 이전에 수집했는데 후기가 없던 곳은 한 번 더 찾아봄
 REGIONS = {"suwon": "수원 영통·광교", "gangnam": "서울 강남"}
 for c in CENTERS:
     if args.radius:
@@ -200,7 +210,54 @@ def sweep(x1, y1, x2, y2, depth=0):
         print(f"   ...칸 {C['cells']} · 분할 {C['split']} · 수집 {len(FOUND):,}곳 · 콜 {C['calls']:,}", flush=True)
 
 
+def centers_meta():
+    return [dict({k: c[k] for k in ("key", "name", "lat", "lng", "km", "region")},
+                 **({"focus": True, "since": FOCUS_SINCE} if c.get("focus") else {}),
+                 **({"approx": True} if c.get("approx") else {}))
+            for c in CENTERS if c["lat"] is not None]
+
+
+def dists_only():
+    """기준점 좌표 확인(카카오 키워드 검색) → 모든 식당의 기준점별 거리 재계산. 식당 목록·후기는 그대로."""
+    d = store.load(args.data)
+    old_c = {c["key"]: c for c in (d["meta"].get("centers") or [])}
+    for c in CENTERS:
+        oc = old_c.get(c["key"])
+        if c["lat"] is None and oc and not oc.get("approx"):
+            c["lat"], c["lng"] = oc["lat"], oc["lng"]          # 이미 카카오로 확인한 좌표는 다시 묻지 않음
+            continue
+        if c["lat"] is None and KEY:
+            try:
+                dd = kw_api({"query": c["query"], "size": 1})
+                doc = (dd or {}).get("documents") or []
+                if doc:
+                    c["lat"], c["lng"] = float(doc[0]["y"]), float(doc[0]["x"])
+                    print(f"[기준점] {c['name']} = {doc[0]['place_name']} ({c['lat']:.5f}, {c['lng']:.5f})")
+            except RuntimeError as e:
+                print("[기준점] 카카오 확인 실패:", e)
+        if c["lat"] is None and c.get("ap"):
+            c["lat"], c["lng"] = c["ap"]; c["approx"] = True
+        if c["lat"] is None and oc:
+            c["lat"], c["lng"] = oc["lat"], oc["lng"]
+    for c in CENTERS:
+        if c["lat"] is not None:
+            c["rm"] = c["km"] * 1000
+    changed = centers_meta() != d["meta"].get("centers")
+    for r in d["restaurants"]:
+        nd = {c["key"]: round(hav(r["lat"], r["lng"], c["lat"], c["lng"])) for c in CENTERS if c["lat"] is not None
+              if (c["region"] == (r.get("region") or "suwon"))}
+        if nd != r.get("dists"):
+            r["dists"] = nd; changed = True
+    if not changed:
+        print("[기준점] 변경 없음"); return
+    d["meta"]["centers"] = centers_meta()
+    store.save(d, args.data)
+    print("[기준점] 거리 재계산 저장: " + ", ".join(f"{c['name']}{'(임시좌표)' if c.get('approx') else ''}" for c in CENTERS if c["lat"] is not None))
+
+
 def main():
+    if args.dists_only:
+        return dists_only()
     if not KEY:
         print("[오류] KAKAO_REST_KEY 가 없습니다 (keys.env 또는 환경변수)"); sys.exit(1)
     T0 = time.time()
@@ -270,7 +327,7 @@ def main():
         if c["lat"] is None and c["key"] in old_c:
             c["lat"], c["lng"] = old_c[c["key"]]["lat"], old_c[c["key"]]["lng"]
     d["meta"].update({"center": [CLAT, CLNG], "center_name": "영통구청", "radius_m": RM, "regions": REGIONS,
-                      "centers": [{k: c[k] for k in ("key", "name", "lat", "lng", "km", "region")} for c in CENTERS if c["lat"] is not None],
+                      "centers": centers_meta(),
                       "generated": datetime.date.today().isoformat(),
                       "source": "Kakao Local FD6 (adaptive quadtree sweep) + 네이버 블로그 원문 검증"})
     store.save(d, args.data)
