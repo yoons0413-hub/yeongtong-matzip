@@ -8,9 +8,9 @@
  "generated": "2026-11-01",
  "source": "Kakao Local FD6 (adaptive quadtree sweep) + 네이버 블로그 원문 검증",
  "cleaned": "review_match v1 (strict name+region/addr/phone)",
- "reviews_updated": "2026-11-05 09:54",
+ "reviews_updated": "2026-11-05 16:32",
  "collected_n": 37429,
- "with_reviews_n": 28292,
+ "with_reviews_n": 28482,
  "centers": [
   {
    "key": "yt",
@@ -39,68 +39,62 @@
   {
    "key": "ytst",
    "name": "영통역",
-   "lat": 37.251568,
-   "lng": 127.071183,
+   "lat": 37.2515035095752,
+   "lng": 127.07133191773,
    "km": 5,
    "region": "suwon",
    "focus": true,
-   "since": "2026-11-05",
-   "approx": true
+   "since": "2026-11-05"
   },
   {
    "key": "mp",
    "name": "망포역",
-   "lat": 37.245795,
-   "lng": 127.057353,
+   "lat": 37.245654330704845,
+   "lng": 127.0573246372016,
    "km": 5,
    "region": "suwon",
    "focus": true,
-   "since": "2026-11-05",
-   "approx": true
+   "since": "2026-11-05"
   },
   {
    "key": "mtg",
    "name": "매탄권선역",
-   "lat": 37.252321,
-   "lng": 127.04055,
+   "lat": 37.2525055074191,
+   "lng": 127.040808657326,
    "km": 5,
    "region": "suwon",
    "focus": true,
-   "since": "2026-11-05",
-   "approx": true
+   "since": "2026-11-05"
   },
   {
    "key": "swch",
    "name": "수원시청역",
-   "lat": 37.261911,
-   "lng": 127.030736,
+   "lat": 37.2619226180172,
+   "lng": 127.030857188083,
    "km": 5,
    "region": "suwon",
    "focus": true,
-   "since": "2026-11-05",
-   "approx": true
+   "since": "2026-11-05"
   },
   {
    "key": "mg",
    "name": "매교역",
-   "lat": 37.265481,
-   "lng": 127.015678,
+   "lat": 37.26548288735742,
+   "lng": 127.01589041884137,
    "km": 5,
    "region": "suwon",
    "focus": true,
-   "since": "2026-11-05",
-   "approx": true
+   "since": "2026-11-05"
   },
   {
    "key": "hh",
    "name": "화성행궁",
-   "lat": 37.28187,
-   "lng": 127.013778,
+   "lat": 37.2819144990562,
+   "lng": 127.014041185109,
    "km": 5,
    "region": "suwon",
    "focus": true,
-   "since": "2026-11-05",
-   "approx": true
+   "since": "2026-11-05"
   }
  ],
  "regions": {
