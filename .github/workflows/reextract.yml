@@ -29,4 +29,4 @@ jobs:
           git add -A data
           git rm -q --cached --ignore-unmatch restaurants_all.json
           git diff --cached --quiet && echo "변경 없음" && exit 0
-          git commit -m "data: 조건 재분류(${{ inputs.keys }})"; git push
+          git commit -m "data: 조건 재분류(${{ inputs.keys }})"; git pull --rebase -q origin main && git push

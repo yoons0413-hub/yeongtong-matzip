@@ -37,6 +37,24 @@ a{color:inherit}
 .stats{margin-top:12px;font-size:11.5px;color:var(--muted);line-height:1.6}
 .stats div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stats b{color:var(--ink-2);font-weight:600}
+.fbox div,.fbox span{white-space:normal!important}
+.fbox{margin:8px 0 6px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);white-space:normal!important}
+.fbox .fh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12px;color:var(--ink-2)}
+.fbox .fh b{color:var(--ink);font-weight:700}
+.fbox .fpct{font-size:13px;font-weight:800;color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.fbar{height:6px;background:var(--line-2);border-radius:3px;overflow:hidden;margin:7px 0 5px}
+.fbar i{display:block;height:100%;background:var(--brand);border-radius:3px;transition:width .3s}
+.fbox .fs{font-size:11.5px;color:var(--muted);line-height:1.55}
+.fbox .fs b{color:var(--ink-2)}
+.fbox details{margin-top:6px}
+.fbox summary{cursor:pointer;font-size:11.5px;color:var(--muted);font-weight:600;list-style:none}
+.fbox summary::-webkit-details-marker{display:none}
+.fbox summary::before{content:"▸ ";}.fbox details[open] summary::before{content:"▾ ";}
+.ftab{width:100%;border-collapse:collapse;margin-top:5px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.ftab td{padding:3px 0;color:var(--ink-2);border-top:1px solid var(--line)}
+.ftab td:nth-child(n+2){text-align:right;padding-left:8px}
+.ftab .mini{display:inline-block;width:38px;height:4px;background:var(--line-2);border-radius:2px;vertical-align:middle;margin-left:6px;overflow:hidden}
+.ftab .mini i{display:block;height:100%;background:var(--brand)}
 .brand .sub{font-size:12px;color:var(--muted);margin-top:1px}
 .theme{display:none!important;margin-left:auto;border:1px solid var(--line);background:var(--surface);width:34px;height:34px;border-radius:10px;cursor:pointer;display:grid;place-items:center;color:var(--ink-2)}
 .search{position:relative;margin-top:14px}
@@ -227,7 +245,7 @@ a.rvi:hover .t{color:var(--brand-ink)}
         <div class="ttl"><h1>먹을 지도</h1><div class="tagline">오늘 회식, 어디서 먹을지 모르겠다면</div></div>
       </div>
       <div class="regtabs" id="f-region" role="tablist" aria-label="지역"></div>
-      <div class="stats"><div><span id="h-area"></span> · <b id="h-cnt">-</b>곳 · 후기 확인 <b id="h-rev">-</b>곳</div><div id="h-upd"></div></div>
+      <div class="stats"><div><span id="h-area"></span> · <b id="h-cnt">-</b>곳 · 후기 확인 <b id="h-rev">-</b>곳</div><div id="h-focus"></div><div id="h-upd"></div></div>
       <button id="toggle" aria-label="목록 접기/펼치기"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></button>
       <div class="search">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -316,10 +334,23 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     r._near=CENTERS[0].key;CENTERS.forEach(function(c){if(r._ds[c.key]<r._ds[r._near])r._near=c.key;});r._ds.all=r._ds[r._near];
   });
   $("h-cnt").textContent=(META.count!=null?META.count:DATA.length).toLocaleString();
-  var nRev=DATA.filter(function(r){return r._rn>0;}).length;$("h-rev").textContent=nRev.toLocaleString();
+  var nRev=DATA.filter(function(r){return r._rn>0;}).length;$("h-rev").textContent=nRev.toLocaleString()+"("+Math.round(nRev*100/Math.max(1,DATA.length))+"%)";
+  /* 역·명소 기준점 진행률: 반경 안 식당 · 후기 비율 · 후기 못 찾았던 곳 다시 찾기 진행 */
+  (function(){var F=META.focus;if(!F||!SPOTS.length)return;var B=F.base||{},fmt=function(n){return (n||0).toLocaleString();};
+    var pct=Math.round(F.rv*1000/Math.max(1,F.n))/10;
+    var h='<div class="fbox"><div class="fh"><span>역·명소 '+SPOTS.length+'곳 반경 5km · <b>'+fmt(F.n)+'</b>곳 · 후기 <b>'+fmt(F.rv)+'</b>곳</span><span class="fpct">'+pct+'%</span></div>'+
+      '<div class="fbar"><i style="width:'+Math.min(100,pct)+'%"></i></div>';
+    if(B.pend){var done=Math.max(0,B.pend-F.pend),dp=Math.round(done*100/B.pend),gain=Math.max(0,F.rv-(B.rv||F.rv));
+      h+='<div class="fs">'+(F.pend?'후기 없던 곳 다시 찾는 중 <b>'+fmt(done)+' / '+fmt(B.pend)+'</b>곳('+dp+'%)':'후기 없던 '+fmt(B.pend)+'곳 다시 찾기 <b>완료</b>')+
+        ' · 새로 붙은 후기 <b>'+fmt(gain)+'</b>곳</div>';}
+    else if(F.pend)h+='<div class="fs">후기 다시 찾을 곳 <b>'+fmt(F.pend)+'</b>곳 남음</div>';
+    var rows=SPOTS.map(function(c){var lim=(c.km||5)*1000,n=0,v=0;DATA.forEach(function(r){if(r._ds[c.key]<=lim){n++;if(r._rn>0)v++;}});
+      var p=Math.round(v*100/Math.max(1,n));return '<tr><td>'+esc(c.name)+'</td><td>'+fmt(n)+'곳</td><td>'+fmt(v)+'곳</td><td>'+p+'%<span class="mini"><i style="width:'+p+'%"></i></span></td></tr>';}).join("");
+    h+='<details><summary>기준점별 보기</summary><table class="ftab"><tr><td></td><td>식당</td><td>후기</td><td>비율</td></tr>'+rows+'</table></details></div>';
+    $("h-focus").innerHTML=h;})();
   function md(s){return String(s||"-").replace(/^\d{4}-/,"");}
   $("h-upd").textContent="목록 "+md(META.generated)+" · 후기 수집 "+md(META.reviews_updated||META.generated)+
-    (META.collected_n!=null?" · 진행 "+META.collected_n.toLocaleString()+"/"+DATA.length.toLocaleString()+"곳("+(META.collected_n*100/Math.max(1,DATA.length)).toFixed(1)+"%)":"");
+    (META.collected_n!=null&&META.collected_n<DATA.length?" · 진행 "+META.collected_n.toLocaleString()+"/"+DATA.length.toLocaleString()+"곳("+(META.collected_n*100/Math.max(1,DATA.length)).toFixed(1)+"%)":"");
 
 
   /* 업종 드롭다운: 대분류(개수순) + 자주 찾는 묶음 */
@@ -653,7 +684,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     CENTER.lat=c.lat;CENTER.lng=c.lng;CENTER.name=c.name;CENTER.key=c.key;CENTER.km=c.km||RKM;
     DATA.forEach(function(r){r.d=r._ds[c.key];});
     var km=ckm(),rs=$("f-rad");rs.max=km;rs.value=km;$("f-radv").textContent=km+"km";      /* 역·명소는 5km, 지역은 10km */
-    $("h-area").textContent=MAINC.map(function(x){return x.name;}).join("·")+" 반경 "+RKM+"km"+(SPOTS.length?" · 역·명소 "+SPOTS.length+"곳":"");
+    $("h-area").textContent=MAINC.map(function(x){return x.name;}).join("·")+" 반경 "+RKM+"km"+"";
     mapLabel=(kMap?"카카오맵 · ":"")+areaName();$("mapbar").textContent=mapLabel;
     VIEW.lat=c.lat;VIEW.lng=c.lng;VIEW.span=cspan();
     if(kMap){try{kMap.setLevel(clvl());kMap.setCenter(new kakao.maps.LatLng(c.lat,c.lng));}catch(e){}}

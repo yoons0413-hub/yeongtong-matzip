@@ -102,6 +102,19 @@ meta["rv_file"] = rv_name
 rv_path = os.path.join(os.path.dirname(os.path.join(HERE, op)), rv_name)
 json.dump(DET, open(rv_path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
 meta["with_facts"] = sum(1 for r in slim if r.get("f"))
+# 역·명소 기준점 진행률 (사이트 상단): 반경 안 식당 수·후기 수·다시 찾을 남은 곳
+FOC = [c for c in CENTERS if c.get("focus")]
+if FOC:
+    since = min(c.get("since") or "" for c in FOC)
+    rv_ids = set(o["id"] for o in slim if o.get("rc"))
+    fr = [r for r in R if any((r.get("dists") or {}).get(c["key"], 10 ** 9) <= c["km"] * 1000 for c in FOC)]
+    fb = {}
+    bp = os.path.join(HERE, "focus_base.json")
+    if os.path.exists(bp):
+        fb = json.load(open(bp, encoding="utf-8"))
+    meta["focus"] = {"since": since, "n": len(fr), "rv": sum(1 for r in fr if r["id"] in rv_ids),
+                     "pend": sum(1 for r in fr if not r.get("reviews") and (r.get("collected") or "") < since),
+                     "base": {k: fb[k] for k in ("n", "rv", "pend") if k in fb} if fb.get("since") == since else {}}
 site = {"meta": meta, "cats": CATS, "restaurants": slim, "terms": to_js()}
 html = tpl.replace("/*__SITE_DATA__*/null", json.dumps(site, ensure_ascii=False, separators=(",", ":"))) \
           .replace("__KAKAO_JS_KEY__", key)

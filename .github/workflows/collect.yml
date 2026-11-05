@@ -56,4 +56,4 @@ jobs:
           git rm -q --cached --ignore-unmatch restaurants_all.json
           git diff --cached --quiet && echo "변경 없음" && exit 0
           git commit -m "data: 후기 수집 $(date +%F)"
-          git push
+          git pull --rebase -q origin main && git push
