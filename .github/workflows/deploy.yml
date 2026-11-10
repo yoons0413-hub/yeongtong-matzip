@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   workflow_run:                 # 수집 봇의 커밋은 push 트리거를 못 깨우므로, 수집이 끝나면 여기서 이어서 배포
-    workflows: ["후기 수집", "장소 목록 갱신", "조건 재분류"]
+    workflows: ["후기 수집", "장소 목록 갱신", "조건 재분류", "방문 기록"]
     types: [completed]
   workflow_dispatch:
 permissions:
@@ -16,6 +16,8 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    # 앞 워크플로가 실패했거나(실패 시 데이터 변경 없음) 건너뛰어졌으면 배포하지 않음
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -36,5 +38,18 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: _site }
-      - id: dep
+      # GitHub Pages 쪽 일시 오류("Deployment failed, try again later", 시간 초과)가 가끔 나서 1분 뒤 한 번 더 시도
+      - id: dep1
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+        with: { timeout: 900000 }
+      - name: 재시도 전 대기
+        if: steps.dep1.outcome == 'failure'
+        run: sleep 60
+      - id: dep2
+        if: steps.dep1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with: { timeout: 900000 }
+      - id: dep
+        name: 배포 주소
+        run: echo "page_url=${{ steps.dep1.outputs.page_url || steps.dep2.outputs.page_url }}" >> "$GITHUB_OUTPUT"

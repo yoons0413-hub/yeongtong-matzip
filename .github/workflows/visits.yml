@@ -1,0 +1,40 @@
+# '가본 식당 기록' 이슈가 생기거나 고쳐지면 visits.json 을 다시 만들고 → 사이트 배포가 이어서 실행됨
+name: 방문 기록
+on:
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, deleted]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: visits
+  cancel-in-progress: false
+jobs:
+  visits:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.event.issue.title, '[가봄]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: 기록 모으기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python visits.py
+      - name: 저장
+        run: |
+          git config user.name "matzip-bot"
+          git config user.email "matzip-bot@users.noreply.github.com"
+          git add visits.json 2>/dev/null || true
+          if git diff --cached --quiet; then echo "변경 없음"; exit 0; fi
+          git commit -m "data: 가본 식당 기록 반영"
+          git pull --rebase -q origin main && git push
+      - name: 새 기록에 답글 달고 닫기
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for n in $(cat new_issues.txt); do
+            gh issue comment "$n" --repo "$GITHUB_REPOSITORY" --body "✅ 먹을 지도에 반영했어요. 몇 분 뒤 사이트에서 '직접 확인'으로 보입니다. 고치려면 이 글을 수정하고, 빼려면 '삭제' 라벨을 붙이거나 'Close as not planned'로 닫아 주세요."
+            gh issue close "$n" --repo "$GITHUB_REPOSITORY" --reason completed
+          done

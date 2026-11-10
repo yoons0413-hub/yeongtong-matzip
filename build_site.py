@@ -45,6 +45,31 @@ def fact(f, extra):
             int(f.get("n") or 1), int(f.get("conflict") or 0)]
 
 
+# 직접 가본 기록(visits.json, GitHub 이슈 '가본 식당 기록'에서 생성) — 블로그 근거보다 우선
+VISITS = {}
+_vp = os.path.join(HERE, "visits.json")
+if os.path.exists(_vp):
+    VISITS = json.load(open(_vp, encoding="utf-8"))
+
+
+def visit_facts(vs):
+    """방문 기록 → 조건 정보. 같은 항목은 가장 최근 방문 값."""
+    out = {}
+    for v in vs:                                  # 날짜순 정렬돼 있음 → 뒤가 최근
+        tag = "직접 가봄 · " + v["date"][5:].replace("-", "/")
+        if "corkage" in v:
+            out["c"] = [v["corkage"], v.get("cork_fee") if v["corkage"] == "paid" else None, tag, "", "visit", 1, 0]
+        if "parking" in v:
+            out["p"] = [v["parking"], (v.get("park_note") or "주차 가능") if v["parking"] else "주차 어려움", tag, "", "visit", 1, 0]
+        if "room" in v or "room_max" in v:
+            on = v.get("room", True)
+            out["r"] = [on, ("최대 %d명" % v["room_max"]) if on and v.get("room_max") else None, tag, "", "visit", 1, 0]
+        if "group" in v or "group_max" in v:
+            on = v.get("group", True)
+            out["g"] = [on, ("최대 %d명" % v["group_max"]) if on and v.get("group_max") else None, tag, "", "visit", 1, 0]
+    return out
+
+
 slim = []
 DET = {}                     # 상세 전용 데이터(후기 목록 v, 근거 문장 q) → 별도 파일
 CATS, CAT_IX = [], {}
@@ -65,6 +90,10 @@ for r in R:
     fc = {"c": fact(f.get("corkage"), "fee"), "p": fact(f.get("parking"), "note"), "r": fact(f.get("room"), "max"),
           "g": fact(f.get("group"), "max")}
     fc = {k: v for k, v in fc.items() if v}
+    vs = VISITS.get(str(r["id"]))
+    if vs:
+        fc.update(visit_facts(vs))
+        o["vz"] = [{k: v[k] for k in ("date", "rating", "memo", "menu", "no") if v.get(k)} for v in vs][-5:]
     if fc:
         # 근거 문장·출처는 상세에서만 보이므로 후기 파일로 이동 (페이지 용량 절감)
         q = {k: [v[2], v[3]] for k, v in fc.items() if v[2] or v[3]}
@@ -72,7 +101,7 @@ for r in R:
         o["f"] = fc
         if q: DET.setdefault(r["id"], {})["q"] = q
     if r.get("kmenu"):
-        o["mk"] = {"i": [[m["n"][:20], m.get("p"), 1 if m.get("r") else 0] for m in r["kmenu"][:10]]}
+        o["mk"] = {"i": [[m["n"][:20], m.get("p") if (m.get("p") or 0) > 0 else None, 1 if m.get("r") else 0] for m in r["kmenu"][:10]]}   # 카카오는 가격 미표기를 -1 로 줌
         if r.get("kmenu_upd"): o["mk"]["u"] = r["kmenu_upd"]
     elif r.get("bmenu"):
         o["mb"] = [[m["n"][:20], m["p"], m.get("c", 1)] for m in r["bmenu"][:6]]
@@ -115,6 +144,8 @@ if FOC:
     meta["focus"] = {"since": since, "n": len(fr), "rv": sum(1 for r in fr if r["id"] in rv_ids),
                      "pend": sum(1 for r in fr if not r.get("reviews") and (r.get("collected") or "") < since),
                      "base": {k: fb[k] for k in ("n", "rv", "pend") if k in fb} if fb.get("since") == since else {}}
+meta["repo"] = os.environ.get("GITHUB_REPOSITORY", "yoons0413-hub/yeongtong-matzip")
+meta["visits_n"] = sum(1 for o in slim if o.get("vz"))
 site = {"meta": meta, "cats": CATS, "restaurants": slim, "terms": to_js()}
 html = tpl.replace("/*__SITE_DATA__*/null", json.dumps(site, ensure_ascii=False, separators=(",", ":"))) \
           .replace("__KAKAO_JS_KEY__", key)

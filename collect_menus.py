@@ -58,6 +58,8 @@ def kakao_menu(pid):
             continue
         try:
             p = int(p) if p not in (None, "") else None
+            if p is not None and p <= 0:      # 카카오는 가격 미표기를 -1 로 줌
+                p = None
         except (TypeError, ValueError):
             p = None
         items.append({"n": nm[:24], "p": p, "r": bool(it.get("is_recommend"))})

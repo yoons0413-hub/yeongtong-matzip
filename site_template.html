@@ -104,6 +104,17 @@ a{color:inherit}
 .badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
 .bd{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:4px 8px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line)}
 .bd.g{background:var(--green-soft);color:var(--green);border-color:transparent}
+.bd.v{background:var(--brand-soft);color:var(--brand-ink);border-color:transparent}
+.cf.visit{background:var(--brand)}
+.conf.visit{background:var(--brand-soft);color:var(--brand-ink)}
+.vz{border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:10px;padding:10px 12px;margin-bottom:8px;background:var(--surface)}
+.vz .vh{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted)}
+.vz .vh b{color:var(--brand-ink);font-weight:700}
+.vz .vh a{margin-left:auto;color:var(--muted);font-size:11.5px;text-decoration:none}
+.vz .vm{margin-top:5px;font-size:13px;color:var(--ink);line-height:1.55;white-space:pre-wrap}
+.vz .vn{margin-top:4px;font-size:12px;color:var(--ink-2)}
+.vadd{display:block;width:100%;text-align:center;padding:10px;border:1.5px dashed var(--line-2);border-radius:10px;color:var(--brand-ink);font-weight:600;font-size:13px;text-decoration:none;background:var(--surface-2)}
+.vadd:hover{border-color:var(--brand)}
 .bd.a{background:var(--amber-soft);color:var(--amber);border-color:transparent}
 .bd.b{background:var(--blue-soft);color:var(--blue);border-color:transparent}
 .bd.r{background:var(--red-soft);color:var(--red);border-color:transparent}
@@ -264,6 +275,7 @@ a.rvi:hover .t{color:var(--brand-ink)}
       <label class="chip cond"><input type="checkbox" id="f-park">주차</label>
       <label class="chip cond"><input type="checkbox" id="f-room">룸</label>
       <label class="chip cond"><input type="checkbox" id="f-group">단체</label>
+      <label class="chip cond"><input type="checkbox" id="f-visit">가본 곳</label>
     </div>
     <div class="ctrls">
       <select id="f-center" aria-label="거리 기준점"></select>
@@ -326,7 +338,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     if(parts[0]==="음식점")parts.shift();
     r._maj=parts[0]||"기타";r._leaf=parts[parts.length-1]||"";r._cat=parts.join(" · ");
     r._lc=(r.c||"").toLowerCase();r._ln=(r.n||"").toLowerCase();r._la=(r.a||"").toLowerCase();
-    r._lm=((r.m||[]).join(" ")+" "+((r.mk&&r.mk.i)||[]).map(function(x){return x[0];}).join(" ")+" "+(r.mb||[]).map(function(x){return x[0];}).join(" ")).toLowerCase();
+    r._lm=((r.m||[]).join(" ")+" "+((r.mk&&r.mk.i)||[]).map(function(x){return x[0];}).join(" ")+" "+(r.mb||[]).map(function(x){return x[0];}).join(" ")+" "+(r.vz||[]).map(function(v){return (v.menu||"")+" "+(v.memo||"");}).join(" ")).toLowerCase();
     r._lr=(r.rv||[]).map(function(v){return v.t;}).join(" ").toLowerCase();
     r._rn=r.rc?r.rc[0]:(r.rv||[]).length;r._ro=r.rc?r.rc[1]:(r.rv||[]).filter(function(v){return v.o;}).length;
     MAJORS[r._maj]=(MAJORS[r._maj]||0)+1;
@@ -399,7 +411,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
     if(t.raw.length>=2&&r._lr&&r._lr.indexOf(t.raw)>=0)return [30,"후기 제목"];
     return null;}
 
-  function st(){return {q:$("f-q").value.trim(),rad:parseFloat($("f-rad").value)*1000,free:$("f-free").checked,fee:$("f-fee").checked,park:$("f-park").checked,room:$("f-room").checked,group:$("f-group").checked,rev:false,sort:$("f-sort").value};}
+  function st(){return {q:$("f-q").value.trim(),rad:parseFloat($("f-rad").value)*1000,free:$("f-free").checked,fee:$("f-fee").checked,park:$("f-park").checked,room:$("f-room").checked,group:$("f-group").checked,visit:$("f-visit").checked,rev:false,sort:$("f-sort").value};}
   function fv(r,k){return r.f&&r.f[k]?r.f[k]:null;}
   function apply(){
     var s=st(),pq=parseQuery(s.q),out=[];
@@ -413,6 +425,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
       if(needPark&&!(p&&p[0]===true))continue;
       if(needRoom&&!(m&&m[0]===true))continue;
       if(s.rev&&!r._rn)continue;
+      if(s.visit&&!r.vz)continue;
       var sc=0,why=null,ok=true;
       for(var j=0;j<pq.terms.length;j++){var res=scoreTerm(r,pq.terms[j]);if(!res){ok=false;break;}sc+=res[0];if(!why)why=res[1];}
       if(!ok)continue;
@@ -437,7 +450,9 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
 
   /* ── 카드 ── */
   function confDot(f){return '<i class="cf '+esc(f[4])+'"></i>';}
+  var RATE={good:"또 갈래요",ok:"괜찮아요",bad:"별로예요"};
   function badges(r){var h="",c=fv(r,"c"),p=fv(r,"p"),m=fv(r,"r");
+    if(r.vz){var lv=r.vz[r.vz.length-1];h+='<span class="bd v">가봄'+(lv.rating?' · '+RATE[lv.rating]:'')+'</span>';}
     if(c){if(c[0]==="free")h+='<span class="bd g">'+confDot(c)+'콜키지 무료</span>';
       else if(c[0]==="paid")h+='<span class="bd a">'+confDot(c)+'콜키지 '+esc(c[1]||"가능")+'</span>';
       else if(c[0]==="no")h+='<span class="bd r">'+confDot(c)+'콜키지 불가</span>';}
@@ -481,7 +496,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   /* ── 상세 패널 ── */
   var BYID={};DATA.forEach(function(r){BYID[r.id]=r;});
   function findById(id){return BYID[id]||null;}
-  var CONF={high:"확실",medium:"보통",low:"낮음"};
+  var CONF={high:"확실",medium:"보통",low:"낮음",visit:"직접 확인"};
   function factRow(label,f,valFn){
     if(!f)return '<div class="fact"><div class="row"><span class="k">'+label+'</span><span class="v none">정보 없음</span></div></div>';
     var src=safeUrl(f[3]);
@@ -498,14 +513,14 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
       .then(function(j){RVSTORE=j;}).catch(function(){RVSTORE={};});
     return rvP;}
   /* ── 메뉴·가격 ── 카카오 메뉴판(mk) 우선, 없으면 블로그 속 가격(mb, 2개 이상 글에서 언급) */
-  function won(p){return p?Number(p).toLocaleString()+"원":"";}
+  function won(p){return p>0?Number(p).toLocaleString()+"원":"";}
   function menuItems(r){if(r.mk&&r.mk.i&&r.mk.i.length)return r.mk.i;if(r.mb&&r.mb.length)return r.mb;return [];}
   function priceRange(r){var ps=menuItems(r).map(function(x){return x[1];}).filter(function(p){return p&&p>=3000;});
     if(!ps.length)return "";var lo=Math.min.apply(null,ps),hi=Math.max.apply(null,ps);return lo===hi?won(lo):won(lo).replace("원","")+"~"+won(hi);}
   function menuSec(r){
     if(r.mk&&r.mk.i&&r.mk.i.length){
       return '<div class="sec"><h3>대표 메뉴 · 가격</h3><div class="mlist">'+r.mk.i.slice(0,8).map(function(x){
-        return '<div class="mrow"><span class="mn">'+esc(x[0])+(x[2]?'<span class="rc">추천</span>':'')+'</span><span class="mp">'+(x[1]?won(x[1]):'<span class="no">가격 미표기</span>')+'</span></div>';}).join("")+
+        return '<div class="mrow"><span class="mn">'+esc(x[0])+(x[2]?'<span class="rc">추천</span>':'')+'</span><span class="mp">'+(x[1]>0?won(x[1]):'<span class="no">가격 미표기</span>')+'</span></div>';}).join("")+
         '</div><div class="mnote">카카오맵 가게 메뉴판'+(r.mk.u?' · '+esc(r.mk.u)+' 수정':'')+(r.mk.i.length>8?' · 외 '+(r.mk.i.length-8)+'개':'')+' · 실제 가격은 달라질 수 있어요</div></div>';}
     if(r.mb&&r.mb.length){
       return '<div class="sec"><h3>후기 속 메뉴 · 가격</h3><div class="mlist">'+r.mb.map(function(x){
@@ -513,6 +528,15 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
         '</div><div class="mnote">블로그 후기 2건 이상에서 언급된 가격 · 작성 시점이 달라 현재 가격과 다를 수 있어요</div></div>';}
     if(r.m&&r.m.length)return '<div class="sec"><h3>후기에 나온 메뉴</h3><div class="menus">'+r.m.map(function(x){return '<span>'+esc(x)+'</span>';}).join("")+'</div></div>';
     return "";}
+  /* ── 직접 가본 기록: GitHub 이슈 양식으로 남기면 visits.json → 다음 배포에 반영 ── */
+  function visitUrl(r){var t=new Date(),d=t.getFullYear()+"-"+("0"+(t.getMonth()+1)).slice(-2)+"-"+("0"+t.getDate()).slice(-2);
+    return "https://github.com/"+(META.repo||"yoons0413-hub/yeongtong-matzip")+"/issues/new?template=visit.yml&title="+encodeURIComponent("[가봄] "+r.n)+
+      "&place_id="+encodeURIComponent(r.id)+"&place_name="+encodeURIComponent(r.n)+"&visit_date="+d;}
+  function visitSec(r){var h='<div class="sec"><h3>내가 가본 기록'+(r.vz?' '+r.vz.length+'건':'')+'</h3>';
+    (r.vz||[]).slice().reverse().forEach(function(v){var iu="https://github.com/"+(META.repo||"")+"/issues/"+v.no;
+      h+='<div class="vz"><div class="vh"><span>'+esc(v.date||"")+'</span>'+(v.rating?'<b>'+RATE[v.rating]+'</b>':'')+(v.no?'<a target="_blank" rel="noopener" href="'+esc(iu)+'">고치기 ↗</a>':'')+'</div>'+
+        (v.memo?'<div class="vm">'+esc(v.memo)+'</div>':'')+(v.menu?'<div class="vn">추천 메뉴 · '+esc(v.menu)+'</div>':'')+'</div>';});
+    h+='<a class="vadd" target="_blank" rel="noopener" href="'+esc(visitUrl(r))+'">✎ 가본 내용 기록하기</a></div>';return h;}
   function openDetail(id,fromList){
     var r=findById(id);if(!r)return;activeId=id;
     Array.prototype.forEach.call(document.querySelectorAll(".card.sel"),function(c){c.classList.remove("sel");});
@@ -524,6 +548,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
       '<a class="btn pri" target="_blank" rel="noopener" href="'+esc(kakaoUrl(r))+'">카카오맵에서 보기</a>'+
       (r.p?'<a class="btn" href="tel:'+esc(r.p)+'">전화 '+esc(r.p)+'</a>':"")+
       '<button class="btn" id="d-pick">'+(selected.has(r.id)?"비교에서 빼기":"비교에 담기")+'</button></div></div><div class="d-body">';
+    h+=visitSec(r);
     h+='<div class="sec"><h3>조건 정보</h3><div class="facts">'+
       factRow("콜키지",fv(r,"c"),function(f){return f[0]==="free"?"무료":f[0]==="no"?"불가":esc(f[1]||"가능(요금 미상)");})+
       factRow("주차",fv(r,"p"),function(f){return f[0]?esc(f[1]||"가능"):"어려움";})+
@@ -538,7 +563,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
       h+=u?'<a class="rvi" target="_blank" rel="noopener" href="'+esc(u)+'">'+inner+'</a>':'<div class="rvi">'+inner+'</div>';});}
     else h+='<div class="kv no">아직 이 식당으로 확인된 후기가 없어요.</div>';
     h+='</div><div class="sec"><h3>기본 정보</h3><div class="kv">'+esc(r.a||"")+'</div></div>'+
-      '<div class="note">‘원문 확인’은 블로그 본문에서 지도카드·주소·전화번호 등으로 이 식당 글임을 확인한 후기입니다. 조건 정보는 후기 문장을 그대로 인용하며, 실제 운영과 다를 수 있으니 방문 전 전화로 확인하세요.</div></div>';
+      '<div class="note">‘원문 확인’은 블로그 본문에서 지도카드·주소·전화번호 등으로 이 식당 글임을 확인한 후기입니다. 조건 정보는 후기 문장을 그대로 인용하며(‘직접 확인’은 내가 가본 기록이 우선), 실제 운영과 다를 수 있으니 방문 전 전화로 확인하세요.</div></div>';
     $("detail").innerHTML=h;$("detail").classList.add("on");
     $("d-x").addEventListener("click",closeDetail);
     $("d-pick").addEventListener("click",function(){if(selected.has(r.id))selected.delete(r.id);else{if(selected.size>=6){toast("비교는 최대 6곳까지");return;}selected.add(r.id);}
@@ -665,7 +690,7 @@ window.__KAKAO_KEY__ = "__KAKAO_JS_KEY__";
   $("f-q").addEventListener("input",function(){$("q-clear").classList.toggle("on",!!this.value);clearTimeout(tmr);tmr=setTimeout(function(){if($("f-q").value.trim())$("f-sort").value="rel";render(true);},140);});
   $("q-clear").addEventListener("click",function(){$("f-q").value="";this.classList.remove("on");$("f-q").focus();render(true);});
   $("f-sort").addEventListener("change",function(){render(true);});
-  ["f-free","f-fee","f-park","f-room","f-group"].forEach(function(id){$(id).addEventListener("change",function(){this.closest(".chip").classList.toggle("on",this.checked);render(true);});});
+  ["f-free","f-fee","f-park","f-room","f-group","f-visit"].forEach(function(id){$(id).addEventListener("change",function(){this.closest(".chip").classList.toggle("on",this.checked);render(true);});});
   $("f-rad").addEventListener("input",function(){$("f-radv").textContent=parseFloat(this.value)+"km";clearTimeout(tmr);tmr=setTimeout(function(){render(true);},80);});
   $("toggle").addEventListener("click",function(){$("sidebar").classList.toggle("min");});
   try{localStorage.removeItem("theme");}catch(e){}      /* 예전 어두운 테마 설정 지우기 — 항상 밝은 화면 */
