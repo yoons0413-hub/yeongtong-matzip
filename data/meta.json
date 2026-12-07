@@ -8,9 +8,9 @@
  "generated": "2026-12-02",
  "source": "Kakao Local FD6 (adaptive quadtree sweep) + 네이버 블로그 원문 검증",
  "cleaned": "review_match v1 (strict name+region/addr/phone)",
- "reviews_updated": "2026-12-07 08:07",
+ "reviews_updated": "2026-12-07 17:31",
  "collected_n": 37410,
- "with_reviews_n": 32140,
+ "with_reviews_n": 32131,
  "centers": [
   {
    "key": "yt",
